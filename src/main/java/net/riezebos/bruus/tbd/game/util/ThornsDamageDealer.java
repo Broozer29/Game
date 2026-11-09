@@ -9,7 +9,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
-import net.riezebos.bruus.tbd.game.items.items.ReflectiveShielding;
+import net.riezebos.bruus.tbd.game.items.items.BarrierBackfire;
 import net.riezebos.bruus.tbd.game.items.items.firefighter.BeckoningFlames;
 import net.riezebos.bruus.tbd.game.movement.Direction;
 import net.riezebos.bruus.tbd.game.movement.MovementConfiguration;
@@ -94,7 +94,7 @@ public class ThornsDamageDealer {
         missile.rotateObjectTowardsDestination(true);
         missile.setAllowedVisualsToRotate(false);
         missile.setOwnerOrCreator(origin);
-        missile.setDamage(missile.getDamage() * ReflectiveShielding.buffAmount);
+        missile.setDamage(missile.getDamage() * BarrierBackfire.buffAmount);
     }
 
     public Missile createMissile(GameObject originObject, GameObject target) {

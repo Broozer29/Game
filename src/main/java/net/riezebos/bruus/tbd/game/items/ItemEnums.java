@@ -29,7 +29,7 @@ public enum ItemEnums {
     //Shield package: remove this comment before pushing
     BombasticBarrier(ItemRarityEnums.Rare, ImageEnums.BombasticBarrier, "Bombastic Barrier", true),
     BarrierBooster(ItemRarityEnums.Common, ImageEnums.Starcraft2_BatteryUpgrade, "Barrier Booster", true),
-    ReflectiveShielding(ItemRarityEnums.Legendary, ImageEnums.ReflectiveShielding, "Barrier Backfire", true),
+    BarrierBackfire(ItemRarityEnums.Legendary, ImageEnums.ReflectiveShielding, "Barrier Backfire", true),
     BlizzardBarrier(ItemRarityEnums.Legendary, ImageEnums.CalmInChaos, "Blizzard Barrier", true),
 
     //Relics 2.0
@@ -70,12 +70,11 @@ public enum ItemEnums {
 
     //Mutalisk relics
     Consume(ItemRarityEnums.Relic, ImageEnums.Consume, "Consume", false),
-    InstantViralEruption(ItemRarityEnums.Relic, ImageEnums.Test_Image, "InstantViralEruption", false),
+    InstantVileEruption(ItemRarityEnums.Relic, ImageEnums.Test_Image, "InstantVileEruption", false),
     ForcefulSpit(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Forceful spit", false),
     MutaliskSideCannons(ItemRarityEnums.Relic, ImageEnums.Test_Image, "MutaliskSideCannons", false),
     BileBitPiercingPlaceholder(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Mutalisk Bile Bit Piercing placeholder", false),
     PoisonedNeedles(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Poisoned Needles", false),
-    ViralEruptionBileBits(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Vile eruption bile bits", false),
 
     //Mutalisk items
 
@@ -83,16 +82,22 @@ public enum ItemEnums {
     ThickHide(ItemRarityEnums.Common, ImageEnums.Test_Image, "Thick Hide", false),
     MutaliskHealingBonus(ItemRarityEnums.Common, ImageEnums.Test_Image, "MutaliskHealingBonus", false),
     RavenousRegeneration(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Ravenous Regeneration", false),
+    VileEruptionDamageReduction(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Vile Eruption Damage Reduction", false),
 
     //offensive/damage
-    MutaliskAttackSpeed(ItemRarityEnums.Common, ImageEnums.Test_Image, "MutaliskAttackSpeed", false),
+    VileEruptionBileBits(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "Vile eruption bile bits", false),
+
     FragmentationSacs(ItemRarityEnums.Common, ImageEnums.Test_Image, "Fragmentation Sacs", false),
     PoisonedBile(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Poisoned Bile", false),
+    BileIncreasesBileBitDamagePlaceholder(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Bile Increases Bile Bit Damage", false),
+    BileBitVelocity(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Bile Bit Velocity", false),
 
     //other/utlity
 
 
-
+    //deprecated/no longer used
+    //todo mutalisk attack speed has no purpose with the introduction manual detonation of bile balls, this should probably be removed rather than reworked
+    MutaliskAttackSpeed(ItemRarityEnums.Common, ImageEnums.Test_Image, "Mutalisk Attack Speed", false),
 
     //-----------------------------
     LeechingLasers(ItemRarityEnums.Rare, ImageEnums.LeechingLasers, "Leeching Lasers", false),

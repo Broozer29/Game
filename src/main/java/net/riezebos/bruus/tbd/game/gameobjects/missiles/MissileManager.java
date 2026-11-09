@@ -19,7 +19,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
-import net.riezebos.bruus.tbd.game.items.items.ReflectiveShielding;
+import net.riezebos.bruus.tbd.game.items.items.BarrierBackfire;
 import net.riezebos.bruus.tbd.game.movement.MovementConfiguration;
 import net.riezebos.bruus.tbd.game.movement.Point;
 import net.riezebos.bruus.tbd.game.movement.pathfinders.PathFinder;
@@ -310,8 +310,8 @@ public class MissileManager {
             CollisionInfo collisionInfo = collisionDetector.detectCollision(missile, spaceship);
             if (collisionInfo != null) {
 
-                ReflectiveShielding reflectiveShielding = (ReflectiveShielding) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ReflectiveShielding);
-                if (reflectiveShielding != null && reflectiveShielding.attemptToReflectMissile(missile)
+                BarrierBackfire barrierBackfire = (BarrierBackfire) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.BarrierBackfire);
+                if (barrierBackfire != null && barrierBackfire.attemptToReflectMissile(missile)
                         && spaceship.getCurrentShieldPoints() > 0) {
                     ThornsDamageDealer.getInstance().reflectMissile(spaceship, missile);
                     return; //don't want to continue since we reflected/blocked the missile

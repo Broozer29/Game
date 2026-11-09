@@ -109,6 +109,8 @@ public class SpaceShip extends GameObject {
 
     //mutalisk
     private int bonusBileBits = 0;
+    private float bileBitSpeedModifier = 1;
+    private float bileBitTravelRangeModifier = 1;
 
     private int droneOrbitRadius = 85;
     private DroneTypes droneTypes = DroneTypes.Missile;
@@ -145,8 +147,8 @@ public class SpaceShip extends GameObject {
             spriteConfiguration.setImageType(ImageEnums.Mutalisk);
             spriteConfiguration.setxCoordinate(this.xCoordinate);
             spriteConfiguration.setyCoordinate(this.yCoordinate);
-            spriteConfiguration.setScale(1);
-            SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
+            spriteConfiguration.setScale(0.75f);
+            SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, true);
             setAnimation(new SpriteAnimation(spriteAnimationConfiguration));
             shouldLoadEngineAnim = false;
         } else {
@@ -348,6 +350,7 @@ public class SpaceShip extends GameObject {
             }
 
             damageTaken = Math.max(damageTaken - PlayerStats.getInstance().getFlatDamageReduction(), Math.min(1, damageTaken));
+            damageTaken = damageTaken * damageReductionMultiplier;
 
             AudioManager.getInstance().addAudio(AudioEnums.PlayerTakesDamage);
 
@@ -1243,4 +1246,22 @@ public class SpaceShip extends GameObject {
     public void addBonusBileBits(int bonusBileBits) {
         this.bonusBileBits += bonusBileBits;
     }
+
+    public float getBileBitSpeedModifier() {
+        return bileBitSpeedModifier;
+    }
+
+    public void modifyBileBitSpeedModifier(float modifier){
+        this.bileBitSpeedModifier += modifier;
+    }
+
+
+    public float getBileBitTravelRangeModifier() {
+        return bileBitTravelRangeModifier;
+    }
+
+    public void modifyBileBitTravelRangeModifier(float modifier){
+        this.bileBitTravelRangeModifier += modifier;
+    }
+
 }

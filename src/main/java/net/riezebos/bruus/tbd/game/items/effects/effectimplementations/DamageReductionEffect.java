@@ -11,7 +11,7 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteAnimation;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DamageReduction implements EffectInterface {
+public class DamageReductionEffect implements EffectInterface {
 
     private double durationInSeconds;
     private double startTimeInSeconds;
@@ -23,7 +23,7 @@ public class DamageReduction implements EffectInterface {
     private float damageReductionRatio;
     private boolean hasApplied = false;
 
-    public DamageReduction(double durationInSeconds, float damageReductionRatio, SpriteAnimation spriteAnimation) {
+    public DamageReductionEffect(double durationInSeconds, float damageReductionRatio, SpriteAnimation spriteAnimation) {
         this.effectIdentifier = EffectIdentifiers.DamageReduction;
         this.durationInSeconds = durationInSeconds;
         this.effectTypesEnums = EffectActivationTypes.CheckEveryGameTick;
@@ -33,6 +33,18 @@ public class DamageReduction implements EffectInterface {
         this.startTimeInSeconds = GameState.getInstance().getGameSeconds();
         this.damageReductionRatio = damageReductionRatio;
     }
+
+    public DamageReductionEffect(EffectIdentifiers effectIdentifier, double durationInSeconds, float damageReductionRatio, SpriteAnimation spriteAnimation) {
+        this.effectIdentifier = effectIdentifier;
+        this.durationInSeconds = durationInSeconds;
+        this.effectTypesEnums = EffectActivationTypes.CheckEveryGameTick;
+        if(spriteAnimation != null) {
+            this.animationList.add(spriteAnimation);
+        }
+        this.startTimeInSeconds = GameState.getInstance().getGameSeconds();
+        this.damageReductionRatio = damageReductionRatio;
+    }
+
 
     @Override
     public void activateEffect(GameObject target) {
@@ -99,7 +111,7 @@ public class DamageReduction implements EffectInterface {
         }
         SpriteAnimation clonedAnimation = (animation != null) ? animation.clone() : null;
 
-        DamageReduction copiedEffect = new DamageReduction(this.durationInSeconds, this.damageReductionRatio, clonedAnimation);
+        DamageReductionEffect copiedEffect = new DamageReductionEffect(this.durationInSeconds, this.damageReductionRatio, clonedAnimation);
         // Copy other necessary fields
         copiedEffect.startTimeInSeconds = this.startTimeInSeconds;
         copiedEffect.effectIdentifier = this.effectIdentifier;

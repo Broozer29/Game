@@ -8,6 +8,8 @@ public enum EffectIdentifiers {
     YellowBossVoidMoveSpeedModifier,
     TazerAttackDisable,
     CalmInChaosDamageBonusModifier,
+    VileEruptionDamageReduction,
+    BileIncreasesBileBitDamageModifier,
     PlasmaCoatedBulletsBurning,
     GasolineDormantExplosion,
     Ignite,

@@ -7,7 +7,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.Miss
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.SpecialAttackDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.*;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
-import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageReduction;
+import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageReductionEffect;
 import net.riezebos.bruus.tbd.game.movement.Direction;
 import net.riezebos.bruus.tbd.game.movement.MovementConfiguration;
 import net.riezebos.bruus.tbd.game.movement.Point;
@@ -94,20 +94,20 @@ public class FriendlyCreator {
         movementConfiguration.setLastUsedMovementSpeed(droneType.getMovementSpeed());
         movementConfiguration.setDirection(Direction.RIGHT);
         movementConfiguration.setDestination(ProtossUtils.getRandomPoint(owner));
-        DamageReduction damageReduction = new DamageReduction(9999999, 0.25f, null);
+        DamageReductionEffect damageReductionEffect = new DamageReductionEffect(9999999, 0.25f, null);
         Drone drone = null;
         switch (droneType) {
             case ProtossScout -> {
                 drone = new ProtossScout(spriteAnimationConfiguration, friendlyObjectConfiguration, movementConfiguration);
-                drone.addEffect(damageReduction);
+                drone.addEffect(damageReductionEffect);
             }
             case ProtossShuttle -> {
                 drone = new ProtossShuttle(spriteAnimationConfiguration, friendlyObjectConfiguration, movementConfiguration);
-                drone.addEffect(damageReduction);
+                drone.addEffect(damageReductionEffect);
             }
             case ProtossArbiter -> {
                 drone = new ProtossArbiter(spriteAnimationConfiguration, friendlyObjectConfiguration, movementConfiguration);
-                drone.addEffect(damageReduction);
+                drone.addEffect(damageReductionEffect);
             }
             case ProtossCorsair -> {
                 drone = new ProtossCorsair(spriteAnimationConfiguration, friendlyObjectConfiguration, movementConfiguration);

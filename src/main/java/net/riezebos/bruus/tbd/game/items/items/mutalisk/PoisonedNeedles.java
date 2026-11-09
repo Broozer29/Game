@@ -11,7 +11,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 public class PoisonedNeedles extends Item {
 
     public PoisonedNeedles() {
-        super(ItemEnums.PoisonedBile, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.PoisonedNeedles, 1, ItemApplicationEnum.CustomActivation);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -32,6 +32,10 @@ public class PoisonedNeedles extends Item {
 
         if(PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) != null){
             return false;
+        }
+
+        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.PoisonedBile) == null){
+            return false; //dont have the item required for this to work so dont offer it
         }
 
         return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);

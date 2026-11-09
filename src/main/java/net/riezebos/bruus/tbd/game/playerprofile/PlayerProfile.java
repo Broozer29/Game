@@ -140,4 +140,8 @@ public class PlayerProfile {
 
         return mutaliskUnlocked;
     }
+
+    public void setMutaliskUnlocked(boolean bool) {
+        this.mutaliskUnlocked = bool;
+    }
 }

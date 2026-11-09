@@ -48,9 +48,9 @@ public class PlayerInventory {
 
         if (DevTestSettings.infiniteMoney) {
             cashMoney = 999999999999f;
-            addItem(ItemEnums.ViralEruptionBileBits);
-            addItem(ItemEnums.ViralEruptionBileBits);
-            addItem(ItemEnums.ViralEruptionBileBits);
+            addItem(ItemEnums.VileEruptionBileBits);
+            addItem(ItemEnums.VileEruptionBileBits);
+            addItem(ItemEnums.VileEruptionBileBits);
         } else {
             cashMoney = 0;
         }
@@ -113,8 +113,8 @@ public class PlayerInventory {
 
     public Item createItemFromEnum(ItemEnums itemEnum) {
         switch (itemEnum) {
-            case ViralEruptionBileBits:
-                return new ViralEruptionBileBits();
+            case VileEruptionBileBits:
+                return new VileEruptionBileBits();
             case PoisonedNeedles:
                 return new PoisonedNeedles();
             case Recycler:
@@ -133,8 +133,8 @@ public class PlayerInventory {
                 return new MutaliskAttackSpeed();
             case ForcefulSpit:
                 return new BileTravelPlaceholder();
-            case InstantViralEruption:
-                return new InstantViralEruption();
+            case InstantVileEruption:
+                return new InstantVileEruption();
             case ThickHide:
                 return new ThickHide();
             case Consume:
@@ -235,8 +235,8 @@ public class PlayerInventory {
                 return new UpgradeFocusFire();
             case ElectricSupercharger:
                 return new ElectricSupercharger();
-            case ReflectiveShielding:
-                return new ReflectiveShielding();
+            case BarrierBackfire:
+                return new BarrierBackfire();
             case RingOfFire:
                 return new RingOfFire();
             case FieryImplosion:
@@ -327,6 +327,12 @@ public class PlayerInventory {
                 return new ProtossCorsairItem();
             case HighVelocityLasers:
                 return new HighVelocityLasers();
+            case VileEruptionDamageReduction:
+                return new VileEruptionDamageReduction();
+            case BileIncreasesBileBitDamagePlaceholder:
+                return new BileIncreasesBileBitDamagePlaceholder();
+            case BileBitVelocity:
+                return new BileBitVelocity();
             case Locked:
                 return null;
             default:

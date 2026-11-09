@@ -32,6 +32,7 @@ import net.riezebos.bruus.tbd.game.movement.Point;
 import net.riezebos.bruus.tbd.game.movement.pathfinders.HoverPathFinder;
 import net.riezebos.bruus.tbd.game.movement.pathfinders.PathFinder;
 import net.riezebos.bruus.tbd.game.movement.pathfinders.RegularPathFinder;
+import net.riezebos.bruus.tbd.game.playerprofile.PlayerProfileManager;
 import net.riezebos.bruus.tbd.game.util.ArmorCalculator;
 import net.riezebos.bruus.tbd.game.util.WithinVisualBoundariesCalculator;
 import net.riezebos.bruus.tbd.visualsandaudio.data.DataClass;
@@ -144,6 +145,13 @@ public class FinalBoss extends Enemy {
         super.triggerOnDeathActions();
         GameState.getInstance().setFinalBossDefeated(true);
         GameState.getInstance().setGameState(GameStatusEnums.Show_Level_Score_Card);
+
+        if(!PlayerProfileManager.getInstance().getLoadedProfile().isMutaliskUnlocked()) {
+//            BoardManager.getInstance().getShopBoard().addGUIAnimation(AchievementUnlockHelper.createUnlockGUIComponent(ImageEnums.CarrierUnlock)); //todo replace with actual graphic
+            PlayerProfileManager.getInstance().getLoadedProfile().setMutaliskUnlocked(true);
+            PlayerProfileManager.getInstance().exportCurrentProfile();
+//            AudioManager.getInstance().addAudio(AudioEnums.AchievementUnlocked);
+        }
     }
 
 

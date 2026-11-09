@@ -116,7 +116,7 @@ public class ShopRoller {
             attempts++;
         }
 
-        // If no item was found after MAX_ATTEMPTS, return an overclock
-        return ItemEnums.Overclock;
+        // If no item was found after MAX_ATTEMPTS, return a default bland item
+        return ItemEnums.BarrierBooster;
     }
 }

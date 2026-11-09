@@ -1,4 +1,104 @@
 package net.riezebos.bruus.tbd.game.items.effects.effectimplementations;
 
-public class DamageTakenModifierEffect {
+import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
+import net.riezebos.bruus.tbd.game.gamestate.GameState;
+import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
+import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
+import net.riezebos.bruus.tbd.game.items.effects.util.EffectAnimationHelper;
+import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteAnimation;
+
+import java.util.ArrayList;
+import java.util.List;
+
+//Marker effect: does nothing by itself, the attacker checks for this effect and multiplies its own damage with getDamageTakenModifier()
+//This way only specific sources (for example Bile Bits) deal increased damage, instead of ALL damage like DamageReductionEffect
+public class DamageTakenModifierEffect implements EffectInterface {
+
+    private double durationInSeconds;
+    private double startTimeInSeconds;
+    private boolean scaledToTarget = false;
+
+    private List<SpriteAnimation> animationList = new ArrayList<>();
+    private EffectIdentifiers effectIdentifier;
+    private EffectActivationTypes effectTypesEnums;
+    private float damageTakenModifier; //1.25 = 25% increased damage taken
+
+    public DamageTakenModifierEffect(EffectIdentifiers effectIdentifier, double durationInSeconds, float damageTakenModifier, SpriteAnimation spriteAnimation) {
+        this.effectIdentifier = effectIdentifier;
+        this.durationInSeconds = durationInSeconds;
+        this.effectTypesEnums = EffectActivationTypes.CheckEveryGameTick;
+        if (spriteAnimation != null) {
+            this.animationList.add(spriteAnimation);
+        }
+        this.startTimeInSeconds = GameState.getInstance().getGameSeconds();
+        this.damageTakenModifier = damageTakenModifier;
+    }
+
+    @Override
+    public void activateEffect(GameObject target) {
+        if (!this.animationList.isEmpty() && this.animationList.get(0) != null) {
+            if (!scaledToTarget) {
+                EffectAnimationHelper.scaleAnimation(target, this.animationList.get(0));
+                scaledToTarget = true;
+            }
+            this.animationList.get(0).setCenterCoordinates(target.getCenterXCoordinate(), target.getCenterYCoordinate());
+        }
+    }
+
+    @Override
+    public boolean shouldBeRemoved(GameObject gameObject) {
+        return GameState.getInstance().getGameSeconds() - startTimeInSeconds >= durationInSeconds;
+    }
+
+    public float getDamageTakenModifier() {
+        return damageTakenModifier;
+    }
+
+    @Override
+    public List<SpriteAnimation> getAnimations() {
+        return animationList;
+    }
+
+    @Override
+    public EffectActivationTypes getEffectTypesEnums() {
+        return this.effectTypesEnums;
+    }
+
+    @Override
+    public void resetDuration() {
+        this.startTimeInSeconds = GameState.getInstance().getGameSeconds();
+    }
+
+    @Override
+    public void increaseEffectStrength(GameObject gameObject) {
+        // does nothing
+    }
+
+    @Override
+    public EffectIdentifiers getEffectIdentifier() {
+        return effectIdentifier;
+    }
+
+    @Override
+    public EffectInterface copy() {
+        SpriteAnimation animation = null;
+        if (!this.animationList.isEmpty() && this.animationList.get(0) != null) {
+            animation = this.animationList.get(0);
+        }
+        SpriteAnimation clonedAnimation = (animation != null) ? animation.clone() : null;
+
+        DamageTakenModifierEffect copiedEffect = new DamageTakenModifierEffect(this.effectIdentifier, this.durationInSeconds, this.damageTakenModifier, clonedAnimation);
+        copiedEffect.startTimeInSeconds = this.startTimeInSeconds;
+        return copiedEffect;
+    }
+
+    @Override
+    public void removeEffect(GameObject gameObject) {
+        if (this.animationList.size() > 0 && this.animationList.get(0) != null) {
+            this.animationList.get(0).setInfiniteLoop(false);
+            this.animationList.get(0).setVisible(false);
+        }
+        this.animationList.clear();
+    }
 }

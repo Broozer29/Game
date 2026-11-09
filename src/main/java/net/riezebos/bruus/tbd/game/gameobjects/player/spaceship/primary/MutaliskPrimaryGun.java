@@ -1,9 +1,11 @@
 package net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.primary;
 
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.*;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskMissile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerPrimaryAttackTypes;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.PrimaryPlayerGun;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
+import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.BileTravelPlaceholder;
@@ -15,16 +17,40 @@ import net.riezebos.bruus.tbd.game.movement.pathfinders.PathFinder;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.SpriteConfiguration;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MutaliskPrimaryGun extends PrimaryPlayerGun {
 
     public static float damageRatio = 1f;
+    public static float detonationCooldownFraction = 0.35f;
+    public static float minimumTimeBeforeDetonation = 0.2f;
+    private boolean releasedSinceLastSpit = true;
+    private double lastSpitTime = -1;
+    private double nextSpitAllowedTime = 0;
 
     @Override
     public void fire(int xCoordinate, int yCoordinate, PlayerPrimaryAttackTypes playerAttackType, SpaceShip owner) {
         if (!owner.isAllowedToAttack()) {
             return;
         }
-        if (attackOffCooldown(owner)) {
+
+        double currentTime = GameState.getInstance().getGameSeconds();
+        boolean armed = currentTime >= lastSpitTime + minimumTimeBeforeDetonation;
+
+        List<MutaliskMissile> bileBalls = getActiveBileBalls(owner);
+        if (!bileBalls.isEmpty()) {
+            // Only detonate on a new press, otherwise holding fire would detonate the ball right after spitting it
+            if (releasedSinceLastSpit && armed) {
+                detonateBileBalls(bileBalls, owner);
+            }
+            return;
+        }
+
+        // A ball that ran out of travel or hit something leaves no cooldown, only the time since spitting it counts
+        if (armed && currentTime >= nextSpitAllowedTime) {
+            releasedSinceLastSpit = false;
+            lastSpitTime = currentTime;
             fireGenericBehaviour(owner);
             fireMissile(owner);
 
@@ -33,6 +59,31 @@ public class MutaliskPrimaryGun extends PrimaryPlayerGun {
                 fireSideCannonMissiles(owner, false);
             }
         }
+    }
+
+    @Override
+    public void stopFiring(SpaceShip owner) {
+        releasedSinceLastSpit = true;
+    }
+
+    private List<MutaliskMissile> getActiveBileBalls(SpaceShip owner) {
+        List<MutaliskMissile> bileBalls = new ArrayList<>();
+        for (Missile missile : MissileManager.getInstance().getMissiles()) {
+            if (missile instanceof MutaliskMissile mutaliskMissile && !mutaliskMissile.isBileBit()
+                    && mutaliskMissile.isVisible() && mutaliskMissile.getOwnerOrCreator() == owner) {
+                bileBalls.add(mutaliskMissile);
+            }
+        }
+        return bileBalls;
+    }
+
+    private void detonateBileBalls(List<MutaliskMissile> bileBalls, SpaceShip owner) {
+        for (MutaliskMissile bileBall : bileBalls) {
+            bileBall.detonate();
+        }
+
+        // Detonating doesn't count as an attack, so only a fraction of the attack cooldown applies before the next spit
+        nextSpitAllowedTime = GameState.getInstance().getGameSeconds() + (owner.getAttackSpeed() * detonationCooldownFraction);
     }
 
     private void fireMissile(SpaceShip owner) {

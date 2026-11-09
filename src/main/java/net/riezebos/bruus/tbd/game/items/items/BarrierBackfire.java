@@ -2,6 +2,7 @@ package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
+import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -9,15 +10,15 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 import java.util.Random;
 
-public class ReflectiveShielding extends Item {
+public class BarrierBackfire extends Item {
     public static float buffAmount = 4f;
     public static float procChance = 0.25f;
     public static float procChanceIncrease = 0.05f;
     private boolean shouldApply;
     private static Random random = new Random();
 
-    public ReflectiveShielding() {
-        super(ItemEnums.ReflectiveShielding, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+    public BarrierBackfire() {
+        super(ItemEnums.BarrierBackfire, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
         shouldApply = true;
     }
 
@@ -64,6 +65,6 @@ public class ReflectiveShielding extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        return true;
+        return !PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
     }
 }

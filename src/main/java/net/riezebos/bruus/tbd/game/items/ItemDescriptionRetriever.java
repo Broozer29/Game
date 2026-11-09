@@ -368,29 +368,29 @@ public class ItemDescriptionRetriever {
             //--------------------------------------Mutalisk items--------------------------------------
             case Consume -> {
                 return "For every " + Consume.killsRequiredPerHitPoint + " enemies you kill, gain " + Consume.hitsPointsGrantedPerKill + " permanent maximum health.";
-            }
+            } //relic
             case ThickHide -> {
                 return "Increases maximum health by " + Math.round(ThickHide.maxHitpointsModifier * 100) + "%";
             }
-            case InstantViralEruption -> {
-                return "Instead of charging up your SECONDARY_PLACEHOLDER now instantly releases and consumes " + Math.round(InstantViralEruption.hitpointsPerUse * 100) + " % of your maximum health.";
-            }
-            case ViralEruptionBileBits -> {
-                return "Vile Eruption now unleashes up to " + ViralEruptionBileBits.maxBileBits + " (+" + ViralEruptionBileBits.maxBileBits + ") bile bits based on the time spent charging Vile Eruption.";
+            case InstantVileEruption -> {
+                return "Instead of charging up your Vile Eruption now instantly releases and consumes " + Math.round(InstantVileEruption.hitpointsPerUse * 100) + " % of your maximum health.";
+            } //relic
+            case VileEruptionBileBits -> {
+                return "Vile Eruption now unleashes up to " + VileEruptionBileBits.maxBileBits + " (+" + VileEruptionBileBits.maxBileBits + ") bile bits based on the time spent charging Vile Eruption.";
             }
 
             case MutaliskAttackSpeed -> {
                 return "Increases attack speed by " + Math.round(MutaliskAttackSpeed.attackSpeedBonus * 100) + "%";
-            } //common
+            } //deprecated and marked for removal
             case BileBitPiercingPlaceholder -> {
                 return "Your Bile Bits now pierces through ALL enemies.";
-            }
+            } //relic
             case MutaliskSideCannons -> {
                 return "You spit 2 additional Biles.";
-            }
+            } //relic
             case PoisonedNeedles -> {
                 return "Your Bile Bits now also apply Poisoned Bile's poison.";
-            }
+            } //relic
 
             case PoisonedBile -> {
                 double damagePerSecond = (PoisonedBile.hpDamageRatio / DamageOverTime.damageInterval) * 100;
@@ -409,6 +409,15 @@ public class ItemDescriptionRetriever {
             }
             case RavenousRegeneration -> {
                 return "After your Bile damages an enemy, increase your passive health regeneration by " + Math.round(RavenousRegeneration.healingModifier * 100) + "% (+ " + Math.round(RavenousRegeneration.healingModifier * 100) + "%) for " + RavenousRegeneration.duration + " seconds.";
+            }
+            case VileEruptionDamageReduction -> {
+                return "Reduces damage taken from charging Vile Eruption by " + Math.round(VileEruptionDamageReduction.damageReductionPercentage * 100) + "%, additional stacks of this item have slightly diminished returns.";
+            }
+            case BileIncreasesBileBitDamagePlaceholder -> {
+                return "Damaging enemies with Bile increases their damage taken from Bile Bits by " + Math.round(BileIncreasesBileBitDamagePlaceholder.damageModifier * 100) + "% (+ " + Math.round(BileIncreasesBileBitDamagePlaceholder.damageModifier * 100) + "%) for " + BileIncreasesBileBitDamagePlaceholder.duration + " seconds.";
+            }
+            case BileBitVelocity -> {
+                return "Increases the speed of Bile Bits by " + Math.round(BileBitVelocity.speedModifier * 100) + "% (+ " + Math.round(BileBitVelocity.speedModifier * 100) + "%) and increases their travel range by " + Math.round(BileBitVelocity.rangeModifier * 100) + "% (+ " + Math.round(BileBitVelocity.rangeModifier * 100) + "%)";
             }
             //--------------------------------------Uncounted--------------------------------------
             case ArmorPiercingRounds -> {
@@ -435,8 +444,8 @@ public class ItemDescriptionRetriever {
             case PuncturingPierce -> { //different formula of *10 factor intead of 100, mathmatically no difference but this math perspective suits the user better
                 return "Your missiles now deal an additional " + Math.round(PuncturingPierce.damageIncreasePerMoveSpeedIncreaseModifier * 10) + "% additional damage for every 10% increased move speed.";
             }
-            case ReflectiveShielding -> {
-                return "Missiles that strike your shield have a " + Math.round(ReflectiveShielding.procChance * 100) + "% (+" + Math.round(ReflectiveShielding.procChanceIncrease * 100) + "%) chance to instead reflect back to their owner. Reflected missiles deal " + Math.round(ReflectiveShielding.buffAmount * 100) + "% increased damage.";
+            case BarrierBackfire -> {
+                return "Missiles that strike your shield have a " + Math.round(BarrierBackfire.procChance * 100) + "% (+" + Math.round(BarrierBackfire.procChanceIncrease * 100) + "%) chance to instead reflect back to their owner. Reflected missiles deal " + Math.round(BarrierBackfire.buffAmount * 100) + "% increased damage.";
             }
             case BombasticBarrier -> {
                 return "Your shield explodes upon breaking creating an explosion dealing " + Math.round(BombasticBarrier.modifierBonus * 100) + "% (+" + Math.round(BombasticBarrier.modifierBonus * 100) + "%) damage and stuns non-boss enemies for " + Math.round(BombasticBarrier.stunSeconds) + " seconds.";

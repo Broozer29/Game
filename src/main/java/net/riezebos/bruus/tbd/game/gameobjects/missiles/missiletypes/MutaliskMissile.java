@@ -4,8 +4,11 @@ import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.*;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
+import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
+import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageTakenModifierEffect;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.BileTravelPlaceholder;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.RavenousRegeneration;
 import net.riezebos.bruus.tbd.game.movement.Direction;
@@ -89,14 +92,32 @@ public class MutaliskMissile extends Missile {
             this.ownerOrCreator.heal(flatHealValue, true);
             detonateMissile(collidedObject);
 
-            if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RavenousRegeneration) != null && this.ownerOrCreator instanceof SpaceShip spaceShip){
+            if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RavenousRegeneration) != null && this.ownerOrCreator instanceof SpaceShip spaceShip) {
                 RavenousRegeneration ravenousRegeneration = (RavenousRegeneration) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RavenousRegeneration);
                 spaceShip.addEffect(ravenousRegeneration.createEffect());
+            }
+
+            Item bileBitDamageItem = PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.BileIncreasesBileBitDamagePlaceholder);
+            if (bileBitDamageItem != null) {
+                bileBitDamageItem.applyEffectToObject(collidedObject);
             }
         } else {
             super.pierceAndBounce(collidedObject);
         }
         this.setVisible(false);
+    }
+
+    @Override
+    public void dealDamageToGameObject(GameObject target) {
+        if (isBileBit && target.getEffectIfExists(EffectIdentifiers.BileIncreasesBileBitDamageModifier) instanceof DamageTakenModifierEffect damageTakenModifierEffect) {
+            //Only increase the damage for this hit, piercing Bile Bits can hit other enemies without the effect afterwards
+            float originalDamage = this.damage;
+            this.damage *= damageTakenModifierEffect.getDamageTakenModifier();
+            super.dealDamageToGameObject(target);
+            this.damage = originalDamage;
+            return;
+        }
+        super.dealDamageToGameObject(target);
     }
 
     private void detonateMissile(GameObject collidedObject) {
@@ -117,7 +138,7 @@ public class MutaliskMissile extends Missile {
         AnimationManager.getInstance().addUpperAnimation(spriteAnimation);
     }
 
-    private void detonate() {
+    public void detonate() {
         for (int i = 0; i < amountOfBileBits; i++) {
             MissileManager.getInstance().addExistingMissile(createBileBit(this, minDistanceRange, maxDistanceRange, baseMovementSpeed));
         }
@@ -137,14 +158,17 @@ public class MutaliskMissile extends Missile {
         MovementConfiguration movementConfiguration = missileCreator1.createMissileMovementConfig(
                 1, new DestinationPathFinder(), Direction.RIGHT
         );
-
-        Point destination = calculateBileBitDestination(owner, minDistanceRange, maxDistanceRange);
+        SpaceShip spaceShip = owner instanceof SpaceShip ship ? ship : (SpaceShip) owner.getOwnerOrCreator();
+        Point destination = calculateBileBitDestination(owner,
+                Math.round(minDistanceRange * spaceShip.getBileBitTravelRangeModifier()),
+                Math.round(maxDistanceRange * spaceShip.getBileBitTravelRangeModifier())
+        );
         movementConfiguration.setDestination(destination);
 
         boolean isFriendly = true;
 
         // Owner is either the SpaceShip itself (secondary gun) or a missile owned by the SpaceShip
-        SpaceShip spaceShip = owner instanceof SpaceShip ship ? ship : (SpaceShip) owner.getOwnerOrCreator();
+
         float damage = spaceShip.getDamage();
         boolean isExplosive = false;
         MissileConfiguration missileConfiguration = missileCreator1.createMissileConfiguration(MissileEnums.MutaliskMissile, damage, MissileEnums.MutaliskMissile.getDeathOrExplosionImageEnum(), isFriendly, isExplosive,
@@ -165,7 +189,7 @@ public class MutaliskMissile extends Missile {
         MutaliskMissile mutaliskMissile = (MutaliskMissile) missile;
         mutaliskMissile.isBileBit = true;
 
-        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.BileBitPiercingPlaceholder) != null){
+        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.BileBitPiercingPlaceholder) != null) {
             mutaliskMissile.setPiercesThroughObjects(true);
             mutaliskMissile.setMaximumAmountOfPierces(99999);
             mutaliskMissile.setAmountOfPiercesLeft(mutaliskMissile.getMaximumAmountOfPierces());
@@ -177,6 +201,7 @@ public class MutaliskMissile extends Missile {
     private int minDistanceRange = 90;
     private int maxDistanceRange = 200;
     private float baseMovementSpeed = 5.5f;
+
     public static Point calculateBileBitDestination(GameObject owner, int minDistanceRange, int maxDistanceRange) {
         double ownerCenterX = owner.getCenterXCoordinate();
         double ownerCenterY = owner.getCenterYCoordinate();
