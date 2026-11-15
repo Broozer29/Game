@@ -2,6 +2,11 @@
 
 All notable changes on the `Nelis` branch.
 
+## 2026-11-15
+
+### Changed
+- Internal: the Claude skill roster (`.claude/bindings/skill-roster.md`) gains three rows, so a gate reviewer dispatch waits for the Plan delivery skill and a move, rename or in-place `sed`/`perl` edit waits for the refactor skill. Nothing changes for players.
+
 ## 2026-10-30
 
 ### Added

@@ -33,6 +33,8 @@ before that file is first written. A file matching no row is unguarded.
 | pattern | skills |
 | --- | --- |
 | `bot-run\.sh\|check-jvm-options\.sh` | `bot-run` |
+| `(^\|[;&\|]\s*)(git\s+)?mv\s` | `refactor` |
+| `(^\|[;&\|]\s*)(sed\|perl)\s+-[a-zA-Z]*i\b.*\s\S+\s+\S+` | `refactor` |
 | `^(design-reviewer\|frontend-reviewer)\b\|^gate:` | `plan-delivery` |
 
 A pattern is an extended regular expression written in backticks, with every `|` inside it written `\|`. It is matched against the Bash command (heredoc bodies removed), the Agent call's `subagent_type` and `description`, or the WebFetch `url`. Every row whose pattern matches applies, and the skills of all matching rows must be invoked before the call runs. A skills cell of `refuse: <reason>` denies the call with that reason and no skill lifts it.
