@@ -2,6 +2,11 @@
 
 All notable changes on the `Nelis` branch.
 
+## 2026-11-21
+
+### Changed
+- Internal: the Claude skill roster (`.claude/bindings/skill-roster.md`) gains a row, so a `git commit`, `merge`, `pull`, `push` or `worktree` waits for the git skill, and loses the row for an in-place `sed`/`perl` edit. Nothing changes for players.
+
 ## 2026-11-15
 
 ### Changed
