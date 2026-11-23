@@ -41,10 +41,10 @@ public class CaptainSecondaryGun extends SecondaryPlayerGun {
         spriteAnimationConfiguration.setFrameDelay(3);
 
         SpecialAttackConfiguration missileConfiguration = new SpecialAttackConfiguration(damage, true, true, false, true, true, true);
+        missileConfiguration.setOwnerOrCreator(owner);
         SpecialAttack specialAttack = new ElectroShred(spriteAnimationConfiguration, missileConfiguration);
         specialAttack.setCenteredAroundObject(true);
         specialAttack.setScale(scale);
-        specialAttack.setOwnerOrCreator(owner);
 
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.AnionInverter) != null) {
             specialAttack.setTransparancyAlpha(false, 0.5f, 0);

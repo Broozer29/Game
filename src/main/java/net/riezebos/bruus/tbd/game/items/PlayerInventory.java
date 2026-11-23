@@ -48,9 +48,9 @@ public class PlayerInventory {
 
         if (DevTestSettings.infiniteMoney) {
             cashMoney = 999999999999f;
-            addItem(ItemEnums.VileEruptionBileBits);
-            addItem(ItemEnums.VileEruptionBileBits);
-            addItem(ItemEnums.VileEruptionBileBits);
+            addItem(ItemEnums.VileEruptionCreatesBileBitsOnKill);
+            addItem(ItemEnums.VileEruptionCreatesBileBitsOnKill);
+            addItem(ItemEnums.VileEruptionCreatesBileBitsOnKill);
         } else {
             cashMoney = 0;
         }
@@ -113,6 +113,12 @@ public class PlayerInventory {
 
     public Item createItemFromEnum(ItemEnums itemEnum) {
         switch (itemEnum) {
+            case BileDamageAtFullHealth:
+                return new BileDamageAtFullHealth();
+            case VileEruptionAdditionalExplosion:
+                return new VileEruptionAdditionalExplosion();
+            case VileEruptionPull:
+                return new VileEruptionPull();
             case VileEruptionBileBits:
                 return new VileEruptionBileBits();
             case PoisonedNeedles:
@@ -197,6 +203,8 @@ public class PlayerInventory {
                 return new ExplosiveGreed();
             case AdvancedOptics:
                 return new AdvancedOptics();
+            case VileEruptionCreatesBileBitsOnKill:
+                return new VileEruptionCreatesBileBitsOnKill();
             case PlatinumSponge:
                 return new PlatinumSponge();
             case EmergencyRepairBot:

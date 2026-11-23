@@ -1,5 +1,6 @@
 package net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks;
 
+import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.movement.Point;
 
 public class SpecialAttackConfiguration {
@@ -11,6 +12,7 @@ public class SpecialAttackConfiguration {
     private boolean destroysMissiles;
     private Point destination;
     private boolean isAllowedToApplyItemEffects;
+    private GameObject ownerOrCreator;
 
 
     public SpecialAttackConfiguration (float damage, boolean friendly, boolean allowedToDealDamage, boolean boxCollision, boolean allowRepeatedDamage, boolean destorysMissiles,
@@ -90,5 +92,13 @@ public class SpecialAttackConfiguration {
 
     public void setAllowedToApplyItemEffects (boolean allowedToApplyItemEffects) {
         isAllowedToApplyItemEffects = allowedToApplyItemEffects;
+    }
+
+    public GameObject getOwnerOrCreator () {
+        return ownerOrCreator;
+    }
+
+    public void setOwnerOrCreator (GameObject ownerOrCreator) {
+        this.ownerOrCreator = ownerOrCreator;
     }
 }

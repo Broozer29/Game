@@ -91,6 +91,13 @@ public class GameObject extends Sprite {
     protected int currentBoardBlock;
     protected int knockbackStrength;
 
+    //Push/pull applied on top of the movement path, handled by GameObjectMover
+    protected float externalForceVelocityX = 0;
+    protected float externalForceVelocityY = 0;
+    protected float externalForceRemainderX = 0; //Sub-pixel movement carried over to the next frame
+    protected float externalForceRemainderY = 0;
+    protected boolean externalForceActive = false;
+
 
     //Objects following this object
     protected List<GameObject> objectsFollowingThis = new ArrayList<GameObject>();
@@ -810,6 +817,45 @@ public class GameObject extends Sprite {
         this.movementConfiguration = movementConfiguration;
     }
 
+    public float getExternalForceVelocityX() {
+        return externalForceVelocityX;
+    }
+
+    public float getExternalForceVelocityY() {
+        return externalForceVelocityY;
+    }
+
+    public void setExternalForceVelocity(float velocityX, float velocityY) {
+        this.externalForceVelocityX = velocityX;
+        this.externalForceVelocityY = velocityY;
+        this.externalForceActive = velocityX != 0 || velocityY != 0;
+    }
+
+    public float getExternalForceRemainderX() {
+        return externalForceRemainderX;
+    }
+
+    public float getExternalForceRemainderY() {
+        return externalForceRemainderY;
+    }
+
+    public void setExternalForceRemainder(float remainderX, float remainderY) {
+        this.externalForceRemainderX = remainderX;
+        this.externalForceRemainderY = remainderY;
+    }
+
+    public boolean isExternalForceActive() {
+        return externalForceActive;
+    }
+
+    public void stopExternalForce() {
+        this.externalForceVelocityX = 0;
+        this.externalForceVelocityY = 0;
+        this.externalForceRemainderX = 0;
+        this.externalForceRemainderY = 0;
+        this.externalForceActive = false;
+    }
+
     public List<GameObject> getObjectsFollowingThis() {
         return objectsFollowingThis;
     }
@@ -1229,8 +1275,9 @@ public class GameObject extends Sprite {
 
     public void heal(float amount, boolean showAnim) {
         this.currentHitpoints += (amount * this.bonusHealMultiplier);
-        if (this.currentHitpoints > this.maxHitPoints) {
-            this.currentHitpoints = this.maxHitPoints;
+        //getMaxHitPoints() instead of the field, the SpaceShip adds bonuses like Consume on top of it
+        if (this.currentHitpoints > getMaxHitPoints()) {
+            this.currentHitpoints = getMaxHitPoints();
         }
 
         if (showAnim) {

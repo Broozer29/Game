@@ -29,10 +29,10 @@ public class FireFighterSecondaryGun extends SecondaryPlayerGun {
         float damage = owner.getSpecialAttackDamage();
         SpriteAnimationConfiguration spriteAnimationConfiguration = createConfig(xCoordinate, yCoordinate, ImageEnums.FireFighterFireShieldAppearing, 1, true);
         SpecialAttackConfiguration missileConfiguration = new SpecialAttackConfiguration(damage, true, true, false, true, true, true);
-        SpecialAttack specialAttack = new FireShield(spriteAnimationConfiguration, missileConfiguration, owner);
+        missileConfiguration.setOwnerOrCreator(owner);
+        SpecialAttack specialAttack = new FireShield(spriteAnimationConfiguration, missileConfiguration);
         specialAttack.setCenteredAroundObject(true);
         specialAttack.setScale(1.1f);
-        specialAttack.setOwnerOrCreator(owner);
         AudioManager.getInstance().addAudio(AudioEnums.Firewall);
         owner.addFollowingSpecialAttack(specialAttack);
         MissileManager.getInstance().addSpecialAttack(specialAttack);

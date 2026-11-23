@@ -34,7 +34,7 @@ public class Mutalisk extends Enemy {
         this.effects.add(spawnSpecialAttackOnDeath);
         //        SpawnProjectileOnDeath spawnProjectileOnDeath = new SpawnProjectileOnDeath(EffectActivationTypes.OnObjectDeath,
 //                EffectIdentifiers.MutaliskDeathMissiles,
-//                3, MissileEnums.DefaultAnimatedBullet, ImageEnums.MutaliskMissile, ImageEnums.MutaliskMissileImpact);
+//                3, MissileEnums.DefaultAnimatedBullet, ImageEnums.MutaliskBile, ImageEnums.MutaliskMissileImpact);
 //
 //        this.effects.add(spawnProjectileOnDeath);
     }

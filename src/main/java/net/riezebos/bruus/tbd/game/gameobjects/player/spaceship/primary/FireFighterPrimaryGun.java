@@ -49,7 +49,8 @@ public class FireFighterPrimaryGun extends PrimaryPlayerGun {
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, true);
             SpecialAttackConfiguration missileConfiguration = new SpecialAttackConfiguration(damage, true, true, false, true, false, true);
-            SpecialAttack specialAttack = new FlameThrower(spriteAnimationConfiguration, missileConfiguration, owner); //todo sloppy bugfix to pass owner here, I'd not add it to the constructor but this is a quick fix
+            missileConfiguration.setOwnerOrCreator(owner);
+            SpecialAttack specialAttack = new FlameThrower(spriteAnimationConfiguration, missileConfiguration);
             specialAttack.setCenteredAroundObject(true);
 
             if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.DistributedHeat) == null) {

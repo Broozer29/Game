@@ -41,6 +41,8 @@ public class SpecialAttack extends GameObject {
         this.currentBoardBlock = BoardBlockUpdater.getBoardBlock(xCoordinate);
         this.boxCollision = specialAttackConfiguration.isBoxCollision();
         this.destroysMissiles = specialAttackConfiguration.isDestroysMissiles();
+        this.ownerOrCreator = specialAttackConfiguration.getOwnerOrCreator();
+        this.appliesItemEffects = specialAttackConfiguration.isAllowedToApplyItemEffects();
 
         if (this.destroysMissiles) {
             this.damagesMissiles = false; //If it cant destroy them, dont damage them by default either.
@@ -60,14 +62,14 @@ public class SpecialAttack extends GameObject {
         }
 
 
-
         float damage = calculateDamage(target);
         boolean isACrit = false;
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.AdvancedOptics) != null) {
             AdvancedOptics advancedOptics = (AdvancedOptics) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.AdvancedOptics);
             isACrit = advancedOptics.rollCritDice();
             if (isACrit) {
-                if(ownerOrCreator instanceof SpaceShip spaceShip){
+                SpaceShip spaceShip = getSpaceShipOwner();
+                if (spaceShip != null) {
                     damage *= spaceShip.getCritDamageModifier();
                 } else {
                     damage *= 2;
@@ -82,17 +84,24 @@ public class SpecialAttack extends GameObject {
                     target.getCenterYCoordinate(), isACrit);
         }
 
-        if(isACrit && PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.CashInfusion) != null){
+        if (isACrit && PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.CashInfusion) != null) {
             CashInfusion.spawnCoin(this, target);
         }
     }
 
-    private float calculateDamage(GameObject target){
+    private SpaceShip getSpaceShipOwner() {
+        if (this.ownerOrCreator instanceof SpaceShip spaceShip) {
+            return spaceShip;
+        }
+        return null;
+    }
+
+    private float calculateDamage(GameObject target) {
         float damage = getDamage();
 
-        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.EphemeralBlaze) != null){
+        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.EphemeralBlaze) != null) {
             DamageOverTime ignite = (DamageOverTime) target.getEffectIfExists(EffectIdentifiers.Ignite);
-            if(ignite != null && ignite.getDotStacks() > 0){
+            if (ignite != null && ignite.getDotStacks() > 0) {
                 EphemeralBlaze ephemeralBlaze = (EphemeralBlaze) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.EphemeralBlaze);
                 damage = ephemeralBlaze.modifyDamage(damage, ignite.getDotStacks());
             }
@@ -184,7 +193,7 @@ public class SpecialAttack extends GameObject {
                     this.setAllowedToDealDamage(false);
                 }
 
-                if(this.knockbackStrength > 0){
+                if (this.knockbackStrength > 0) {
                     spaceShip.applyKnockback(collisionInfo, this.knockbackStrength);
                 }
             }

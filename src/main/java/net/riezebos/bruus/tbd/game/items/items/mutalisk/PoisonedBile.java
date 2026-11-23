@@ -1,7 +1,7 @@
 package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskMissile;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskBile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
@@ -35,8 +35,8 @@ public class PoisonedBile extends Item {
             return; //target is already dead
         }
 
-        if(applier instanceof MutaliskMissile mutaliskMissile){
-            if (mutaliskMissile.isBileBit() && PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.PoisonedNeedles) == null) {
+        if(applier instanceof MutaliskBile mutaliskBile){
+            if (mutaliskBile.isBileBit() && PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.PoisonedNeedles) == null) {
                 return; //don't apply if its a bilebit, unless the player has the relic
             }
         }

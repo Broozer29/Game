@@ -77,7 +77,6 @@ public enum ItemEnums {
     PoisonedNeedles(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Poisoned Needles", false),
 
     //Mutalisk items
-
     //defensive/healing
     ThickHide(ItemRarityEnums.Common, ImageEnums.Test_Image, "Thick Hide", false),
     MutaliskHealingBonus(ItemRarityEnums.Common, ImageEnums.Test_Image, "MutaliskHealingBonus", false),
@@ -86,13 +85,17 @@ public enum ItemEnums {
 
     //offensive/damage
     VileEruptionBileBits(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "Vile eruption bile bits", false),
-
     FragmentationSacs(ItemRarityEnums.Common, ImageEnums.Test_Image, "Fragmentation Sacs", false),
     PoisonedBile(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Poisoned Bile", false),
     BileIncreasesBileBitDamagePlaceholder(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Bile Increases Bile Bit Damage", false),
     BileBitVelocity(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Bile Bit Velocity", false),
+    VileEruptionCreatesBileBitsOnKill(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "Vile Eruption Creates Bile Bits", false),
+    VileEruptionAdditionalExplosion(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "Vile Eruption Additional Explosion", false),
+    BileDamageAtFullHealth(ItemRarityEnums.Common, ImageEnums.Test_Image, "Predatory Metabolism", false),
 
     //other/utlity
+    VileEruptionPull(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "VileEruptionPull", false),
+
 
 
     //deprecated/no longer used
@@ -165,7 +168,7 @@ public enum ItemEnums {
 
     public static ItemEnums getRandomItemByRarity(ItemRarityEnums category) {
         List<ItemEnums> matchingItems = new ArrayList<>();
-        if(category.equals(ItemRarityEnums.Locked)) {
+        if (category.equals(ItemRarityEnums.Locked)) {
             return ItemEnums.Locked;
         }
 

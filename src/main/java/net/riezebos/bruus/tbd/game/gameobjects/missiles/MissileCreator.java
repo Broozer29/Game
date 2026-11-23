@@ -80,7 +80,7 @@ public class MissileCreator {
                 return new YellowBossOrb(upgradeConfig(spriteConfiguration, 0), missileConfiguration, movementConfiguration);
             }
             case MutaliskMissile -> {
-                return new MutaliskMissile(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);
+                return new MutaliskBile(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);
             }
             case FinalBossTrackingMissileGrenade -> {
                 return new FinalBossMine(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);

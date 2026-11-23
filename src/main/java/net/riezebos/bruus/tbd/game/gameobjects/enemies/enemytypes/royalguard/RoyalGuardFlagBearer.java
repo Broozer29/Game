@@ -82,8 +82,8 @@ public class RoyalGuardFlagBearer extends Enemy {
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(missileSpriteConfiguration, 2, false);
 
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(this.getDamage(), false, true, false, false, false, false);
+        specialAttackConfiguration.setOwnerOrCreator(this);
         SpecialAttack specialAttack = new FlagBearerPulse(spriteAnimationConfiguration, specialAttackConfiguration);
-        specialAttack.setOwnerOrCreator(this);
         specialAttack.setObjectType("Flamer Special Attack");
 
         specialAttack.setObjectToCenterAround(this);

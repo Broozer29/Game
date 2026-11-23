@@ -83,8 +83,8 @@ public class CarrierBeacon extends Drone {
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(missileSpriteConfiguration, 2, false);
 
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(damage, true, true, false, false, false, false);
+        specialAttackConfiguration.setOwnerOrCreator(this);
         SpecialAttack specialAttack = new CircularPulseAttack(spriteAnimationConfiguration, specialAttackConfiguration);
-        specialAttack.setOwnerOrCreator(this);
         specialAttack.setObjectToCenterAround(this);
         specialAttack.setCenteredAroundObject(true);
 

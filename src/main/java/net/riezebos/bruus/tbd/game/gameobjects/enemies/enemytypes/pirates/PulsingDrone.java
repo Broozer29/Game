@@ -70,6 +70,7 @@ public class PulsingDrone extends Enemy {
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(missileSpriteConfiguration, 3, false);
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(this.getDamage(), false,
                 true, false, false, false, false);
+        specialAttackConfiguration.setOwnerOrCreator(this);
         SpecialAttack specialAttack = new SpecialAttack(spriteAnimationConfiguration, specialAttackConfiguration);
         SpriteAnimation animation = createDebuffAnimation();
         specialAttack.setDestroysMissiles(false);
@@ -77,7 +78,6 @@ public class PulsingDrone extends Enemy {
         EffectInterface effect = new ModifyMovementSpeedEffect(-0.5f,1.5, animation, EffectIdentifiers.PulsingDroneSlow);
         specialAttack.addEffectToApply(effect);
 
-        specialAttack.setOwnerOrCreator(this);
         specialAttack.setAllowRepeatedDamage(false);
         specialAttack.setObjectType("Pulsing Drone Energy Circle Attack");
         specialAttack.getAnimation().setCenterCoordinates(this.getCenterXCoordinate(), this.getCenterYCoordinate());

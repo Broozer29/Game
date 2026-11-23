@@ -1,6 +1,5 @@
 package net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks;
 
-import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -15,7 +14,7 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.Sprit
 public class FlameThrower extends SpecialAttack {
 
 
-    public FlameThrower(SpriteAnimationConfiguration spriteAnimationConfiguration, SpecialAttackConfiguration missileConfiguration, GameObject owner) {
+    public FlameThrower(SpriteAnimationConfiguration spriteAnimationConfiguration, SpecialAttackConfiguration missileConfiguration) {
         super(spriteAnimationConfiguration, missileConfiguration);
         this.setObjectType("FlameThrower");
         this.allowRepeatedDamage = true;
@@ -23,7 +22,6 @@ public class FlameThrower extends SpecialAttack {
         super.damagesMissiles = true;
         super.maxHPDamagePercentageForMissiles = 0.045f;
         super.visualLayer = VisualLayer.Lower;
-        this.ownerOrCreator = owner;
         initIgniteEffect();
 
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.FireWithoutGasIsAss) != null) {

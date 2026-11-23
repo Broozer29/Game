@@ -38,9 +38,6 @@ public class UpgradeFocusFire extends Item {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier) || PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter)){
-            return false;
-        }
 
         if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ModuleScorch) != null){
             return false;
@@ -62,6 +59,6 @@ public class UpgradeFocusFire extends Item {
             return false;
         }
 
-        return true;
+        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
     }
 }

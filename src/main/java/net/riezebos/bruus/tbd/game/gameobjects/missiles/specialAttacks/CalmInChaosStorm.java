@@ -13,7 +13,7 @@ public class CalmInChaosStorm extends SpecialAttack {
 
 
     private float originalDamage = 0;
-    private CalmInChaosStorm(SpriteAnimationConfiguration spriteAnimationConfiguration, SpecialAttackConfiguration missileConfiguration, SpaceShip owner) {
+    private CalmInChaosStorm(SpriteAnimationConfiguration spriteAnimationConfiguration, SpecialAttackConfiguration missileConfiguration) {
         super(spriteAnimationConfiguration, missileConfiguration);
         this.setObjectType("FireShield");
         this.allowRepeatedDamage = true;
@@ -22,7 +22,6 @@ public class CalmInChaosStorm extends SpecialAttack {
         this.damagesMissiles = false;
         this.visualLayer = VisualLayer.Lower;
         this.setTransparancyAlpha(true, 0.05f, 0.025f);
-        this.ownerOrCreator = owner;
         this.centeredAroundObject = true;
         this.originalDamage = this.getDamage();
     }
@@ -70,8 +69,9 @@ public class CalmInChaosStorm extends SpecialAttack {
                 false,
                 false
         );
+        specialAttackConfiguration.setOwnerOrCreator(owner);
 
-        CalmInChaosStorm calmInChaosStorm = new CalmInChaosStorm(spriteAnimationConfiguration, specialAttackConfiguration, owner);
+        CalmInChaosStorm calmInChaosStorm = new CalmInChaosStorm(spriteAnimationConfiguration, specialAttackConfiguration);
         calmInChaosStorm.addYOffset(10);
         return calmInChaosStorm;
     }

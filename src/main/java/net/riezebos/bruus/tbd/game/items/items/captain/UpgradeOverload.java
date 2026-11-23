@@ -6,6 +6,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
+import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class UpgradeOverload extends Item {
@@ -30,6 +31,10 @@ public class UpgradeOverload extends Item {
     @Override
     public boolean isAvailable(){
         if(!this.itemEnum.isEnabled()){
+            return false;
+        }
+
+        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.GuardianDrone) == null){
             return false;
         }
 

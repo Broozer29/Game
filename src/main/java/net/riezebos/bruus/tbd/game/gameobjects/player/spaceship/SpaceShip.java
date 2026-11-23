@@ -239,14 +239,14 @@ public class SpaceShip extends GameObject {
         this.hasAttack = true;
 
         this.currentHitpoints = playerStats.getMaxHitPoints() * this.maxHitpointsModifier;
-        this.maxHitPoints = playerStats.getMaxHitPoints() * this.maxShieldModifier;
-        this.currentShieldPoints = playerStats.getMaxShieldHitPoints();
-        this.maxShieldPoints = playerStats.getMaxShieldHitPoints();
+        this.maxHitPoints = playerStats.getMaxHitPoints() * this.maxHitpointsModifier;
+        this.currentShieldPoints = playerStats.getMaxShieldHitPoints() * this.maxShieldModifier;
+        this.maxShieldPoints = playerStats.getMaxShieldHitPoints() * this.maxShieldModifier;
         applyOnCreationEffects();
 
         //Again cause Glass Cannon modifies this, so we need to recalculate it if this item exists. Obvious code smell
         this.currentHitpoints = playerStats.getMaxHitPoints() * this.maxHitpointsModifier;
-        this.maxHitPoints = playerStats.getMaxHitPoints() * this.maxShieldModifier;
+        this.maxHitPoints = playerStats.getMaxHitPoints() * this.maxHitpointsModifier;
     }
 
     private void applyOnCreationEffects() {
@@ -382,7 +382,7 @@ public class SpaceShip extends GameObject {
 
     private void changeHitPoints(float change) {
         this.currentHitpoints += change;
-        float maxHitPoints = playerStats.getMaxHitPoints();
+        float maxHitPoints = getMaxHitPoints();
         if (this.currentHitpoints > maxHitPoints) {
             this.currentHitpoints = maxHitPoints;
         }

@@ -1,6 +1,6 @@
 package net.riezebos.bruus.tbd.guiboards.boardcreators;
 
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskMissile;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskBile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.primary.FireFighterPrimaryGun;
@@ -230,7 +230,7 @@ public class ClassSelectionBoardCreator {
                 return ClassDescription.getInstance(PlayerClass.Carrier).getUnlockCondition();
             case Mutalisk:
                 if (PlayerProfileManager.getInstance().getLoadedProfile().isMutaliskUnlocked()) {
-                    return "Spit a ball of Bile that explodes after a short distance. Exploding Bile creates Bile Bits that damages enemies. If Bile strikes an enemy instead, deal " + Math.round(MutaliskPrimaryGun.damageRatio * 100) + "% damage and heal for " + Math.round(MutaliskMissile.healAmount) + " hitpoints.";
+                    return "Spit a ball of Bile that explodes after a short distance. Exploding Bile creates Bile Bits that damages enemies. If Bile strikes an enemy instead, deal " + Math.round(MutaliskPrimaryGun.damageRatio * 100) + "% damage and heal for " + Math.round(MutaliskBile.healAmount) + " hitpoints.";
                 }
 
                 return ClassDescription.getInstance(PlayerClass.Mutalisk).getUnlockCondition();

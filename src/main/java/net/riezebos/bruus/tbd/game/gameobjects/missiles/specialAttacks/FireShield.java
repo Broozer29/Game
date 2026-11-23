@@ -1,6 +1,5 @@
 package net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks;
 
-import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.*;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
@@ -22,9 +21,8 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.Sprit
 public class FireShield extends SpecialAttack {
     private double gamesecondsStarted;
     private double duration;
-    public FireShield (SpriteAnimationConfiguration spriteAnimationConfiguration, SpecialAttackConfiguration missileConfiguration, GameObject owner) {
+    public FireShield (SpriteAnimationConfiguration spriteAnimationConfiguration, SpecialAttackConfiguration missileConfiguration) {
         super(spriteAnimationConfiguration, missileConfiguration);
-        this.ownerOrCreator = owner;
         this.setObjectType("FireShield");
         this.allowRepeatedDamage = true;
         this.appliesOnHitEffects = true;

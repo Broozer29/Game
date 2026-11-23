@@ -11,8 +11,8 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class Consume extends Item {
 
-    public static int hitsPointsGrantedPerKill = 1;
-    public static int killsRequiredPerHitPoint = 10;
+    public static float hitsPointsGrantedPerKill = 0.25f;
+    public static int killsRequiredPerHitPoint = 1;
     private int killsAcquiredBeforeCounting = -100;
     public static int currentKillCount = 0;
     public static float currentMaxHpBonus = 0;

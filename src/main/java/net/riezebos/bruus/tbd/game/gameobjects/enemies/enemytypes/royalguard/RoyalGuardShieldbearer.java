@@ -100,11 +100,11 @@ public class RoyalGuardShieldbearer extends Enemy {
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration1, 2, true);
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(this.damage, this.isFriendly(), true, false, true, true, false);
+        specialAttackConfiguration.setOwnerOrCreator(this);
         frontShield = new FrontShield(spriteAnimationConfiguration, specialAttackConfiguration);
         frontShield.setCenterCoordinates(this.getCenterXCoordinate(), this.getCenterYCoordinate());
         frontShield.rotateObjectTowardsAngle(this.rotationAngle, false);
 //        frontShield.addXOffset(this.movementRotation.equals(Direction.RIGHT) ? 40 : -40); //assume this guy only goes left/right in a straight line, otherwise this offset breaks if he moves diagonally
-        frontShield.setOwnerOrCreator(this);
         frontShield.setTransparancyAlpha(true, 0.05f, 0.035f);
         MissileManager.getInstance().addSpecialAttack(frontShield);
     }

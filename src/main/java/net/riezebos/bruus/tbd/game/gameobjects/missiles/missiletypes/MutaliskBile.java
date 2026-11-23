@@ -3,6 +3,7 @@ package net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.*;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
+import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.primary.MutaliskPrimaryGun;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -21,7 +22,7 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteAnimation;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.SpriteAnimationConfiguration;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.SpriteConfiguration;
 
-public class MutaliskMissile extends Missile {
+public class MutaliskBile extends Missile {
 
     private boolean firstTimeMoved = false;
     private int stepsInPath = 0;
@@ -32,7 +33,7 @@ public class MutaliskMissile extends Missile {
     private double gameSecondsSinceLastBileItemActivation = 0;
     private int amountOfBileBits = 20;
 
-    public MutaliskMissile(SpriteAnimationConfiguration spriteConfiguration, MissileConfiguration missileConfiguration, MovementConfiguration movementConfiguration) {
+    public MutaliskBile(SpriteAnimationConfiguration spriteConfiguration, MissileConfiguration missileConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteConfiguration, missileConfiguration, movementConfiguration);
         initDestructionAnimation(missileConfiguration);
         this.isDamageable = false;
@@ -70,7 +71,7 @@ public class MutaliskMissile extends Missile {
                 !isBileBit &&
                 GameState.getInstance().getGameSeconds() - gameSecondsSinceLastBileItemActivation > BileTravelPlaceholder.timeBetweenExplosion) {
             for (int i = 0; i < amountOfBileBits; i++) {
-                createBileBit(this, minDistanceRange, maxDistanceRange, baseMovementSpeed);
+                createBileBit(this, new Point(this.getCenterXCoordinate(), this.getCenterYCoordinate()), minDistanceRange, maxDistanceRange, baseMovementSpeed);
             }
             gameSecondsSinceLastBileItemActivation = GameState.getInstance().getGameSeconds();
         }
@@ -91,6 +92,11 @@ public class MutaliskMissile extends Missile {
         if (!isBileBit) {
             this.ownerOrCreator.heal(flatHealValue, true);
             detonateMissile(collidedObject);
+
+            // Hitting something counts as a detonation, otherwise spitting point blank skips the detonation cooldown
+            if (this.ownerOrCreator instanceof SpaceShip spaceShip && spaceShip.getSpaceShipRegularGun() instanceof MutaliskPrimaryGun mutaliskPrimaryGun) {
+                mutaliskPrimaryGun.applyDetonationCooldown(spaceShip);
+            }
 
             if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RavenousRegeneration) != null && this.ownerOrCreator instanceof SpaceShip spaceShip) {
                 RavenousRegeneration ravenousRegeneration = (RavenousRegeneration) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RavenousRegeneration);
@@ -139,19 +145,24 @@ public class MutaliskMissile extends Missile {
     }
 
     public void detonate() {
-        for (int i = 0; i < amountOfBileBits; i++) {
-            MissileManager.getInstance().addExistingMissile(createBileBit(this, minDistanceRange, maxDistanceRange, baseMovementSpeed));
-        }
+        createBileBits();
         this.setVisible(false);
     }
 
-    public static Missile createBileBit(GameObject owner, int minDistanceRange, int maxDistanceRange, float baseMovementSpeed) {
-        int centerXCoordinate = Math.toIntExact(Math.round(owner.getCenterXCoordinate() + (owner.getWidth() * 0.25)));
-        int centerYCoordinate = Math.toIntExact(Math.round(owner.getCenterYCoordinate() + (owner.getHeight() * 0.25)));
+    public void createBileBits() {
+        for (int i = 0; i < amountOfBileBits; i++) {
+            MissileManager.getInstance().addExistingMissile(createBileBit(this, new Point(this.getCenterXCoordinate(), this.getCenterYCoordinate()), minDistanceRange, maxDistanceRange, baseMovementSpeed));
+        }
+    }
+
+    // Origin is the spawn location of the bile bit, the owner is only used to find the SpaceShip that created it
+    public static Missile createBileBit(GameObject owner, Point origin, int minDistanceRange, int maxDistanceRange, float baseMovementSpeed) {
+        int centerXCoordinate = origin.getX();
+        int centerYCoordinate = origin.getY();
         float scale = 0.25f;
 
         MissileCreator missileCreator1 = MissileCreator.getInstance();
-        SpriteConfiguration spriteConfiguration = missileCreator1.createMissileSpriteConfig(owner.getCenterXCoordinate(), owner.getCenterYCoordinate(),
+        SpriteConfiguration spriteConfiguration = missileCreator1.createMissileSpriteConfig(centerXCoordinate, centerYCoordinate,
                 MissileEnums.MutaliskMissile.getImageType(), scale);
 
         // Initial speed doesn't matter, will be recalculated after destination is set
@@ -159,7 +170,7 @@ public class MutaliskMissile extends Missile {
                 1, new DestinationPathFinder(), Direction.RIGHT
         );
         SpaceShip spaceShip = owner instanceof SpaceShip ship ? ship : (SpaceShip) owner.getOwnerOrCreator();
-        Point destination = calculateBileBitDestination(owner,
+        Point destination = calculateBileBitDestination(origin,
                 Math.round(minDistanceRange * spaceShip.getBileBitTravelRangeModifier()),
                 Math.round(maxDistanceRange * spaceShip.getBileBitTravelRangeModifier())
         );
@@ -186,25 +197,26 @@ public class MutaliskMissile extends Missile {
         double distance = Math.sqrt(Math.pow(destination.getX() - centerXCoordinate, 2) + Math.pow(destination.getY() - centerYCoordinate, 2));
         float normalizedSpeed = (float) (distance / maxDistanceRange) * baseMovementSpeed;
         missile.getMovementConfiguration().setMovementSpeed(normalizedSpeed);
-        MutaliskMissile mutaliskMissile = (MutaliskMissile) missile;
-        mutaliskMissile.isBileBit = true;
+        MutaliskBile mutaliskBile = (MutaliskBile) missile;
+        mutaliskBile.isBileBit = true;
 
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.BileBitPiercingPlaceholder) != null) {
-            mutaliskMissile.setPiercesThroughObjects(true);
-            mutaliskMissile.setMaximumAmountOfPierces(99999);
-            mutaliskMissile.setAmountOfPiercesLeft(mutaliskMissile.getMaximumAmountOfPierces());
+            mutaliskBile.setPiercesThroughObjects(true);
+            mutaliskBile.setMaximumAmountOfPierces(99999);
+            mutaliskBile.setAmountOfPiercesLeft(mutaliskBile.getMaximumAmountOfPierces());
         }
 
         return missile;
     }
 
-    private int minDistanceRange = 90;
-    private int maxDistanceRange = 200;
-    private float baseMovementSpeed = 5.5f;
+    // Shared by every source of bile bits, the SpaceShip's bile bit travel range modifier is applied on top in createBileBit
+    public static int minDistanceRange = 90;
+    public static int maxDistanceRange = 200;
+    public static float baseMovementSpeed = 5.5f;
 
-    public static Point calculateBileBitDestination(GameObject owner, int minDistanceRange, int maxDistanceRange) {
-        double ownerCenterX = owner.getCenterXCoordinate();
-        double ownerCenterY = owner.getCenterYCoordinate();
+    public static Point calculateBileBitDestination(Point origin, int minDistanceRange, int maxDistanceRange) {
+        double ownerCenterX = origin.getX();
+        double ownerCenterY = origin.getY();
 
         // Random distance between min and max
         double distance = minDistanceRange + (Math.random() * (maxDistanceRange - minDistanceRange));

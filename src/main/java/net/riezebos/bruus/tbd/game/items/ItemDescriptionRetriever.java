@@ -25,29 +25,41 @@ public class ItemDescriptionRetriever {
 
 
     /*
-            ITEM DISTRIBUTION AS OF 01-07-2026 (shared items are included)
-                                (generics + class specific + shared = total amount)
-                                (It's out of date now, a recount is needed)
+            ITEM DISTRIBUTION AS OF 23-11-2026 (only enabled items, based on isAvailable())
+                (universal + mechanical + shared + class specific = total amount)
+                universal:      available to every class, Mutalisk included
+                mechanical:     available to Captain, FireFighter and Carrier, not the Mutalisk
+                shared:         available to exactly two classes
+                Relics are offered in the relic selection, everything else can be rolled in the shop
+
             CAPTAIN:
-                Relics:         7 + 6 + 1   = 14
-                Legendaries:    4 + 3 + 1   = 8
-                Rares:          4 + 2       = 6
-                Commons:        6 + 3 + 1   = 10
-                TOTAL:                      = 37 (24 can be rolled in the shop)
+                Relics:         7 + 1 + 0 + 9   = 17
+                Legendaries:    2 + 2 + 2 + 4   = 10
+                Rares:          0 + 2 + 2 + 4   = 8
+                Commons:        1 + 4 + 2 + 3   = 10
+                TOTAL:                          = 45 (28 can be rolled in the shop)
 
             FIREFIGHTER:
-                Relics:         7 + 5 + 1   = 13
-                Legendaries:    4 + 5 + 1   = 10
-                Rares:          4 + 3       = 7
-                Commons:        6 + 2       = 8
-                TOTAL:                      = 37 (25 can be rolled in the shop)
+                Relics:         7 + 1 + 0 + 6   = 14
+                Legendaries:    2 + 2 + 1 + 6   = 11
+                Rares:          0 + 2 + 2 + 3   = 7
+                Commons:        1 + 4 + 1 + 2   = 8
+                TOTAL:                          = 40 (26 can be rolled in the shop)
 
             CARRIER:
-                Relics:         7 + 3       = 10
-                Legendaries:    4 + 4 + 1   = 9
-                Rares:          5 + 6       = 11
-                Commons:        5 + 2 + 1   = 8
-                TOTAL:                      = 38 (29 can be rolled in the shop)
+                Relics:         7 + 1 + 0 + 3   = 11
+                Legendaries:    2 + 2 + 1 + 4   = 9
+                Rares:          0 + 2 + 0 + 5   = 7
+                Commons:        1 + 4 + 1 + 2   = 8
+                TOTAL:                          = 35 (24 can be rolled in the shop)
+
+            MUTALISK:
+                Relics:         7 + 0 + 0 + 6   = 13
+                Legendaries:    2 + 0 + 0 + 4   = 6
+                Rares:          0 + 0 + 0 + 5   = 5
+                Commons:        1 + 0 + 0 + 3   = 4
+                TOTAL:                          = 28 (15 can be rolled in the shop)
+
 
      */
 
@@ -366,52 +378,50 @@ public class ItemDescriptionRetriever {
 
 
             //--------------------------------------Mutalisk items--------------------------------------
+            //---------Relics
             case Consume -> {
-                return "For every " + Consume.killsRequiredPerHitPoint + " enemies you kill, gain " + Consume.hitsPointsGrantedPerKill + " permanent maximum health.";
-            } //relic
-            case ThickHide -> {
-                return "Increases maximum health by " + Math.round(ThickHide.maxHitpointsModifier * 100) + "%";
+                return "Whenever you kill an enemy, permanently increase your maximum health " + String.format("%.2f", Consume.hitsPointsGrantedPerKill) + ".";
             }
             case InstantVileEruption -> {
-                return "Instead of charging up your Vile Eruption now instantly releases and consumes " + Math.round(InstantVileEruption.hitpointsPerUse * 100) + " % of your maximum health.";
-            } //relic
+                return "Vile Eruption no longer charges. Instead it releases instantly and consumes up to " + Math.round(InstantVileEruption.hitpointsPerUse * 100) + " % of your maximum health and converts this into bonnus damage.";
+            }
+            case BileBitPiercingPlaceholder -> {
+                return "Your Bile Bits now pierces through ALL enemies.";
+            }
+            case MutaliskSideCannons -> {
+                return "You spit 2 additional Biles.";
+            }
+            case PoisonedNeedles -> {
+                return "Your Bile Bits now also apply Poisoned Bile's poison.";
+            }
+            case ForcefulSpit -> {
+                return "Increases the range of Bile by " + Math.round(BileTravelPlaceholder.bonusTravelRange * 100) + "% and causes it to release Bile Bits whilst traveling.";
+            }
+            //---------Legendary
+            case VileEruptionPull -> {
+                return "Vile Eruption now pulls enemies towards you. Additional stacks increase the strength and range of the pull by " + Math.round(VileEruptionPull.pullRangeModifierBonus * 100) + "%";
+            }
             case VileEruptionBileBits -> {
                 return "Vile Eruption now unleashes up to " + VileEruptionBileBits.maxBileBits + " (+" + VileEruptionBileBits.maxBileBits + ") bile bits based on the time spent charging Vile Eruption.";
             }
-
-            case MutaliskAttackSpeed -> {
-                return "Increases attack speed by " + Math.round(MutaliskAttackSpeed.attackSpeedBonus * 100) + "%";
-            } //deprecated and marked for removal
-            case BileBitPiercingPlaceholder -> {
-                return "Your Bile Bits now pierces through ALL enemies.";
-            } //relic
-            case MutaliskSideCannons -> {
-                return "You spit 2 additional Biles.";
-            } //relic
-            case PoisonedNeedles -> {
-                return "Your Bile Bits now also apply Poisoned Bile's poison.";
-            } //relic
-
+            case VileEruptionCreatesBileBitsOnKill -> {
+                return "Enemies killed by Vile Eruption now create " + VileEruptionCreatesBileBitsOnKill.bileBitsCreatedOnKill + " (+" + VileEruptionCreatesBileBitsOnKill.bileBitsCreatedOnKill + ") bile bits.";
+            }
+            case VileEruptionAdditionalExplosion -> {
+                return "Vile Eruption explodes " + VileEruptionAdditionalExplosion.additionalExplosionPerStack + " (+" + VileEruptionAdditionalExplosion.additionalExplosionPerStack + ") additional time(s), additional Vile Eruptions deal " + Math.round(VileEruptionAdditionalExplosion.damageModifier * 100) + "% damage.";
+            }
+            //---------Rare
             case PoisonedBile -> {
                 double damagePerSecond = (PoisonedBile.hpDamageRatio / DamageOverTime.damageInterval) * 100;
                 return "Your Bile applies a permanent poison that deals damage over time. Enemies take " +
                         Math.round(damagePerSecond) +
                         "% (+" + Math.round(damagePerSecond) + "%) of their maximum hitpoints per second. Reduced effectiveness against Bosses. Your Bile heals you for the damage it deals.";
             }
-            case MutaliskHealingBonus -> {
-                return "Increases ALL healing by " + Math.round(MutaliskHealingBonus.healingBonus * 100) + "%";
-            }
-            case ForcefulSpit -> {
-                return "Increases the range of Bile by " + Math.round(BileTravelPlaceholder.bonusTravelRange * 100) + "% and causes it to release Bile Bits whilst traveling.";
-            }
-            case FragmentationSacs -> {
-                return "Increases the amount of Bile Bits created from Bile by " + FragmentationSacs.bonusBileBits + ".";
-            }
             case RavenousRegeneration -> {
-                return "After your Bile damages an enemy, increase your passive health regeneration by " + Math.round(RavenousRegeneration.healingModifier * 100) + "% (+ " + Math.round(RavenousRegeneration.healingModifier * 100) + "%) for " + RavenousRegeneration.duration + " seconds.";
+                return "After Bile damages an enemy, increase your passive health regeneration by " + Math.round(RavenousRegeneration.healingModifier * 100) + "% (+ " + Math.round(RavenousRegeneration.healingModifier * 100) + "%) for " + RavenousRegeneration.duration + " seconds.";
             }
             case VileEruptionDamageReduction -> {
-                return "Reduces damage taken from charging Vile Eruption by " + Math.round(VileEruptionDamageReduction.damageReductionPercentage * 100) + "%, additional stacks of this item have slightly diminished returns.";
+                return "Reduces all damage taken whilst charging Vile Eruption by " + Math.round(VileEruptionDamageReduction.damageReductionPercentage * 100) + "%, additional stacks of this item have slightly diminished returns.";
             }
             case BileIncreasesBileBitDamagePlaceholder -> {
                 return "Damaging enemies with Bile increases their damage taken from Bile Bits by " + Math.round(BileIncreasesBileBitDamagePlaceholder.damageModifier * 100) + "% (+ " + Math.round(BileIncreasesBileBitDamagePlaceholder.damageModifier * 100) + "%) for " + BileIncreasesBileBitDamagePlaceholder.duration + " seconds.";
@@ -419,6 +429,24 @@ public class ItemDescriptionRetriever {
             case BileBitVelocity -> {
                 return "Increases the speed of Bile Bits by " + Math.round(BileBitVelocity.speedModifier * 100) + "% (+ " + Math.round(BileBitVelocity.speedModifier * 100) + "%) and increases their travel range by " + Math.round(BileBitVelocity.rangeModifier * 100) + "% (+ " + Math.round(BileBitVelocity.rangeModifier * 100) + "%)";
             }
+            //---------Common
+            case ThickHide -> {
+                return "Increases maximum health by " + Math.round(ThickHide.maxHitpointsModifier * 100) + "%";
+            }
+            case MutaliskHealingBonus -> {
+                return "Increases ALL healing by " + Math.round(MutaliskHealingBonus.healingBonus * 100) + "%";
+            }
+            case FragmentationSacs -> {
+                return "Increases the amount of Bile Bits created from Bile by " + FragmentationSacs.bonusBileBits + ".";
+            }
+            case BileDamageAtFullHealth -> {
+                return "Whilst at full health, Bile deals " + Math.round(BileDamageAtFullHealth.bonusDamagePerStack * 100) + "% (+" + Math.round(BileDamageAtFullHealth.bonusDamagePerStack * 100) + "%) bonus damage";
+            }
+            //---------Deprecated/marked for removal
+            case MutaliskAttackSpeed -> {
+                return "Increases attack speed by " + Math.round(MutaliskAttackSpeed.attackSpeedBonus * 100) + "%";
+            } //deprecated and marked for removal
+
             //--------------------------------------Uncounted--------------------------------------
             case ArmorPiercingRounds -> {
                 return "Increases damage dealt to Mini Bosses by " + Math.round(ArmorPiercingRounds.damageModifier * 100) + "%";

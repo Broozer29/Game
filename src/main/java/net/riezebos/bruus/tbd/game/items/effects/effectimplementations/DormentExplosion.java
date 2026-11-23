@@ -143,6 +143,7 @@ public class DormentExplosion implements EffectInterface {
 
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(0, true,
                 true, false, true, false, false);
+        specialAttackConfiguration.setOwnerOrCreator(ownerOrCreator);
         SpecialAttack lingeringFlame = new LingeringAttack(spriteAnimationConfiguration, specialAttackConfiguration);
         lingeringFlame.setCenterCoordinates(gameObject.getCenterXCoordinate(), gameObject.getCenterYCoordinate());
         handleSpecialAttack(lingeringFlame);

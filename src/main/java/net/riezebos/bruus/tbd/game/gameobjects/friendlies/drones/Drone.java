@@ -110,6 +110,7 @@ public abstract class Drone extends GameObject {
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(electroShredSpriteConfig, 2, false);
         SpecialAttackConfiguration missileConfiguration = new SpecialAttackConfiguration(damage, true, true, false, true, true, true);
+        missileConfiguration.setOwnerOrCreator(this.ownerOrCreator);
 
         SpriteAnimation specialAttackAnimation = new SpriteAnimation(spriteAnimationConfiguration);
         specialAttackAnimation.setAnimationScale(scale);
@@ -117,7 +118,6 @@ public abstract class Drone extends GameObject {
         SpecialAttack specialAttack = new ElectroShred(spriteAnimationConfiguration, missileConfiguration);
         specialAttack.setCenteredAroundObject(true);
         specialAttack.setScale(scale);
-        specialAttack.setOwnerOrCreator(this.ownerOrCreator);
 
         ElectroShredding electroShredding = (ElectroShredding) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ElectroShredding);
         if(electroShredding != null){

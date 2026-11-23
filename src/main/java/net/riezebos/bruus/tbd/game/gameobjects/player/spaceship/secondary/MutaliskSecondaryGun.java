@@ -2,9 +2,9 @@ package net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.secondary;
 
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.MissileManager;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskMissile;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttack;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskBile;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttackConfiguration;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.VileEruption;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerSpecialAttackTypes;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SecondaryPlayerGun;
@@ -15,8 +15,10 @@ import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.InstantVileEruption;
+import net.riezebos.bruus.tbd.game.items.items.mutalisk.VileEruptionAdditionalExplosion;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.VileEruptionBileBits;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.VileEruptionDamageReduction;
+import net.riezebos.bruus.tbd.game.movement.Point;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.AnimationManager;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteAnimation;
@@ -34,6 +36,12 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
     public int ticksCounted = 0;
     public static float bileBitsMaxChargeSeconds = 2f;
     private double chargeStartTime = 0;
+
+    private int remainingExplosions = 0;
+    private double gameSecondsBetweenExplosion = 0.3f;
+    private double lastTimeVileExplosionFired = 0;
+    private boolean isPrimaryVileEruption = false;
+    private float vileEruptionDamage = 0;
 
 
     public MutaliskSecondaryGun() {
@@ -72,7 +80,13 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
     @Override
     public void stopFiring(SpaceShip owner) {
         if (ticksCounted >= 1) {
-            createExplosion(owner);
+            //Lock in the damage on release, ticksCounted is reset here so holding the button cannot release it again
+            vileEruptionDamage = (owner.getSpecialAttackDamage() * damageModifier) * (1 + damagePerTickBonus * ticksCounted);
+            ticksCounted = 0;
+            chargingUpAnimation.setVisible(false);
+
+            gainVileErupionCharge(owner);
+            isPrimaryVileEruption = true;
             spendCharge(owner);
 
             EffectInterface damageReductionEffect = owner.getEffectIfExists(EffectIdentifiers.VileEruptionDamageReduction);
@@ -83,16 +97,44 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
         }
     }
 
+    private void gainVileErupionCharge(SpaceShip owner){
+        int bonusAmount = 0;
+        VileEruptionAdditionalExplosion item = (VileEruptionAdditionalExplosion) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileEruptionAdditionalExplosion);
+        if(item != null){
+            bonusAmount = item.getBonusExplosionAmount();
+        }
+        remainingExplosions += (1 + bonusAmount);
+    }
+
     @Override
     public void updateFrameCount(SpaceShip owner) {
         super.updateFrameCount(owner);
         if (this.chargingUpAnimation.isVisible() && ticksCounted >= 1) {
             this.chargingUpAnimation.setCenterCoordinates(owner.getCenterXCoordinate(), owner.getCenterYCoordinate());
         }
+
+        attemptExplosionCreation(owner);
     }
 
-    private void createExplosion(SpaceShip owner) {
-        float damage = (owner.getSpecialAttackDamage() * damageModifier) * (1 + damagePerTickBonus * ticksCounted);
+    private void attemptExplosionCreation(SpaceShip owner){
+        double currentTime = GameState.getInstance().getGameSeconds();
+        if(this.remainingExplosions > 0 && currentTime >= lastTimeVileExplosionFired + gameSecondsBetweenExplosion){
+            createExplosion(owner, isPrimaryVileEruption);
+            lastTimeVileExplosionFired = currentTime;
+            isPrimaryVileEruption = false;
+            remainingExplosions--;
+        }
+    }
+
+    private void createExplosion(SpaceShip owner, boolean isPrimaryVileEruption) {
+        float damage = vileEruptionDamage;
+
+        if(!isPrimaryVileEruption){
+            VileEruptionAdditionalExplosion item = (VileEruptionAdditionalExplosion) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileEruptionAdditionalExplosion);
+            if(item != null){
+                damage *= item.getBonusExplosionDamageModifier();
+            }
+        }
 
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(owner.getCenterXCoordinate());
@@ -102,12 +144,11 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, false);
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(damage, true, true, false, false, false, true);
-        SpecialAttack specialAttack = new SpecialAttack(spriteAnimationConfiguration, specialAttackConfiguration);
+        specialAttackConfiguration.setOwnerOrCreator(owner);
+        VileEruption specialAttack = new VileEruption(spriteAnimationConfiguration, specialAttackConfiguration);
         specialAttack.setDamagesMissiles(true);
         specialAttack.setCenterCoordinates(owner.getCenterXCoordinate(), owner.getCenterYCoordinate());
 
-        chargingUpAnimation.setVisible(false);
-        ticksCounted = 0;
         MissileManager.getInstance().addSpecialAttack(specialAttack);
         handleVileEruptionBileBits(owner);
     }
@@ -120,7 +161,8 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
             int bileBitCount = Math.round(1 + ((VileEruptionBileBits.maxBileBits - 1) * vileEruptionBileBits.getQuantity()) * chargeRatio);
 
             for (int i = 0; i < bileBitCount; i++) {
-                Missile bileBit = MutaliskMissile.createBileBit(owner, 200, 375, 4f);
+                Missile bileBit = MutaliskBile.createBileBit(owner, new Point(owner.getCenterXCoordinate(), owner.getCenterYCoordinate()),
+                        Math.round(MutaliskBile.minDistanceRange * 1.5f), Math.round(MutaliskBile.maxDistanceRange * 1.5f), MutaliskBile.baseMovementSpeed);
                 MissileManager.getInstance().addExistingMissile(bileBit);
             }
         }

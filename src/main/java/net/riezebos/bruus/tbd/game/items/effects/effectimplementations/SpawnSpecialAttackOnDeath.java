@@ -49,6 +49,7 @@ public class SpawnSpecialAttackOnDeath implements EffectInterface {
         //todo een hoop van deze configuratie is hardcoded omdat het alleen gebruikt wordt door de mutalisk atm, moet generieker gemaakt worden als dit hergebruikt gaat worden
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(gameObject.getDamage(), gameObject.isFriendly(), true, false, true, false, false);
+        specialAttackConfiguration.setOwnerOrCreator(gameObject);
 
         SpecialAttack specialAttack = new LingeringAttack(spriteAnimationConfiguration, specialAttackConfiguration);
         specialAttack.setCenterCoordinates(gameObject.getCenterXCoordinate(), gameObject.getCenterYCoordinate());
