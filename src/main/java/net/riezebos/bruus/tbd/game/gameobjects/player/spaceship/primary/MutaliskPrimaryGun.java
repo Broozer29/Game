@@ -8,7 +8,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
-import net.riezebos.bruus.tbd.game.items.items.mutalisk.BileTravelPlaceholder;
 import net.riezebos.bruus.tbd.game.movement.Direction;
 import net.riezebos.bruus.tbd.game.movement.MovementConfiguration;
 import net.riezebos.bruus.tbd.game.movement.Point;
@@ -28,6 +27,9 @@ public class MutaliskPrimaryGun extends PrimaryPlayerGun {
     private boolean releasedSinceLastSpit = true;
     private double lastSpitTime = -1;
     private double nextSpitAllowedTime = 0;
+
+    private float bileDistanceTravel = 150;
+    private float bileDistanceTravelModifier = 1;
 
     @Override
     public void fire(int xCoordinate, int yCoordinate, PlayerPrimaryAttackTypes playerAttackType, SpaceShip owner) {
@@ -149,10 +151,7 @@ public class MutaliskPrimaryGun extends PrimaryPlayerGun {
     private Point calculateBulletDestination(double angleDegrees, int centerX, int centerY) {
         double angleRadians = Math.toRadians(angleDegrees);
 
-        float horizontalDistance = 150;
-        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ForcefulSpit) != null){
-            horizontalDistance *= BileTravelPlaceholder.bonusTravelRange;
-        }
+        float horizontalDistance = bileDistanceTravel * bileDistanceTravelModifier;;
 
         // Calculate destination such that horizontal distance matches the main missile
         int targetX = centerX + Math.round(horizontalDistance);
@@ -164,11 +163,12 @@ public class MutaliskPrimaryGun extends PrimaryPlayerGun {
         double ownerCenterX = owner.getCenterXCoordinate();
         double ownerCenterY = owner.getCenterYCoordinate();
 
-        float distanceToTravel = 150;
-        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ForcefulSpit) != null){
-            distanceToTravel *= BileTravelPlaceholder.bonusTravelRange;
-        }
+        float distanceToTravel = bileDistanceTravel * bileDistanceTravelModifier;
 
         return new Point(ownerCenterX + distanceToTravel, ownerCenterY);
+    }
+
+    public void modifyDistanceTravelModifier(float modifier){
+        bileDistanceTravelModifier += modifier;
     }
 }

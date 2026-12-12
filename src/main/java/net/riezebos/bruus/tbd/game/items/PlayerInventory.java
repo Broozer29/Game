@@ -135,9 +135,9 @@ public class PlayerInventory {
                 return new MutaliskHealingBonus();
             case PoisonedBile:
                 return new PoisonedBile();
-            case MutaliskAttackSpeed:
-                return new MutaliskAttackSpeed();
-            case ForcefulSpit:
+            case MutaliskBileTravelDistance:
+                return new MutaliskBileTravelDistance();
+            case BileBitOnTravelPlaceholder:
                 return new BileTravelPlaceholder();
             case InstantVileEruption:
                 return new InstantVileEruption();

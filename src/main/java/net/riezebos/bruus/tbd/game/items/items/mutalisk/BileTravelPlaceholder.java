@@ -9,11 +9,11 @@ import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class BileTravelPlaceholder extends Item {
-    public static float bonusTravelRange = 2;
+//    public static float bonusTravelRange = 2;
     public static float timeBetweenExplosion = 0.35f;
 
     public BileTravelPlaceholder () {
-        super(ItemEnums.ForcefulSpit, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.BileBitOnTravelPlaceholder, 1, ItemApplicationEnum.CustomActivation);
     }
 
     @Override

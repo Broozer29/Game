@@ -71,7 +71,7 @@ public enum ItemEnums {
     //Mutalisk relics
     Consume(ItemRarityEnums.Relic, ImageEnums.Consume, "Consume", false),
     InstantVileEruption(ItemRarityEnums.Relic, ImageEnums.Test_Image, "InstantVileEruption", false),
-    ForcefulSpit(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Forceful spit", false),
+    BileBitOnTravelPlaceholder(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Forceful spit", false),
     MutaliskSideCannons(ItemRarityEnums.Relic, ImageEnums.Test_Image, "MutaliskSideCannons", false),
     BileBitPiercingPlaceholder(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Mutalisk Bile Bit Piercing placeholder", false),
     PoisonedNeedles(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Poisoned Needles", false),
@@ -95,12 +95,8 @@ public enum ItemEnums {
 
     //other/utlity
     VileEruptionPull(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "VileEruptionPull", false),
+    MutaliskBileTravelDistance(ItemRarityEnums.Common, ImageEnums.Test_Image, "Mutalisk Bile Travel Distance", false),
 
-
-
-    //deprecated/no longer used
-    //todo mutalisk attack speed has no purpose with the introduction manual detonation of bile balls, this should probably be removed rather than reworked
-    MutaliskAttackSpeed(ItemRarityEnums.Common, ImageEnums.Test_Image, "Mutalisk Attack Speed", false),
 
     //-----------------------------
     LeechingLasers(ItemRarityEnums.Rare, ImageEnums.LeechingLasers, "Leeching Lasers", false),

@@ -57,8 +57,44 @@ public class ItemDescriptionRetriever {
                 Relics:         7 + 0 + 0 + 6   = 13
                 Legendaries:    2 + 0 + 0 + 4   = 6
                 Rares:          0 + 0 + 0 + 5   = 5
-                Commons:        1 + 0 + 0 + 3   = 4
-                TOTAL:                          = 28 (15 can be rolled in the shop)
+                Commons:        1 + 0 + 0 + 4   = 5
+                TOTAL:                          = 29 (16 can be rolled in the shop)
+
+        Planned mutalisk items:
+Bile Bits core (rare): "Volatile Spines" (working name)
+- Largest challenge: stacked bile bits will require visual indication if players are expected to play around it. This is a problem: there is currently no existing sprite animation and even worse: there is no logic in the engine that keeps the bile bits on the same spot as impact after the enemy rotates, this will require new logic in the logic of Effects with a list of spriteanimations and constant recalculations of the xoffset/yoffset, angledegrees and distance from impact to incorporate
+- Main effect: Bile Bits that hit an enemy stick to it instead of vanishing. Your next Bile detonation ruptures every stuck bit for X% (+X%) damage.
+- How it changes play: Detonation becomes a rhythm. You spit, detonate, the bits embed, then you spit and detonate again to rupture them. Each detonation is both an attack and a trigger, so the skill lies in timing and placement, not raw damage.
+- What it ties together:
+  - Fragmentation Sacs means more bits stick.
+  - Velocity gets bits to targets further away.
+  - The Bile debuff also boosts the rupture damage.
+  - Piercing bits (relic) stick to several enemies in one pass. That's a bonus, not a requirement, so it doesn't break your relic rule.
+- What stacks: rupture damage. Pure Bile Bits players will probably want a cap on stuck bits per enemy for balance.
+- Note: 2 ways to go about this: Either the stacks should disappear after a short time, forcing the player to play around rupturing it intentionally. Or, let them stick indefinately, but then to make it interesting, make the damage be real low but increased with each bile bit stack to create exponential damage. Might be problematic with bosses.
+
+Legendary: Siphoning Bile
+- Main effect: Bile passes through enemies instead of stopping at the first one. It heals you on each enemy it passes through, up to 1 (+1) enemies, and then still detonates into Bile Bits.
+- What stacks: more enemies pierced, so more heal per Bile and more bits that reach deep into a group.
+- Why it fits: Bile no longer has to choose between healing you and spawning bits. That helps any Bile Bits build, and it makes recovering after Vile Eruption less costly. Bile's damage doesn't go up, so no pure Bile archetype appears.
+    - Note: This naturally synergizes with Bile travel distance increase
+
+Common: Biomass
+Killing an enemy has an X% chance to spawn a healing orb that heals for X health. Additional stacks increase chance, not healing and thus should be good early to mid-game, but fall off in the late-game as the Mutalisk can grow max health making the heal weaker proportionally to enemy damage/mutalisk max health
+    - Note: Maximum amount of X biomass can be on the field at a time and it should dissipate after X seconds to reduce visual overstimulation
+
+Common:
+- Whilst charging Vile Eruption, you gain reduced damage taken by X whilst standing still or X% increased movement speed whilst moving
+    - Note: because moving TOO fast causes the player to naturally fly into enemies rather quickly, disincentivizing the player from acquiring TOO much from this and making the stacking of damage reduction a smaller problem. However, might overlap too much with other damage reducing items.
+
+Relic/Legendary:
+- Bile Bits that expire now also explode into even SMALLER bile bits, dealing X% damage. Mini Bits cannot apply item effects.
+    - Note: Relic because it's a strong on/off item and feels like it belongs there. If chosen to be a legendary, the damage % should be increased per stack, but this should probably be a relic.
+    - Note: Visually, these Mini Bits should be smaller, move and dissipate quicker to reduce visual overstimulation
+
+Rare/Legendary:
+- Killing enemies with a Vile Eruption heals you for X hitpoints. If you are healed to maximum health this way, reduce the cooldown of the next Vile Eruption by 50%
+
 
 
      */
@@ -394,8 +430,8 @@ public class ItemDescriptionRetriever {
             case PoisonedNeedles -> {
                 return "Your Bile Bits now also apply Poisoned Bile's poison.";
             }
-            case ForcefulSpit -> {
-                return "Increases the range of Bile by " + Math.round(BileTravelPlaceholder.bonusTravelRange * 100) + "% and causes it to release Bile Bits whilst traveling.";
+            case BileBitOnTravelPlaceholder -> {
+                return "Bile now creates Bile Bits whilst traveling.";
             }
             //---------Legendary
             case VileEruptionPull -> {
@@ -442,11 +478,11 @@ public class ItemDescriptionRetriever {
             case BileDamageAtFullHealth -> {
                 return "Whilst at full health, Bile deals " + Math.round(BileDamageAtFullHealth.bonusDamagePerStack * 100) + "% (+" + Math.round(BileDamageAtFullHealth.bonusDamagePerStack * 100) + "%) bonus damage";
             }
-            //---------Deprecated/marked for removal
-            case MutaliskAttackSpeed -> {
-                return "Increases attack speed by " + Math.round(MutaliskAttackSpeed.attackSpeedBonus * 100) + "%";
-            } //deprecated and marked for removal
+            case MutaliskBileTravelDistance -> {
+                return "Increases the maximum travel distance of Bile by " + Math.round(MutaliskBileTravelDistance.travelDistanceModifier * 100) + "%";
+            }
 
+            //---------Deprecated/marked for removal
             //--------------------------------------Uncounted--------------------------------------
             case ArmorPiercingRounds -> {
                 return "Increases damage dealt to Mini Bosses by " + Math.round(ArmorPiercingRounds.damageModifier * 100) + "%";

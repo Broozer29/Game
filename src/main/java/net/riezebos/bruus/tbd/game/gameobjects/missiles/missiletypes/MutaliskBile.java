@@ -67,7 +67,7 @@ public class MutaliskBile extends Missile {
         float percent = 1.0f - ((float) stepsTaken / (float) stepsInPath);
         percent = Math.max(0.0f, Math.min(1.0f, percent)); // Clamp to [0, 1]
 
-        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ForcefulSpit) != null &&
+        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.BileBitOnTravelPlaceholder) != null &&
                 !isBileBit &&
                 GameState.getInstance().getGameSeconds() - gameSecondsSinceLastBileItemActivation > BileTravelPlaceholder.timeBetweenExplosion) {
             for (int i = 0; i < amountOfBileBits; i++) {
@@ -94,7 +94,7 @@ public class MutaliskBile extends Missile {
             detonateMissile(collidedObject);
 
             // Hitting something counts as a detonation, otherwise spitting point blank skips the detonation cooldown
-            if (this.ownerOrCreator instanceof SpaceShip spaceShip && spaceShip.getSpaceShipRegularGun() instanceof MutaliskPrimaryGun mutaliskPrimaryGun) {
+            if (this.ownerOrCreator instanceof SpaceShip spaceShip && spaceShip.getPrimaryGun() instanceof MutaliskPrimaryGun mutaliskPrimaryGun) {
                 mutaliskPrimaryGun.applyDetonationCooldown(spaceShip);
             }
 

@@ -835,7 +835,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
     }
 
     private void drawPlayerSpecialAttackBar(Graphics2D g, SpaceShip player) {
-        SecondaryPlayerGun gun = player.getSpecialGun();
+        SecondaryPlayerGun gun = player.getSecondaryGun();
         int charges = gun.getSpecialAttackCharges();
 
         // Draw the cooldown progress bar only if there are no charges
@@ -876,8 +876,8 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
     }
 
     private void drawPlayerSpecialBar(Graphics2D g, SpaceShip player) {
-        float currentValue = player.getSpaceShipRegularGun().getOrangeBarCurrentValue(player);
-        float maxValue = player.getSpaceShipRegularGun().getOrangeBarMaxValue(player);
+        float currentValue = player.getPrimaryGun().getOrangeBarCurrentValue(player);
+        float maxValue = player.getPrimaryGun().getOrangeBarMaxValue(player);
 
         if (currentValue < 0 || maxValue < 0) {
             return; // Don't draw
@@ -1086,7 +1086,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
 
     private void drawSpecialAttackFrame(Graphics2D g, SpaceShip spaceship) {
         drawImage(g, gameUICreator.getSpecialAttackFrame());
-        SecondaryPlayerGun gun = spaceship.getSpecialGun();
+        SecondaryPlayerGun gun = spaceship.getSecondaryGun();
         int charges = gun.getSpecialAttackCharges();
 
         if (charges > 0) {

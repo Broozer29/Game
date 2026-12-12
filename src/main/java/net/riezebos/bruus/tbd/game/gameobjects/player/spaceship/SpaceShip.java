@@ -743,10 +743,6 @@ public class SpaceShip extends GameObject {
         changeShieldHitpoints(healAmount);
     }
 
-    public SecondaryPlayerGun getSpecialGun() {
-        return this.secondaryGun;
-    }
-
     public void addFollowingSpecialAttack(SpecialAttack specialAttack) {
         this.playerFollowingSpecialAttacks.add(specialAttack);
     }
@@ -987,7 +983,7 @@ public class SpaceShip extends GameObject {
         return PlayerStats.getInstance().getMaxHitPoints() * maxHitpointsModifier + bonus;
     }
 
-    public PrimaryPlayerGun getSpaceShipRegularGun() {
+    public PrimaryPlayerGun getPrimaryGun() {
         return primaryGun;
     }
 
