@@ -22,7 +22,7 @@ public class VileEruption extends SpecialAttack {
         super(spriteAnimationConfiguration, specialAttackConfiguration);
         appliesOnHitEffects = true;
 
-        VileEruptionPull vileEruptionPull = (VileEruptionPull) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileEruptionPull);
+        VileEruptionPull vileEruptionPull = (VileEruptionPull) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.CentripetalExplosion);
         if (vileEruptionPull != null) {
             pullStrength = VileEruptionPull.pullStrength + ((vileEruptionPull.getQuantity() - 1) * (VileEruptionPull.pullStrength * (1 + VileEruptionPull.pullRangeModifierBonus * vileEruptionPull.getQuantity())));
             pullRangeModifier += (vileEruptionPull.getQuantity() - 1) * VileEruptionPull.pullRangeModifierBonus;

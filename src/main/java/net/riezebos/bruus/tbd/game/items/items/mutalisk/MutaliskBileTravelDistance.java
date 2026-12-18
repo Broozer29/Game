@@ -14,7 +14,7 @@ public class MutaliskBileTravelDistance extends Item {
     public static float travelDistanceModifier = 0.25f;
 
     public MutaliskBileTravelDistance(){
-        super(ItemEnums.MutaliskBileTravelDistance, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ForcefulSpit, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation);
     }
 
     @Override

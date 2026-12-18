@@ -85,6 +85,17 @@ public abstract class SecondaryPlayerGun {
         return secondsUntilNextSpecialAttackCharge;
     }
 
+    public double getLastSecondsSpecialAttackUsed() {
+        return lastSecondsSpecialAttackUsed;
+    }
+
+    //Moves the charge timer forward by a fraction of the full cooldown, e.g. 0.5 makes the charge that is recharging arrive half a cooldown sooner
+    public void reduceCurrentCooldown(SpaceShip owner, float fractionOfCooldown) {
+        if (specialAttackCharges < owner.getMaxSpecialAttackCharges()) {
+            lastSecondsSpecialAttackChargeGained -= (playerStats.getSpecialAttackCooldown() * owner.getSpecialAttackRechargeCooldownModifier()) * fractionOfCooldown;
+        }
+    }
+
     public void addSpecialCharge(SpaceShip owner) {
         this.specialAttackCharges += 1;
         if (this.specialAttackCharges >= owner.getMaxSpecialAttackCharges()) {

@@ -63,6 +63,11 @@ public class InteractableManager {
     }
 
 
+
+    public int getCurrentAmountOfBioMass(){
+        return Math.toIntExact(this.interactables.stream().filter(interactable -> interactable instanceof BioMassOrb).count());
+    }
+
     public PerformanceLogger getPerformanceLogger () {
         return this.performanceLogger;
     }

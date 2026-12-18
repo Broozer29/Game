@@ -14,7 +14,7 @@ public class VileEruptionPull extends Item {
     public static float pullRangeModifierBonus = 0.25f;
 
     public VileEruptionPull() {
-        super(ItemEnums.VileEruptionPull, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.CentripetalExplosion, 1, ItemApplicationEnum.CustomActivation);
     }
 
     public void increaseQuantityOfItem(int amount) {

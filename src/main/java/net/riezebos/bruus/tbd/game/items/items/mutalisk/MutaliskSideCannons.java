@@ -12,7 +12,7 @@ public class MutaliskSideCannons extends Item {
     public static int additionalMissiles = 2;
 
     public MutaliskSideCannons() {
-        super(ItemEnums.MutaliskSideCannons, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.TripleTongue, 1, ItemApplicationEnum.CustomActivation);
     }
 
     @Override

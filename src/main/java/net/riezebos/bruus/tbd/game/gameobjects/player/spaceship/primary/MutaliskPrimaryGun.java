@@ -56,7 +56,7 @@ public class MutaliskPrimaryGun extends PrimaryPlayerGun {
             fireGenericBehaviour(owner);
             fireMissile(owner);
 
-            if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.MutaliskSideCannons) != null){
+            if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.TripleTongue) != null){
                 fireSideCannonMissiles(owner, true);
                 fireSideCannonMissiles(owner, false);
             }
@@ -71,7 +71,7 @@ public class MutaliskPrimaryGun extends PrimaryPlayerGun {
     private List<MutaliskBile> getActiveBileBalls(SpaceShip owner) {
         List<MutaliskBile> bileBalls = new ArrayList<>();
         for (Missile missile : MissileManager.getInstance().getMissiles()) {
-            if (missile instanceof MutaliskBile mutaliskBile && !mutaliskBile.isBileBit()
+            if (missile instanceof MutaliskBile mutaliskBile
                     && mutaliskBile.isVisible() && mutaliskBile.getOwnerOrCreator() == owner) {
                 bileBalls.add(mutaliskBile);
             }

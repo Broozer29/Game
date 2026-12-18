@@ -13,7 +13,7 @@ public class BileTravelPlaceholder extends Item {
     public static float timeBetweenExplosion = 0.35f;
 
     public BileTravelPlaceholder () {
-        super(ItemEnums.BileBitOnTravelPlaceholder, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.ExplosiveBile, 1, ItemApplicationEnum.CustomActivation);
     }
 
     @Override

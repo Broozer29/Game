@@ -15,7 +15,7 @@ public class BileIncreasesBileBitDamagePlaceholder extends Item {
     public static float duration = 3;
 
     public BileIncreasesBileBitDamagePlaceholder() {
-        super(ItemEnums.BileIncreasesBileBitDamagePlaceholder, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.DigestiveCoating, 1, ItemApplicationEnum.CustomActivation);
     }
 
     @Override

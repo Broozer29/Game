@@ -5,6 +5,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.prot
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossScout;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossShuttle;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttack;
+import net.riezebos.bruus.tbd.game.gameobjects.neutral.interactable.BioMassOrb;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
@@ -25,7 +26,7 @@ public class ItemDescriptionRetriever {
 
 
     /*
-            ITEM DISTRIBUTION AS OF 23-11-2026 (only enabled items, based on isAvailable())
+            ITEM DISTRIBUTION AS OF 14-12-2026 (only enabled items, based on isAvailable())
                 (universal + mechanical + shared + class specific = total amount)
                 universal:      available to every class, Mutalisk included
                 mechanical:     available to Captain, FireFighter and Carrier, not the Mutalisk
@@ -55,14 +56,14 @@ public class ItemDescriptionRetriever {
 
             MUTALISK:
                 Relics:         7 + 0 + 0 + 6   = 13
-                Legendaries:    2 + 0 + 0 + 4   = 6
+                Legendaries:    2 + 0 + 0 + 6   = 8
                 Rares:          0 + 0 + 0 + 5   = 5
-                Commons:        1 + 0 + 0 + 4   = 5
-                TOTAL:                          = 29 (16 can be rolled in the shop)
+                Commons:        1 + 0 + 0 + 7   = 8
+                TOTAL:                          = 34 (21 can be rolled in the shop)
 
         Planned mutalisk items:
 Bile Bits core (rare): "Volatile Spines" (working name)
-- Largest challenge: stacked bile bits will require visual indication if players are expected to play around it. This is a problem: there is currently no existing sprite animation and even worse: there is no logic in the engine that keeps the bile bits on the same spot as impact after the enemy rotates, this will require new logic in the logic of Effects with a list of spriteanimations and constant recalculations of the xoffset/yoffset, angledegrees and distance from impact to incorporate
+- Largest challenge (Claude: skip this item, as it needs refinement before implementation): stacked bile bits will require visual indication if players are expected to play around it. This is a problem: there is currently no existing sprite animation and even worse: there is no logic in the engine that keeps the bile bits on the same spot as impact after the enemy rotates, this will require new logic in the logic of Effects with a list of spriteanimations and constant recalculations of the xoffset/yoffset, angledegrees and distance from impact to incorporate
 - Main effect: Bile Bits that hit an enemy stick to it instead of vanishing. Your next Bile detonation ruptures every stuck bit for X% (+X%) damage.
 - How it changes play: Detonation becomes a rhythm. You spit, detonate, the bits embed, then you spit and detonate again to rupture them. Each detonation is both an attack and a trigger, so the skill lies in timing and placement, not raw damage.
 - What it ties together:
@@ -73,26 +74,7 @@ Bile Bits core (rare): "Volatile Spines" (working name)
 - What stacks: rupture damage. Pure Bile Bits players will probably want a cap on stuck bits per enemy for balance.
 - Note: 2 ways to go about this: Either the stacks should disappear after a short time, forcing the player to play around rupturing it intentionally. Or, let them stick indefinately, but then to make it interesting, make the damage be real low but increased with each bile bit stack to create exponential damage. Might be problematic with bosses.
 
-Legendary: Siphoning Bile
-- Main effect: Bile passes through enemies instead of stopping at the first one. It heals you on each enemy it passes through, up to 1 (+1) enemies, and then still detonates into Bile Bits.
-- What stacks: more enemies pierced, so more heal per Bile and more bits that reach deep into a group.
-- Why it fits: Bile no longer has to choose between healing you and spawning bits. That helps any Bile Bits build, and it makes recovering after Vile Eruption less costly. Bile's damage doesn't go up, so no pure Bile archetype appears.
-    - Note: This naturally synergizes with Bile travel distance increase
-
-Common: Biomass
-Killing an enemy has an X% chance to spawn a healing orb that heals for X health. Additional stacks increase chance, not healing and thus should be good early to mid-game, but fall off in the late-game as the Mutalisk can grow max health making the heal weaker proportionally to enemy damage/mutalisk max health
-    - Note: Maximum amount of X biomass can be on the field at a time and it should dissipate after X seconds to reduce visual overstimulation
-
-Common:
-- Whilst charging Vile Eruption, you gain reduced damage taken by X whilst standing still or X% increased movement speed whilst moving
-    - Note: because moving TOO fast causes the player to naturally fly into enemies rather quickly, disincentivizing the player from acquiring TOO much from this and making the stacking of damage reduction a smaller problem. However, might overlap too much with other damage reducing items.
-
-Relic/Legendary:
-- Bile Bits that expire now also explode into even SMALLER bile bits, dealing X% damage. Mini Bits cannot apply item effects.
-    - Note: Relic because it's a strong on/off item and feels like it belongs there. If chosen to be a legendary, the damage % should be increased per stack, but this should probably be a relic.
-    - Note: Visually, these Mini Bits should be smaller, move and dissipate quicker to reduce visual overstimulation
-
-Rare/Legendary:
+Legendary: Violent Restitution
 - Killing enemies with a Vile Eruption heals you for X hitpoints. If you are healed to maximum health this way, reduce the cooldown of the next Vile Eruption by 50%
 
 
@@ -421,30 +403,36 @@ Rare/Legendary:
             case InstantVileEruption -> {
                 return "Vile Eruption no longer charges. Instead it releases instantly and consumes up to " + Math.round(InstantVileEruption.hitpointsPerUse * 100) + " % of your maximum health and converts this into bonnus damage.";
             }
-            case BileBitPiercingPlaceholder -> {
+            case PiercingBileBit -> {
                 return "Your Bile Bits now pierces through ALL enemies.";
             }
-            case MutaliskSideCannons -> {
+            case TripleTongue -> {
                 return "You spit 2 additional Biles.";
             }
             case PoisonedNeedles -> {
                 return "Your Bile Bits now also apply Poisoned Bile's poison.";
             }
-            case BileBitOnTravelPlaceholder -> {
+            case ExplosiveBile -> {
                 return "Bile now creates Bile Bits whilst traveling.";
             }
             //---------Legendary
-            case VileEruptionPull -> {
+            case CentripetalExplosion -> {
                 return "Vile Eruption now pulls enemies towards you. Additional stacks increase the strength and range of the pull by " + Math.round(VileEruptionPull.pullRangeModifierBonus * 100) + "%";
             }
-            case VileEruptionBileBits -> {
+            case ToxicEruption -> {
                 return "Vile Eruption now unleashes up to " + VileEruptionBileBits.maxBileBits + " (+" + VileEruptionBileBits.maxBileBits + ") bile bits based on the time spent charging Vile Eruption.";
             }
-            case VileEruptionCreatesBileBitsOnKill -> {
+            case VileInfestation -> {
                 return "Enemies killed by Vile Eruption now create " + VileEruptionCreatesBileBitsOnKill.bileBitsCreatedOnKill + " (+" + VileEruptionCreatesBileBitsOnKill.bileBitsCreatedOnKill + ") bile bits.";
             }
-            case VileEruptionAdditionalExplosion -> {
+            case VileReverberation -> {
                 return "Vile Eruption explodes " + VileEruptionAdditionalExplosion.additionalExplosionPerStack + " (+" + VileEruptionAdditionalExplosion.additionalExplosionPerStack + ") additional time(s), additional Vile Eruptions deal " + Math.round(VileEruptionAdditionalExplosion.damageModifier * 100) + "% damage.";
+            }
+            case SiphoningBile -> {
+                return "Bile passes through up to " + SiphoningBile.piercesPerStack + " (+" + SiphoningBile.piercesPerStack + ") enemies, healing you for each enemy it passes through. Afterwards it still detonates into Bile Bits.";
+            }
+            case ViolentRestitution -> {
+                return "Killing an enemy with Vile Eruption heals you for " + Math.round(ViolentRestitution.healPerKill) + " (+" + Math.round(ViolentRestitution.healPerKill) + ") hitpoints. If this heals you to full health, the cooldown of your next Vile Eruption is reduced by " + Math.round(ViolentRestitution.cooldownReduction * 100) + "%.";
             }
             //---------Rare
             case PoisonedBile -> {
@@ -456,30 +444,36 @@ Rare/Legendary:
             case RavenousRegeneration -> {
                 return "After Bile damages an enemy, increase your passive health regeneration by " + Math.round(RavenousRegeneration.healingModifier * 100) + "% (+ " + Math.round(RavenousRegeneration.healingModifier * 100) + "%) for " + RavenousRegeneration.duration + " seconds.";
             }
-            case VileEruptionDamageReduction -> {
+            case VileHardening -> {
                 return "Reduces all damage taken whilst charging Vile Eruption by " + Math.round(VileEruptionDamageReduction.damageReductionPercentage * 100) + "%, additional stacks of this item have slightly diminished returns.";
             }
-            case BileIncreasesBileBitDamagePlaceholder -> {
+            case DigestiveCoating -> {
                 return "Damaging enemies with Bile increases their damage taken from Bile Bits by " + Math.round(BileIncreasesBileBitDamagePlaceholder.damageModifier * 100) + "% (+ " + Math.round(BileIncreasesBileBitDamagePlaceholder.damageModifier * 100) + "%) for " + BileIncreasesBileBitDamagePlaceholder.duration + " seconds.";
             }
-            case BileBitVelocity -> {
+            case ForcefulDetonation -> {
                 return "Increases the speed of Bile Bits by " + Math.round(BileBitVelocity.speedModifier * 100) + "% (+ " + Math.round(BileBitVelocity.speedModifier * 100) + "%) and increases their travel range by " + Math.round(BileBitVelocity.rangeModifier * 100) + "% (+ " + Math.round(BileBitVelocity.rangeModifier * 100) + "%)";
             }
             //---------Common
             case ThickHide -> {
                 return "Increases maximum health by " + Math.round(ThickHide.maxHitpointsModifier * 100) + "%";
             }
-            case MutaliskHealingBonus -> {
+            case RestorativeTissue -> {
                 return "Increases ALL healing by " + Math.round(MutaliskHealingBonus.healingBonus * 100) + "%";
             }
             case FragmentationSacs -> {
                 return "Increases the amount of Bile Bits created from Bile by " + FragmentationSacs.bonusBileBits + ".";
             }
-            case BileDamageAtFullHealth -> {
+            case PredatoryMetabolism -> {
                 return "Whilst at full health, Bile deals " + Math.round(BileDamageAtFullHealth.bonusDamagePerStack * 100) + "% (+" + Math.round(BileDamageAtFullHealth.bonusDamagePerStack * 100) + "%) bonus damage";
             }
-            case MutaliskBileTravelDistance -> {
+            case ForcefulSpit -> {
                 return "Increases the maximum travel distance of Bile by " + Math.round(MutaliskBileTravelDistance.travelDistanceModifier * 100) + "%";
+            }
+            case Carnivorism -> {
+                return "Killing an enemy has a " + Math.round(BioMass.spawnChancePerStack * 100) + "% (+" + Math.round(BioMass.spawnChancePerStack * 100) + "%) chance to drop a Biomass orb that heals you for " + Math.round(BioMass.healAmount) + " hitpoints. Up to " + BioMass.maxOrbsOnField + " orbs can exist at once, they dissipate after " + Math.round(BioMassOrb.lifetimeSeconds) + " seconds.";
+            }
+            case AdaptiveChitin -> {
+                return "Whilst charging Vile Eruption, reduces damage taken by " + Math.round(AdaptiveChitin.damageReductionPercentage * 100) + "% (+" + Math.round(AdaptiveChitin.damageReductionPercentage * 100) + "%) whilst standing still, or increases movement speed by " + Math.round(AdaptiveChitin.movementSpeedBonus * 100) + "% (+" + Math.round(AdaptiveChitin.movementSpeedBonus * 100) + "%) whilst moving. Damage reduction has diminishing returns.";
             }
 
             //---------Deprecated/marked for removal

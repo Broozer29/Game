@@ -39,5 +39,6 @@ public enum EffectIdentifiers {
     YellowBossOrbHeal,
     WithoutGasItsAssDamageBonus,
     MartyrdomAttackSpeed, ElectroShedding,
-    TemporaryImmunity;
+    TemporaryImmunity,
+    AdaptiveChitin;
 }

@@ -38,6 +38,20 @@ public class ImageDatabase {
     private BufferedImage protossShipAmountIcon;
     private BufferedImage alienBombImage;
     private BufferedImage chooseDifficulty;
+    private BufferedImage carnivorism;
+    private BufferedImage instantVileEruption;
+    private BufferedImage restorativeTissue;
+    private BufferedImage explosiveBile;
+    private BufferedImage tripleTongue;
+    private BufferedImage piercingBileBits;
+    private BufferedImage poisonedNeedles;
+    private BufferedImage thickHide;
+    private BufferedImage vileHardening;
+    private BufferedImage ravenousRegeneration;
+    private BufferedImage toxicEruption;
+    private BufferedImage fragmentationSacs;
+    private BufferedImage poisonedBile;
+    private BufferedImage digestiveCoating;
     private List<BufferedImage> finalBossAnim = new ArrayList<>();
     private List<BufferedImage> royalGuardCaptain = new ArrayList<>();
     private List<BufferedImage> royalGuardBarricade = new ArrayList<>();
@@ -474,6 +488,7 @@ public class ImageDatabase {
     private List<BufferedImage> yellowBossVoidCollision = new ArrayList<>();
     private List<BufferedImage> yellowBossVoidEffect = new ArrayList<>();
     private List<BufferedImage> scrapMetalAnim = new ArrayList<>();
+    private List<BufferedImage> bioMassOrb = new ArrayList<>();
     private List<BufferedImage> poisonCloud = new ArrayList<>();
     private List<BufferedImage> smokeExplosion = new ArrayList<>();
     private List<BufferedImage> mirageMiniBoss = new ArrayList<>();
@@ -561,6 +576,14 @@ public class ImageDatabase {
     private BufferedImage aimAssist;
     private BufferedImage anionInverter;
     private BufferedImage bigIron;
+    private BufferedImage forcefulDetonation;
+    private BufferedImage vileInfestation;
+    private BufferedImage vileReverberation;
+    private BufferedImage predatoryMetabolism;
+    private BufferedImage siphoningBile;
+    private BufferedImage violentRestitution;
+    private BufferedImage centripetalExplosion;
+    private BufferedImage forcefulSpit;
 
 
     private ImageDatabase() {
@@ -988,10 +1011,76 @@ public class ImageDatabase {
         this.letter_Eight = imgLoader.getImage(ImageEnums.Letter_Eight);
         this.letter_Nine = imgLoader.getImage(ImageEnums.Letter_Nine);
         this.wisdomball = imgLoader.getImage(ImageEnums.WondrousWisdomball);
+        this.carnivorism = imgLoader.getImage(ImageEnums.Carnivorism);
+        this.instantVileEruption = imgLoader.getImage(ImageEnums.InstantVileEruption);
+        this.restorativeTissue = imgLoader.getImage(ImageEnums.RestorativeTissue);
+        this.explosiveBile = imgLoader.getImage(ImageEnums.ExplosiveBile);
+        this.tripleTongue = imgLoader.getImage(ImageEnums.TripleTongue);
+        this.piercingBileBits = imgLoader.getImage(ImageEnums.PiercingBileBits);
+        this.poisonedNeedles = imgLoader.getImage(ImageEnums.PoisonedNeedles);
+        this.thickHide = imgLoader.getImage(ImageEnums.ThickHide);
+        this.ravenousRegeneration = imgLoader.getImage(ImageEnums.RavenousRegeneration);
+        this.vileHardening = imgLoader.getImage(ImageEnums.VileHardening);
+        this.toxicEruption = imgLoader.getImage(ImageEnums.ToxicEruption);
+        this.fragmentationSacs = imgLoader.getImage(ImageEnums.FragmentationSacs);
+        this.poisonedBile = imgLoader.getImage(ImageEnums.PoisonedBile);
+        this.digestiveCoating = imgLoader.getImage(ImageEnums.DigestiveCoating);
+        this.forcefulDetonation = imgLoader.getImage(ImageEnums.ForcefulDetonation);
+        this.vileInfestation = imgLoader.getImage(ImageEnums.VileInfestation);
+        this.vileReverberation = imgLoader.getImage(ImageEnums.VileReverberation);
+        this.predatoryMetabolism = imgLoader.getImage(ImageEnums.PredatoryMetabolism);
+        this.siphoningBile = imgLoader.getImage(ImageEnums.SiphoningBile);
+        this.violentRestitution = imgLoader.getImage(ImageEnums.ViolentRestitution);
+        this.centripetalExplosion = imgLoader.getImage(ImageEnums.CentripetalExplosion);
+        this.forcefulSpit = imgLoader.getImage(ImageEnums.ForcefulSpit);
     }
 
     public BufferedImage getImage(ImageEnums imageType) {
         switch (imageType) {
+            case ForcefulSpit:
+                return this.forcefulSpit;
+            case CentripetalExplosion:
+                return this.centripetalExplosion;
+            case ViolentRestitution:
+                return this.violentRestitution;
+            case SiphoningBile:
+                return this.siphoningBile;
+            case PredatoryMetabolism:
+                return this.predatoryMetabolism;
+            case VileReverberation:
+                return this.vileReverberation;
+            case VileInfestation:
+                return this.vileInfestation;
+            case ForcefulDetonation:
+                return this.forcefulDetonation;
+            case DigestiveCoating:
+                return this.digestiveCoating;
+            case PoisonedBile:
+                return this.poisonedBile;
+            case FragmentationSacs:
+                return this.fragmentationSacs;
+            case ToxicEruption:
+                return this.toxicEruption;
+            case VileHardening:
+                return this.vileHardening;
+            case RavenousRegeneration:
+                return this.ravenousRegeneration;
+            case ThickHide:
+                return this.thickHide;
+            case PoisonedNeedles:
+                return this.poisonedNeedles;
+            case PiercingBileBits:
+                return this.piercingBileBits;
+            case TripleTongue:
+                return this.tripleTongue;
+            case ExplosiveBile:
+                return this.explosiveBile;
+            case RestorativeTissue:
+                return this.restorativeTissue;
+            case InstantVileEruption:
+                return this.instantVileEruption;
+            case Carnivorism:
+                return this.carnivorism;
             case UIVictory:
                 return this.UIVictory;
             case VileEruptionIcon:
@@ -2042,6 +2131,8 @@ public class ImageDatabase {
                 return this.smokeExplosion;
             case ScrapMetalAnim:
                 return this.scrapMetalAnim;
+            case BioMassOrb:
+                return this.bioMassOrb;
             case Bomba_Missile:
                 return this.bombaProjectileFrames;
             case Bomba_Missile_Explosion:
@@ -2449,6 +2540,12 @@ public class ImageDatabase {
             String sourceString = String.format("/images/gif/PNGtoGIF/ScrapMetal/%d.png", i);
             BufferedImage image = imgLoader.getSpritesheetImageFromStream(getClass().getResourceAsStream(sourceString));
             scrapMetalAnim.add(image);
+        }
+
+        for (int i = 0; i < 16; i++) {
+            String sourceString = String.format("/images/gif/PNGtoGIF/BioMass/%d.png", i);
+            BufferedImage image = imgLoader.getSpritesheetImageFromStream(getClass().getResourceAsStream(sourceString));
+            bioMassOrb.add(image);
         }
 
         for (int i = 0; i < 63; i++) {

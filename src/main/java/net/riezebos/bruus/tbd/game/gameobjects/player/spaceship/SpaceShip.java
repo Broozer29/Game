@@ -1007,6 +1007,11 @@ public class SpaceShip extends GameObject {
         return movementSpeedModifier;
     }
 
+    //True when the player is steering this tick, knockback and other forced movement don't count
+    public boolean isMovingFromPlayerInput() {
+        return directionx != 0 || directiony != 0;
+    }
+
     public void modifyMovementSpeedModifier(float movementSpeedModifier) {
         this.movementSpeedModifier += movementSpeedModifier;
     }

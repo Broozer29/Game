@@ -82,6 +82,9 @@ public class MissileCreator {
             case MutaliskMissile -> {
                 return new MutaliskBile(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);
             }
+            case MutaliskBileBit -> {
+                return new MutaliskBileBit(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);
+            }
             case FinalBossTrackingMissileGrenade -> {
                 return new FinalBossMine(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);
             }

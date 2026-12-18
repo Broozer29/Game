@@ -18,6 +18,7 @@ public enum MissileEnums {
     StationaryExplodingBomb(ImageEnums.Bomba_Missile_Explosion, ImageEnums.Bomba_Missile),
     YellowBossOrb(ImageEnums.Impact_Explosion_One, ImageEnums.AlienLaserBeamAnimated),
     MutaliskMissile(ImageEnums.GuardianMissileImpact, ImageEnums.MutaliskPlayerMissile),
+    MutaliskBileBit(ImageEnums.GuardianMissileImpact, ImageEnums.MutaliskPlayerMissile),
     BarrierProjectile(ImageEnums.BarrierProjectileDestruction, ImageEnums.BarrierProjectile),
     FinalBossMine(ImageEnums.Bomba_Missile_Explosion, ImageEnums.Bomba_Missile);
 

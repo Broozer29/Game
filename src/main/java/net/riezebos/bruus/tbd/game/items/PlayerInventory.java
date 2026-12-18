@@ -48,9 +48,9 @@ public class PlayerInventory {
 
         if (DevTestSettings.infiniteMoney) {
             cashMoney = 999999999999f;
-            addItem(ItemEnums.VileEruptionCreatesBileBitsOnKill);
-            addItem(ItemEnums.VileEruptionCreatesBileBitsOnKill);
-            addItem(ItemEnums.VileEruptionCreatesBileBitsOnKill);
+            addItem(ItemEnums.VileInfestation);
+            addItem(ItemEnums.VileInfestation);
+            addItem(ItemEnums.VileInfestation);
         } else {
             cashMoney = 0;
         }
@@ -113,31 +113,31 @@ public class PlayerInventory {
 
     public Item createItemFromEnum(ItemEnums itemEnum) {
         switch (itemEnum) {
-            case BileDamageAtFullHealth:
+            case PredatoryMetabolism:
                 return new BileDamageAtFullHealth();
-            case VileEruptionAdditionalExplosion:
+            case VileReverberation:
                 return new VileEruptionAdditionalExplosion();
-            case VileEruptionPull:
+            case CentripetalExplosion:
                 return new VileEruptionPull();
-            case VileEruptionBileBits:
+            case ToxicEruption:
                 return new VileEruptionBileBits();
             case PoisonedNeedles:
                 return new PoisonedNeedles();
             case Recycler:
                 return new Recycler();
-            case MutaliskSideCannons:
+            case TripleTongue:
                 return new MutaliskSideCannons();
             case SideCannons:
                 return new SideCannons();
             case FragmentationSacs:
                 return new FragmentationSacs();
-            case MutaliskHealingBonus:
+            case RestorativeTissue:
                 return new MutaliskHealingBonus();
             case PoisonedBile:
                 return new PoisonedBile();
-            case MutaliskBileTravelDistance:
+            case ForcefulSpit:
                 return new MutaliskBileTravelDistance();
-            case BileBitOnTravelPlaceholder:
+            case ExplosiveBile:
                 return new BileTravelPlaceholder();
             case InstantVileEruption:
                 return new InstantVileEruption();
@@ -181,7 +181,7 @@ public class PlayerInventory {
                 return new ElectroShredding();
             case RavenousRegeneration:
                 return new RavenousRegeneration();
-            case BileBitPiercingPlaceholder:
+            case PiercingBileBit:
                 return new BileBitPiercingPlaceholder();
             case PuncturingPierce:
                 return new PuncturingPierce();
@@ -203,7 +203,7 @@ public class PlayerInventory {
                 return new ExplosiveGreed();
             case AdvancedOptics:
                 return new AdvancedOptics();
-            case VileEruptionCreatesBileBitsOnKill:
+            case VileInfestation:
                 return new VileEruptionCreatesBileBitsOnKill();
             case PlatinumSponge:
                 return new PlatinumSponge();
@@ -335,12 +335,20 @@ public class PlayerInventory {
                 return new ProtossCorsairItem();
             case HighVelocityLasers:
                 return new HighVelocityLasers();
-            case VileEruptionDamageReduction:
+            case VileHardening:
                 return new VileEruptionDamageReduction();
-            case BileIncreasesBileBitDamagePlaceholder:
+            case DigestiveCoating:
                 return new BileIncreasesBileBitDamagePlaceholder();
-            case BileBitVelocity:
+            case ForcefulDetonation:
                 return new BileBitVelocity();
+            case SiphoningBile:
+                return new SiphoningBile();
+            case Carnivorism:
+                return new BioMass();
+            case AdaptiveChitin:
+                return new AdaptiveChitin();
+            case ViolentRestitution:
+                return new ViolentRestitution();
             case Locked:
                 return null;
             default:

@@ -69,33 +69,39 @@ public enum ItemEnums {
 
 
     //Mutalisk relics
-    Consume(ItemRarityEnums.Relic, ImageEnums.Consume, "Consume", false),
-    InstantVileEruption(ItemRarityEnums.Relic, ImageEnums.Test_Image, "InstantVileEruption", false),
-    BileBitOnTravelPlaceholder(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Forceful spit", false),
-    MutaliskSideCannons(ItemRarityEnums.Relic, ImageEnums.Test_Image, "MutaliskSideCannons", false),
-    BileBitPiercingPlaceholder(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Mutalisk Bile Bit Piercing placeholder", false),
-    PoisonedNeedles(ItemRarityEnums.Relic, ImageEnums.Test_Image, "Poisoned Needles", false),
+    Consume(ItemRarityEnums.Relic, ImageEnums.Consume, "Consume", true),
+    InstantVileEruption(ItemRarityEnums.Relic, ImageEnums.InstantVileEruption, "InstantVileEruption", true),
+    ExplosiveBile(ItemRarityEnums.Relic, ImageEnums.ExplosiveBile, "Explosive Bile", true),
+    TripleTongue(ItemRarityEnums.Relic, ImageEnums.TripleTongue, "Triple Tongue", true),
+    PiercingBileBit(ItemRarityEnums.Relic, ImageEnums.PiercingBileBits, "Piercing Bile Bit", true),
+    PoisonedNeedles(ItemRarityEnums.Relic, ImageEnums.PoisonedNeedles, "Poisoned Needles", true),
 
     //Mutalisk items
     //defensive/healing
-    ThickHide(ItemRarityEnums.Common, ImageEnums.Test_Image, "Thick Hide", false),
-    MutaliskHealingBonus(ItemRarityEnums.Common, ImageEnums.Test_Image, "MutaliskHealingBonus", false),
-    RavenousRegeneration(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Ravenous Regeneration", false),
-    VileEruptionDamageReduction(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Vile Eruption Damage Reduction", false),
+    ThickHide(ItemRarityEnums.Common, ImageEnums.ThickHide, "Thick Hide", true),
+    RestorativeTissue(ItemRarityEnums.Common, ImageEnums.RestorativeTissue, "Restorative Tissue", true),
+    RavenousRegeneration(ItemRarityEnums.Rare, ImageEnums.RavenousRegeneration, "Ravenous Regeneration", true),
+
+    //todo vilehardening has too much overlap with adaptivechitin
+    VileHardening(ItemRarityEnums.Rare, ImageEnums.VileHardening, "Vile Hardening", false),
 
     //offensive/damage
-    VileEruptionBileBits(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "Vile eruption bile bits", false),
-    FragmentationSacs(ItemRarityEnums.Common, ImageEnums.Test_Image, "Fragmentation Sacs", false),
-    PoisonedBile(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Poisoned Bile", false),
-    BileIncreasesBileBitDamagePlaceholder(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Bile Increases Bile Bit Damage", false),
-    BileBitVelocity(ItemRarityEnums.Rare, ImageEnums.Test_Image, "Bile Bit Velocity", false),
-    VileEruptionCreatesBileBitsOnKill(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "Vile Eruption Creates Bile Bits", false),
-    VileEruptionAdditionalExplosion(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "Vile Eruption Additional Explosion", false),
-    BileDamageAtFullHealth(ItemRarityEnums.Common, ImageEnums.Test_Image, "Predatory Metabolism", false),
+    ToxicEruption(ItemRarityEnums.Legendary, ImageEnums.ToxicEruption, "Toxic Eruption", true),
+    FragmentationSacs(ItemRarityEnums.Common, ImageEnums.FragmentationSacs, "Fragmentation Sacs", true),
+    PoisonedBile(ItemRarityEnums.Rare, ImageEnums.PoisonedBile, "Poisoned Bile", true),
+    DigestiveCoating(ItemRarityEnums.Rare, ImageEnums.DigestiveCoating, "Digestive Coating", true),
+    ForcefulDetonation(ItemRarityEnums.Rare, ImageEnums.ForcefulDetonation, "Forceful Detonation", true),
+    VileInfestation(ItemRarityEnums.Legendary, ImageEnums.VileInfestation, "Vile Infestation", true),
+    VileReverberation(ItemRarityEnums.Legendary, ImageEnums.VileReverberation, "Vile Reverberation", true),
+    PredatoryMetabolism(ItemRarityEnums.Common, ImageEnums.PredatoryMetabolism, "Predatory Metabolism", true),
+    SiphoningBile(ItemRarityEnums.Legendary, ImageEnums.SiphoningBile, "Siphoning Bile", true),
+    Carnivorism(ItemRarityEnums.Common, ImageEnums.Carnivorism, "Carnivorism", true),
+    AdaptiveChitin(ItemRarityEnums.Common, ImageEnums.VileHardening, "Adaptive Chitin", true),
+    ViolentRestitution(ItemRarityEnums.Legendary, ImageEnums.ViolentRestitution, "Violent Restitution", true),
 
     //other/utlity
-    VileEruptionPull(ItemRarityEnums.Legendary, ImageEnums.Test_Image, "VileEruptionPull", false),
-    MutaliskBileTravelDistance(ItemRarityEnums.Common, ImageEnums.Test_Image, "Mutalisk Bile Travel Distance", false),
+    CentripetalExplosion(ItemRarityEnums.Legendary, ImageEnums.CentripetalExplosion, "Centripetal Explosion", true),
+    ForcefulSpit(ItemRarityEnums.Common, ImageEnums.ForcefulSpit, "Forceful Spit", true),
 
 
     //-----------------------------

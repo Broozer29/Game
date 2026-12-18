@@ -10,7 +10,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class BileBitPiercingPlaceholder extends Item {
     public BileBitPiercingPlaceholder () {
-        super(ItemEnums.BileBitPiercingPlaceholder, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.PiercingBileBit, 1, ItemApplicationEnum.CustomActivation);
     }
 
     @Override

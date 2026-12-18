@@ -16,7 +16,7 @@ public class VileEruptionDamageReduction extends Item {
     public static float damageReductionPercentage = 0.2f; //25% this should not have lineair scaling but diminishing returns, meaning 100% should NEVER be reached
 
     public VileEruptionDamageReduction() {
-        super(ItemEnums.VileEruptionDamageReduction, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.VileHardening, 1, ItemApplicationEnum.CustomActivation);
     }
 
     public void increaseQuantityOfItem(int amount) {

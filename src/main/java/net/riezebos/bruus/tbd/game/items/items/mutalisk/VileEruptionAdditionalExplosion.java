@@ -13,7 +13,7 @@ public class VileEruptionAdditionalExplosion extends Item {
     public static float damageModifier = 0.5f;
 
     public VileEruptionAdditionalExplosion() {
-        super(ItemEnums.VileEruptionAdditionalExplosion, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.VileReverberation, 1, ItemApplicationEnum.CustomActivation);
     }
 
     @Override

@@ -130,7 +130,7 @@ public class FinalBoss extends Enemy {
         bossBehaviourList.add(phase3FinalBossStraightLineMissileAttack);
         bossBehaviourList.add(phase3MissileBarrageAttack);
         bossBehaviourList.add(phase3CreateRotatingReflectingBlocks);
-        bossBehaviourList.add(phase3SpawnFourDirectionalDrones);
+//        bossBehaviourList.add(phase3SpawnFourDirectionalDrones); //todo requires testing: is the boss too easy without this? Is it too hard WITH this? Middle ground?
         bossBehaviourList.add(phase3LaserbeamCloneAttack);
 
 

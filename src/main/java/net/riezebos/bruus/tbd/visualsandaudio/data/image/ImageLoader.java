@@ -71,6 +71,46 @@ public class ImageLoader {
 
     private String convertImageStringToURL(ImageEnums image) {
         switch (image) {
+            case ForcefulSpit:
+                return "/images/Icons/forcefulspit.png";
+            case CentripetalExplosion:
+                return "/images/Icons/centripetalexplosion.png";
+            case ViolentRestitution:
+                return "/images/Icons/violentrestitution.png";
+            case SiphoningBile:
+                return "/images/Icons/siphoningbile.png";
+            case PredatoryMetabolism:
+                return "/images/Icons/predatorymetabolism.png";
+            case VileReverberation:
+                return "/images/Icons/vilereverberation.png";
+            case VileInfestation:
+                return "/images/Icons/vileinfestation.png";
+            case ForcefulDetonation:
+                return "/images/Icons/forcefuldetonation.png";
+            case DigestiveCoating:
+                return "/images/Icons/digestivecoating.png";
+            case PoisonedBile:
+                return "/images/Icons/poisonedbile.png";
+            case FragmentationSacs:
+                return "/images/Icons/fragmentationsacs.png";
+            case ToxicEruption:
+                return "/images/Icons/toxiceruption.png";
+            case VileHardening:
+                return "/images/Icons/vilehardening.png";
+            case RavenousRegeneration:
+                return "/images/Icons/ravenousregeneration.png";
+            case ThickHide:
+                return "/images/Icons/thickhide.png";
+            case PoisonedNeedles:
+                return "/images/Icons/poisonedneedles.png";
+            case PiercingBileBits:
+                return "/images/Icons/piercingbilebits.png";
+            case TripleTongue:
+                return "/images/Icons/tripletongue.png";
+            case ExplosiveBile:
+                return "/images/Icons/explosivebile.png";
+            case RestorativeTissue:
+                return "/images/Icons/restorativetissue.png";
             case UIDamageOverlay:
                 return "/images/UI/Damage Overlay.png";
             case InformationCard:
@@ -185,6 +225,10 @@ public class ImageLoader {
                 return "/images/Icons/smalldroneicon.jpg";
             case Consume:
                 return "/images/Icons/consume.png";
+            case Carnivorism:
+                return "/images/Icons/carnivorism.png";
+            case InstantVileEruption:
+                return "/images/Icons/instantviraleruption.png";
             case VileEruptionIcon:
                 return "/images/Icons/viraleruption.png";
             case BileIcon:

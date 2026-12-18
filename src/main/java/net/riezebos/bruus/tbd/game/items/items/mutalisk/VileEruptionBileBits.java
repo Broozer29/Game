@@ -11,7 +11,7 @@ public class VileEruptionBileBits extends Item {
     public static float maxBileBits = 30;
 
     public VileEruptionBileBits() {
-        super(ItemEnums.VileEruptionBileBits, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.ToxicEruption, 1, ItemApplicationEnum.CustomActivation);
     }
 
     @Override

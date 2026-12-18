@@ -13,14 +13,14 @@ public class BileDamageAtFullHealth extends Item {
 
     public static float bonusDamagePerStack = 2.5f;
 
-    // Bile bits take their damage from the SpaceShip (MutaliskBile.createBileBit), not from the Bile, so this bonus only buffs Bile itself
+    // Bile bits take their damage from the SpaceShip (MutaliskBileBit.createBileBit), not from the Bile, so this bonus only buffs Bile itself
     public BileDamageAtFullHealth() {
-        super(ItemEnums.BileDamageAtFullHealth, 1, ItemApplicationEnum.BeforeCollision);
+        super(ItemEnums.PredatoryMetabolism, 1, ItemApplicationEnum.BeforeCollision);
     }
 
     @Override
     public void modifyAttackingObject (GameObject applier, GameObject target){
-        if (!(applier instanceof MutaliskBile bile) || bile.isBileBit() || !(bile.getOwnerOrCreator() instanceof SpaceShip spaceShip)) {
+        if (!(applier instanceof MutaliskBile bile) || !(bile.getOwnerOrCreator() instanceof SpaceShip spaceShip)) {
             return;
         }
 

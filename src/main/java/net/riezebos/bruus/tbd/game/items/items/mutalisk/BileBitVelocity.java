@@ -13,7 +13,7 @@ public class BileBitVelocity extends Item {
     public static float rangeModifier = 0.1f;
 
     public BileBitVelocity() {
-        super(ItemEnums.BileBitVelocity, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ForcefulDetonation, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
     }
 
     @Override

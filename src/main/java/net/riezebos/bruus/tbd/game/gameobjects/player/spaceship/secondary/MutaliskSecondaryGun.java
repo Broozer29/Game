@@ -2,7 +2,7 @@ package net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.secondary;
 
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.MissileManager;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskBile;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskBileBit;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttackConfiguration;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.VileEruption;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerSpecialAttackTypes;
@@ -99,7 +99,7 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
 
     private void gainVileErupionCharge(SpaceShip owner){
         int bonusAmount = 0;
-        VileEruptionAdditionalExplosion item = (VileEruptionAdditionalExplosion) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileEruptionAdditionalExplosion);
+        VileEruptionAdditionalExplosion item = (VileEruptionAdditionalExplosion) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileReverberation);
         if(item != null){
             bonusAmount = item.getBonusExplosionAmount();
         }
@@ -130,7 +130,7 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
         float damage = vileEruptionDamage;
 
         if(!isPrimaryVileEruption){
-            VileEruptionAdditionalExplosion item = (VileEruptionAdditionalExplosion) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileEruptionAdditionalExplosion);
+            VileEruptionAdditionalExplosion item = (VileEruptionAdditionalExplosion) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileReverberation);
             if(item != null){
                 damage *= item.getBonusExplosionDamageModifier();
             }
@@ -154,15 +154,15 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
     }
 
     private void handleVileEruptionBileBits(SpaceShip owner) {
-        VileEruptionBileBits vileEruptionBileBits = (VileEruptionBileBits) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileEruptionBileBits);
+        VileEruptionBileBits vileEruptionBileBits = (VileEruptionBileBits) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ToxicEruption);
         if (vileEruptionBileBits != null) {
             double secondsCharged = GameState.getInstance().getGameSeconds() - chargeStartTime;
             float chargeRatio = Math.clamp((float) secondsCharged / bileBitsMaxChargeSeconds, 0f, 1f);
             int bileBitCount = Math.round(1 + ((VileEruptionBileBits.maxBileBits - 1) * vileEruptionBileBits.getQuantity()) * chargeRatio);
 
             for (int i = 0; i < bileBitCount; i++) {
-                Missile bileBit = MutaliskBile.createBileBit(owner, new Point(owner.getCenterXCoordinate(), owner.getCenterYCoordinate()),
-                        Math.round(MutaliskBile.minDistanceRange * 1.5f), Math.round(MutaliskBile.maxDistanceRange * 1.5f), MutaliskBile.baseMovementSpeed);
+                Missile bileBit = MutaliskBileBit.createBileBit(owner, new Point(owner.getCenterXCoordinate(), owner.getCenterYCoordinate()),
+                        Math.round(MutaliskBileBit.minDistanceRange * 1.25f * owner.getBileBitTravelRangeModifier()), Math.round(MutaliskBileBit.maxDistanceRange * 1.25f * owner.getBileBitTravelRangeModifier()), MutaliskBileBit.baseMovementSpeed * owner.getBileBitSpeedModifier());
                 MissileManager.getInstance().addExistingMissile(bileBit);
             }
         }
@@ -199,8 +199,8 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
         owner.setCurrentHitpoints(owner.getCurrentHitpoints() - getHitPointCostOfNextTick());
         if (ticksCounted == 0) {
             chargeStartTime = GameState.getInstance().getGameSeconds();
-            if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileEruptionDamageReduction) != null) {
-                VileEruptionDamageReduction vileEruptionDamageReduction = (VileEruptionDamageReduction) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileEruptionDamageReduction);
+            if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileHardening) != null) {
+                VileEruptionDamageReduction vileEruptionDamageReduction = (VileEruptionDamageReduction) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.VileHardening);
                 vileEruptionDamageReduction.applyEffectToObject(owner);
             }
         }
