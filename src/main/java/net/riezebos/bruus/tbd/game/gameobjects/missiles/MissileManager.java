@@ -4,7 +4,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.Enemy;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.EnemyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
-import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyStation;
+import net.riezebos.bruus.tbd.game.gameobjects.friendlies.PlaceholderDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossUtils;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.laserbeams.Laserbeam;
@@ -155,7 +155,7 @@ public class MissileManager {
                 }
             }
 
-            for (FriendlyStation station : FriendlyManager.getInstance().getFriendlyStations()) {
+            for (PlaceholderDrone station : FriendlyManager.getInstance().getFriendlyStations()) {
                 CollisionInfo collisionInfo = CollisionDetector.getInstance().detectCollision(station, laserbeam);
                 if (collisionInfo.isCollided() && GameState.getInstance().getGameSeconds() - station.getLastTimeDamageTakenFromLaserbeams() >= laserBeamCooldownBetweenHits) {
                     station.takeDamage(laserbeam.getDamage());
@@ -256,7 +256,7 @@ public class MissileManager {
 
     // Checks collision between special attacks and enemies
     private void checkSpecialAttackWithFriendlyStationCollision(SpecialAttack specialAttack) {
-        for (FriendlyStation station : FriendlyManager.getInstance().getFriendlyStations()) {
+        for (PlaceholderDrone station : FriendlyManager.getInstance().getFriendlyStations()) {
             CollisionInfo collisionInfo = collisionDetector.detectCollision(station, specialAttack);
             if (collisionInfo != null) {
                 specialAttack.tryDealDamageAndApplyEffects(station, collisionInfo);
@@ -330,7 +330,7 @@ public class MissileManager {
 
 
     private void checkMissileCollisionWitFriendlyStations(Missile missile) {
-        for (FriendlyStation station : FriendlyManager.getInstance().getFriendlyStations()) {
+        for (PlaceholderDrone station : FriendlyManager.getInstance().getFriendlyStations()) {
             CollisionInfo collisionInfo = collisionDetector.detectCollision(missile, station);
             if (collisionInfo != null) {
                 missile.handleCollision(station);

@@ -20,14 +20,14 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.Sprit
 
 import java.awt.*;
 
-public class FriendlyStation extends GameObject {
+public class PlaceholderDrone extends GameObject {
     protected double lastAttackTime = 0.0;
     protected FriendlyObjectEnums friendlyObjectType;
     private GameObject target;
-    private int attackRange = 250;
+    private int attackRange = 275;
     private float attackInterval;
 
-    protected FriendlyStation(SpriteConfiguration spriteConfiguration, FriendlyObjectConfiguration droneConfiguration, MovementConfiguration movementConfiguration) {
+    protected PlaceholderDrone(SpriteConfiguration spriteConfiguration, FriendlyObjectConfiguration droneConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);

@@ -4,6 +4,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.enums.ItemCategoryEnums;
 import net.riezebos.bruus.tbd.game.util.collision.CollisionInfo;
 
 import java.util.ArrayList;
@@ -76,6 +77,11 @@ public abstract class Item implements ItemInterface{
     @Override
     public List<PlayerClass> getAllowedClasses () {
         return allowedClasses;
+    }
+
+    @Override
+    public ItemCategoryEnums getItemCategory () {
+        return itemEnum.getItemCategory();
     }
 
     //Used by isAvailable() of every item that is limited to certain classes

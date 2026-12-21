@@ -186,26 +186,26 @@ public class FriendlyCreator {
         }
     }
 
-    public static FriendlyStation createFriendlyStation(SpaceShip owner, Point spawnLocation) {
+    public static PlaceholderDrone createFriendlyStation(SpaceShip owner, Point spawnLocation) {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(spawnLocation.getX());
         spriteConfiguration.setyCoordinate(spawnLocation.getY());
         spriteConfiguration.setScale(1);
         spriteConfiguration.setImageType(ImageEnums.SpaceStationAlly);
 
-        FriendlyObjectConfiguration friendlyObjectConfiguration = new FriendlyObjectConfiguration(FriendlyObjectEnums.SpaceStation, FriendlyStation.getStationAttackInterval(owner), false);
+        FriendlyObjectConfiguration friendlyObjectConfiguration = new FriendlyObjectConfiguration(FriendlyObjectEnums.SpaceStation, PlaceholderDrone.getStationAttackInterval(owner), false);
         MovementConfiguration movementConfiguration = new MovementConfiguration();
         movementConfiguration.setPathFinder(new RegularPathFinder());
         movementConfiguration.setMovementSpeed(0.1f);
         movementConfiguration.setDirection(Direction.RIGHT); //shouldnt matter as we set allowedToMove = false;
         movementConfiguration.initDefaultSettingsForSpecializedPathFinders();
-        FriendlyStation friendlyStation = new FriendlyStation(spriteConfiguration, friendlyObjectConfiguration, movementConfiguration);
+        PlaceholderDrone placeholderDrone = new PlaceholderDrone(spriteConfiguration, friendlyObjectConfiguration, movementConfiguration);
 
-        friendlyStation.setCenterCoordinates(spawnLocation.getX(), spawnLocation.getY());
+        placeholderDrone.setCenterCoordinates(spawnLocation.getX(), spawnLocation.getY());
         if (owner != null) {
-            friendlyStation.setOwnerOrCreator(owner);
+            placeholderDrone.setOwnerOrCreator(owner);
         }
-        return friendlyStation;
+        return placeholderDrone;
     }
 
 }

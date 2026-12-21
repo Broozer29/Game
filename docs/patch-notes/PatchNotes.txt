@@ -38,6 +38,15 @@ Items:
 - Commons:
     - 7 new commons for the |||||||||||
 
+- Wisdomball(Generic relic):
+    - The first refresh after acquiring Wisdomball will now guarantee a wondrous refresh!
+- Placeholder (Generic relic):
+    - Placeholder drones attack range increased from 250 -> 275
+- Cash Infusion:
+    - Can no longer be rolled in the first relic selection of the run.
+- Glass Cannon:
+- Reworked: (OLD) You deal double damage. All damage taken is doubled.
+            (NEW) Deal 5% increased damage for each Offensive item you have. All Defensive item effects are halved in strength.
 - Plasma Launcher (Captain Rare):
     - Reworked: (OLD) Your missiles have a 10% chance to fire a piercing Plasma Missile dealing 250% (+250%) damage.
                 (NEW) Your missiles have a 10% chance to fire a piercing Plasma Shot dealing 100% damage. Increase Plasma Shot damage by 100% (+100%)

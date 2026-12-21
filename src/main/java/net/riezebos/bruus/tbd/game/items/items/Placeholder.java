@@ -1,6 +1,7 @@
 package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
+import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -12,7 +13,7 @@ public class Placeholder extends Item {
     public static float placeHolderDroneEffectiveness = 2;
 
     public Placeholder() {
-        super(ItemEnums.Placeholder, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.Placeholder, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -34,6 +35,7 @@ public class Placeholder extends Item {
         if(PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) != null){
             return false;
         }
+
         return true;
     }
 }

@@ -1,7 +1,7 @@
 package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
-import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyStation;
+import net.riezebos.bruus.tbd.game.gameobjects.friendlies.PlaceholderDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.MissileDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
@@ -26,7 +26,7 @@ public class UpgradePrecision extends Item {
             if(random.nextFloat(0, 1) < critChance){
                 missile.setIsACrit(true);
             }
-        } else if (attack instanceof Missile missile && missile.getOwnerOrCreator() instanceof FriendlyStation){
+        } else if (attack instanceof Missile missile && missile.getOwnerOrCreator() instanceof PlaceholderDrone){
             if(random.nextFloat(0, 1) < critChance * 2){
                 missile.setIsACrit(true);
             }

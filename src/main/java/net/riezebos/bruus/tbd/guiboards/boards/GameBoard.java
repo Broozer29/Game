@@ -13,7 +13,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.enemies.EnemyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.finalboss.FinalBoss;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.twinboss.TwinBossManager;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
-import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyStation;
+import net.riezebos.bruus.tbd.game.gameobjects.friendlies.PlaceholderDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.MissileManager;
@@ -40,6 +40,7 @@ import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.items.StuiversBestFriend;
 import net.riezebos.bruus.tbd.game.items.items.WisdomBall;
 import net.riezebos.bruus.tbd.game.items.items.util.ContractHelper;
+import net.riezebos.bruus.tbd.game.items.items.util.WisdomBallRollManager;
 import net.riezebos.bruus.tbd.game.level.LevelManager;
 import net.riezebos.bruus.tbd.game.level.directors.DirectorManager;
 import net.riezebos.bruus.tbd.game.level.directors.GodRunDetector;
@@ -206,6 +207,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
         ShopManager.getInstance().resetContents();
         this.bossHealthBars.clear();
         BoonManager.getInstance().resetManager();
+        WisdomBallRollManager.getInstance().resetManager();
         ThornsDamageDealer.getInstance().resetThornsDamageDealer();
         this.drawTimer.setDelay(gameState.getDELAY());
         zoningInAlpha = 1.0f;
@@ -606,12 +608,12 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
             }
         }
 
-        for (FriendlyStation friendlyStation : friendlyManager.getFriendlyStations()) {
-            if (friendlyStation.isVisible()) {
-                drawImage(g, friendlyStation); //doesnt have an animation (yet?)
+        for (PlaceholderDrone placeholderDrone : friendlyManager.getFriendlyStations()) {
+            if (placeholderDrone.isVisible()) {
+                drawImage(g, placeholderDrone); //doesnt have an animation (yet?)
 
-                if (friendlyStation.isShowHealthBar()) {
-                    drawHealthBars(g, friendlyStation);
+                if (placeholderDrone.isShowHealthBar()) {
+                    drawHealthBars(g, placeholderDrone);
                 }
             }
         }

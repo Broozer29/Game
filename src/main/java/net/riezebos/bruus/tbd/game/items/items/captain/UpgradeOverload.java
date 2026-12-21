@@ -1,6 +1,7 @@
 package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
+import net.riezebos.bruus.tbd.game.gameobjects.friendlies.PlaceholderDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.PlasmaShot;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
@@ -34,7 +35,7 @@ public class UpgradeOverload extends Item {
             return; //Only attacks made by a drone can proc this item
         }
 
-        if (rand.nextFloat() < procChance) {
+        if (rand.nextFloat() < (origin.getOwnerOrCreator() instanceof PlaceholderDrone ? procChance * 2 : procChance)) {
             PlasmaShot.createPlasmaShot(drone, target, getDroneBaseDamage(drone));
         }
     }

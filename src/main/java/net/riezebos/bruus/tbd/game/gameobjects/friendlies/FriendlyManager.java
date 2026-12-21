@@ -35,7 +35,7 @@ public class FriendlyManager {
     private static FriendlyManager instance = new FriendlyManager();
     private EnemyManager enemyManager = EnemyManager.getInstance();
     private List<Drone> drones = new ArrayList<>();
-    private List<FriendlyStation> friendlyStations = new ArrayList<>();
+    private List<PlaceholderDrone> placeholderDrones = new ArrayList<>();
     private Portal finishedLevelPortal;
     private Portal finalBossPortal;
     private GameState gameState = GameState.getInstance();
@@ -68,8 +68,8 @@ public class FriendlyManager {
         return instance;
     }
 
-    public void addFriendlyStation(FriendlyStation friendlyStation) {
-        friendlyStations.add(friendlyStation);
+    public void addFriendlyStation(PlaceholderDrone placeholderDrone) {
+        placeholderDrones.add(placeholderDrone);
     }
 
 
@@ -88,12 +88,12 @@ public class FriendlyManager {
             object.setVisible(false);
         }
 
-        for (FriendlyStation friendlyStation : friendlyStations) {
-            friendlyStation.setVisible(false);
+        for (PlaceholderDrone placeholderDrone : placeholderDrones) {
+            placeholderDrone.setVisible(false);
         }
 
         removeInvisibleObjects();
-        friendlyStations.clear();
+        placeholderDrones.clear();
         drones.clear();
         initNextLevelPortal();
         performanceLogger.reset();
@@ -160,16 +160,16 @@ public class FriendlyManager {
             }
         }
 
-        for (FriendlyStation friendlyStation : friendlyStations) {
-            if (friendlyStation.getCurrentHitpoints() <= 0) {
-                if (friendlyStation.getDestructionAnimation() != null) {
-                    friendlyStation.getDestructionAnimation().setCenterCoordinates(friendlyStation.getCenterXCoordinate(), friendlyStation.getCenterYCoordinate());
-                    AnimationManager.getInstance().addUpperAnimation(friendlyStation.getDestructionAnimation());
+        for (PlaceholderDrone placeholderDrone : placeholderDrones) {
+            if (placeholderDrone.getCurrentHitpoints() <= 0) {
+                if (placeholderDrone.getDestructionAnimation() != null) {
+                    placeholderDrone.getDestructionAnimation().setCenterCoordinates(placeholderDrone.getCenterXCoordinate(), placeholderDrone.getCenterYCoordinate());
+                    AnimationManager.getInstance().addUpperAnimation(placeholderDrone.getDestructionAnimation());
                 }
-                friendlyStation.setVisible(false);
+                placeholderDrone.setVisible(false);
             }
         }
-        friendlyStations.removeIf(friendlyStation -> !friendlyStation.isVisible());
+        placeholderDrones.removeIf(friendlyStation -> !friendlyStation.isVisible());
 
 
         SynergeticLink synergeticLink = (SynergeticLink) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.SynergeticLink);
@@ -184,14 +184,14 @@ public class FriendlyManager {
         for (Drone drone : drones) {
             drone.activateObject();
         }
-        for (FriendlyStation friendlyStation : friendlyStations) {
-            friendlyStation.activateObject();
+        for (PlaceholderDrone placeholderDrone : placeholderDrones) {
+            placeholderDrone.activateObject();
         }
     }
 
     private void removeInvisibleObjects() {
         drones.removeIf(drone -> !drone.isVisible());
-        friendlyStations.removeIf(station -> !station.isVisible());
+        placeholderDrones.removeIf(station -> !station.isVisible());
     }
 
     // Checks collision between friendly objects and enemies
@@ -302,7 +302,7 @@ public class FriendlyManager {
         return performanceLogger;
     }
 
-    public List<FriendlyStation> getFriendlyStations() {
-        return friendlyStations;
+    public List<PlaceholderDrone> getFriendlyStations() {
+        return placeholderDrones;
     }
 }

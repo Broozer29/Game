@@ -14,6 +14,7 @@ import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemDescriptionRetriever;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
+import net.riezebos.bruus.tbd.game.items.enums.ItemCategoryEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemRarityEnums;
 import net.riezebos.bruus.tbd.game.items.items.WisdomBall;
 import net.riezebos.bruus.tbd.game.items.items.util.WisdomBallRollManager;
@@ -112,6 +113,7 @@ public class ShopBoard extends JPanel implements TimerHolder {
 
     private static class DescriptionInfo {
         String title = null;
+        String category = null; //Shown under the title, null for untagged items
         String cost = null;
         String descriptionText = null;
         Color rarityColor = null;
@@ -510,6 +512,8 @@ public class ShopBoard extends JPanel implements TimerHolder {
         if (selectedTileHelper.getShopItemInformation() != null) {
             // If the item is a ShopItem, gather its information
             descriptionInfo.title = selectedTileHelper.getShopItemInformation().getItem().getItemName();
+            ItemCategoryEnums category = selectedTileHelper.getShopItemInformation().getItem().getItemCategory();
+            descriptionInfo.category = category != null ? category.name() : null;
             descriptionInfo.descriptionText = selectedTileHelper.getShopItemInformation().getItemDescription();
             descriptionInfo.rarityColor = selectedTileHelper.getShopItemInformation().getItemRarity().getColor();
 
@@ -760,6 +764,12 @@ public class ShopBoard extends JPanel implements TimerHolder {
             drawDescriptionText(g2d, descriptionInfo.title, descriptionX, descriptionY, maxTextWidth, descriptionInfo.rarityColor);
             FontMetrics titleMetrics = g2d.getFontMetrics();
             descriptionY += titleMetrics.getHeight() + Math.round(10 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor));  // Spacing after the title
+        }
+
+        if (descriptionInfo.category != null) {
+            g2d.setFont(new Font(textFont, Font.ITALIC, Math.round(16 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor))));  // Small italic line under the title
+            drawDescriptionText(g2d, descriptionInfo.category, descriptionX, descriptionY, maxTextWidth, Color.LIGHT_GRAY);
+            descriptionY += g2d.getFontMetrics().getHeight() + Math.round(10 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor));  // Spacing after the category
         }
 
         // Set font and draw the description if available

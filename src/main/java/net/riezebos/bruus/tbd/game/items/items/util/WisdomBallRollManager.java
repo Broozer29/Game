@@ -9,11 +9,15 @@ import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.enums.ItemRarityEnums;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
 
 public class WisdomBallRollManager {
 
     private static WisdomBallRollManager instance = new WisdomBallRollManager();
+    private boolean hasRolledFirstRefresh = false;
 
     private WisdomBallRollManager() {
 
@@ -21,6 +25,18 @@ public class WisdomBallRollManager {
 
     public static WisdomBallRollManager getInstance() {
         return instance;
+    }
+
+    public void resetManager() {
+        hasRolledFirstRefresh = false;
+    }
+
+    public boolean isHasRolledFirstRefresh() {
+        return hasRolledFirstRefresh;
+    }
+
+    public void setHasRolledFirstRefresh(boolean hasRolledFirstRefresh) {
+        this.hasRolledFirstRefresh = hasRolledFirstRefresh;
     }
 
     //Returns the slots that were changed, so the shop board can play the animation at them

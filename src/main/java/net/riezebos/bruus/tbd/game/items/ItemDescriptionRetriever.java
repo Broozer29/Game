@@ -1,6 +1,6 @@
 package net.riezebos.bruus.tbd.game.items;
 
-import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyStation;
+import net.riezebos.bruus.tbd.game.gameobjects.friendlies.PlaceholderDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossArbiter;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossScout;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossShuttle;
@@ -106,7 +106,7 @@ Legendary: Violent Restitution
             } //relic
             case Placeholder -> {
                 SpaceShip spaceShip = PlayerManager.getInstance().getSpaceship();
-                double value = FriendlyStation.getStationDamage(spaceShip) / FriendlyStation.getStationAttackInterval(spaceShip);
+                double value = PlaceholderDrone.getStationDamage(spaceShip) / PlaceholderDrone.getStationAttackInterval(spaceShip);
                 return "Killing an enemy spawns a temporary stationary drone dealing " + String.format("%.1f", value) + " damage per second. Drone upgrades are twice as effective on Placeholder drones. Maximum of " + Placeholder.maxStations + " drones can be spawned at once.";
             } //relic
             case WisdomBall -> {

@@ -5,6 +5,7 @@ import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.items.util.WisdomBallRollManager;
 
 import java.util.Random;
 
@@ -29,6 +30,12 @@ public class WisdomBall extends Item {
     }
 
     public boolean shouldActivate(){
+        if (!WisdomBallRollManager.getInstance().isHasRolledFirstRefresh()) {
+            WisdomBallRollManager.getInstance().setHasRolledFirstRefresh(true);
+            currentBonusChance = 0;
+            return true;
+        }
+
         Random random = new Random();
         float chance = random.nextFloat();
 

@@ -7,6 +7,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.neutral.interactable.Interactable
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.interactable.InteractableManager;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.interactable.RotatingCoins;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
+import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -86,6 +87,10 @@ public class CashInfusion extends Item {
         }
 
         if(PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) != null){
+            return false;
+        }
+
+        if(GameState.getInstance().getBossesDefeated() < 2){
             return false;
         }
         return true;
