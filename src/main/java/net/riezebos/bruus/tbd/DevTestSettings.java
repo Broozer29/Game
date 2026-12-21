@@ -13,7 +13,7 @@ public class DevTestSettings {
                                                                     // screen
     public static boolean devTestMuteMode = false; // if true: mutes all audio after starting a level
     public static boolean onlyBossLevels = false; // if true: all levels are boss levels
-    public static boolean infiniteMoney = true; // if true: add 9999999 money to the inventory
+    public static boolean infiniteMoney = false; // if true: add 9999999 money to the inventory
     public static boolean freeReroll = false; // if true; set reroll discount to 99
     public static boolean spawnTargetDummy = false; // if true, spawns a target dummy at the start of a level
     public static boolean instantlySpawnPortal = false; // spawns a portla at the start of the level
@@ -25,7 +25,7 @@ public class DevTestSettings {
     public static boolean rollFullShop = false; // If true, all 3 rows in the shop are available
     public static boolean exportPerformanceLogs = false; // If true, exports logs after each level to help analyze performance
     public static boolean exportCachePerformance = false;
-    public static boolean enableMutalisk = true; // If true, enables the mutalisk class
+    public static boolean enableMutalisk = false; // If true, enables the mutalisk class
     public static boolean enableDirectShopAccess = false; // If true, enables direct access to the shop
     public static boolean disableImageCacheBudget = false; // If true, the rotated/resized image cache has no memory budget and never evicts, to compare old and new behaviour
 

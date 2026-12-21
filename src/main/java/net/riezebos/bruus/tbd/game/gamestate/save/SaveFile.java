@@ -4,11 +4,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.boons.BoonEnums;
 import net.riezebos.bruus.tbd.game.gameobjects.player.boons.BoonManager;
-import net.riezebos.bruus.tbd.game.gamestate.GameMode;
-import net.riezebos.bruus.tbd.game.gamestate.GameState;
-import net.riezebos.bruus.tbd.game.gamestate.GameStatsTracker;
-import net.riezebos.bruus.tbd.game.gamestate.GameStatusEnums;
-import net.riezebos.bruus.tbd.game.gamestate.ShopManager;
+import net.riezebos.bruus.tbd.game.gamestate.*;
 import net.riezebos.bruus.tbd.game.gamestate.shop.ShopContents;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -40,6 +36,13 @@ public class SaveFile {
     private LevelDifficulty lastKnownLevelDifficulty = LevelDifficulty.Easy;
     private MiniBossConfig lastKnownMiniBossConfig = MiniBossConfig.Easy;
 
+    //Run score stats from GameStatsTracker
+    private int normalLevelsScored;
+    private double killRatioSum;
+    private double riskPointsSum;
+    private double godRunSeconds;
+    private double normalLevelSeconds;
+
     private BoonEnums selectedBoon;
 
     // The shop as the player left it. SaveManager.loadSaveFile reads this part of the file on its own, so a shop that can't be read doesn't stop the rest of the run from loading
@@ -60,6 +63,11 @@ public class SaveFile {
         lastKnownLevelDifficulty = LevelManager.getInstance().getCurrentLevelDifficulty();
         lastKnownMiniBossConfig = LevelManager.getInstance().getCurrentMiniBossConfig();
         enemiesKilled = GameStatsTracker.getInstance().getEnemiesKilled();
+        normalLevelsScored = GameStatsTracker.getInstance().getNormalLevelsScored();
+        killRatioSum = GameStatsTracker.getInstance().getKillRatioSum();
+        riskPointsSum = GameStatsTracker.getInstance().getRiskPointsSum();
+        godRunSeconds = GameStatsTracker.getInstance().getGodRunSeconds();
+        normalLevelSeconds = GameStatsTracker.getInstance().getNormalLevelSeconds();
         shopContents = ShopManager.getInstance().getContents();
 
         selectedBoon = BoonManager.getInstance().getActiveBoon() != null ? BoonManager.getInstance().getActiveBoon().getBoonEnum() : null;
@@ -118,6 +126,46 @@ public class SaveFile {
 
     public void setBossesDefeated(int bossesDefeated) {
         this.bossesDefeated = bossesDefeated;
+    }
+
+    public int getNormalLevelsScored() {
+        return normalLevelsScored;
+    }
+
+    public void setNormalLevelsScored(int normalLevelsScored) {
+        this.normalLevelsScored = normalLevelsScored;
+    }
+
+    public double getKillRatioSum() {
+        return killRatioSum;
+    }
+
+    public void setKillRatioSum(double killRatioSum) {
+        this.killRatioSum = killRatioSum;
+    }
+
+    public double getRiskPointsSum() {
+        return riskPointsSum;
+    }
+
+    public void setRiskPointsSum(double riskPointsSum) {
+        this.riskPointsSum = riskPointsSum;
+    }
+
+    public double getGodRunSeconds() {
+        return godRunSeconds;
+    }
+
+    public void setGodRunSeconds(double godRunSeconds) {
+        this.godRunSeconds = godRunSeconds;
+    }
+
+    public double getNormalLevelSeconds() {
+        return normalLevelSeconds;
+    }
+
+    public void setNormalLevelSeconds(double normalLevelSeconds) {
+        this.normalLevelSeconds = normalLevelSeconds;
     }
 
     public long getGameTicksExecuted() {

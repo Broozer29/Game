@@ -312,6 +312,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
 
     private void goToNextLevel() {
         if (zoningOutAlpha >= 1) {
+            GameStatsTracker.getInstance().recordCompletedLevelForRunScore(); //Before the next level is chosen and the save is made
             gameState.setGameState(GameStatusEnums.Shopping);
             gameState.setStagesCompleted(gameState.getStagesCompleted() + 1);
             gameState.giveEndOfLevelBoost();
@@ -453,8 +454,10 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
                 int excapedYCoordinate = grade.getYCoordinate() + Math.round(grade.getHeight() * 1.2f);
                 g.drawString(msgToDraw, escapedXCoordinate, excapedYCoordinate);
 
-                msgToDraw = "Total run score: " + gameStatsTracker.getRunScore() + "%";
+                msgToDraw = "Total run score: " + gameStatsTracker.getRunScore() + " / " + GameStatsTracker.MAX_RUN_SCORE;
                 g.drawString(msgToDraw, escapedXCoordinate, excapedYCoordinate + 20); //todo 20 is temporary placeholder, should be calculated on fontsize
+                msgToDraw = "Speed: " + gameStatsTracker.getRunSpeedScore() + "   Kills: " + gameStatsTracker.getRunKillScore() + "   Risk: " + gameStatsTracker.getRunRiskScore();
+                g.drawString(msgToDraw, escapedXCoordinate, excapedYCoordinate + 40);
             } else {
                 grade.changeImage(gameStatsTracker.getGradeImageTypeByCurrentRoundScore());
                 titleText.changeImage(ImageEnums.UILevelComplete);

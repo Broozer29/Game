@@ -6,9 +6,10 @@ public class PlayerProfile {
     private int enemyKilledCounter;
     private int highestStageCompleted;
     private int bossesKilledCounter;
-    private boolean carrierUnlocked = false;
-    private boolean fireFighterUnlocked = false;
-    private boolean mutaliskUnlocked = false; //todo implementeer een unlock conditie
+    //todo definitief uitvogelen: wil ik classes vastzetten achter unlocks of niet? Heb niet het idee dat dit veel toevoegd in de "beta"
+    private boolean carrierUnlocked = true;
+    private boolean fireFighterUnlocked = true;
+    private boolean mutaliskUnlocked = true;
     private int emeralds = 0;
     private int nepotismLevel = 0;
     private int clubAccessLevel = 0;

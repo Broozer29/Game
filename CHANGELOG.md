@@ -2,6 +2,11 @@
 
 All notable changes on the `Nelis` branch.
 
+## 2026-12-21
+
+### Added
+- Run score for beating the final boss, out of 1000: Speed (fewer bosses defeated before the final boss, up to 500), Kills (average kill percentage over the normal levels plus time with the god run detector active, up to 300) and Risk (difficulty and mini bosses chosen in the shop, and mini bosses killed, up to 200). The victory screen shows the total and the three parts, and the grade now comes from the total instead of only the boss count. The stats are kept in the save file.
+
 ## 2026-10-28
 
 ### Added

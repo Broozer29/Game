@@ -155,6 +155,7 @@ public class DirectorManager {
                 }
             }
             godRunDetector.updateGodRunStatus();
+            GameStatsTracker.getInstance().trackGodRunTime(godRunDetector.getGodRunScore());
         }
     }
 

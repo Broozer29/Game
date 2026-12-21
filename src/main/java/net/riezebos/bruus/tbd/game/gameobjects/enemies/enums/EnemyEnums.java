@@ -259,7 +259,7 @@ public enum EnemyEnums {
     RoyalGuardBarricade(200, 12,
             AudioEnums.Large_Ship_Destroyed,
             ImageEnums.RoyalGuardBarricade, ImageEnums.Explosion2, 75, EnemyCategory.Medium, EnemyTribes.RoyalGuard, 10,
-            10, 15, 0.55f, 0.8f, 0.65f, 257, 170,
+            11, 15, 0.55f, 0.8f, 0.65f, 257, 170,
             0),
     RoyalGuardBarricadeMinion(75, 10,
             AudioEnums.Alien_Bomb_Destroyed,
@@ -270,33 +270,33 @@ public enum EnemyEnums {
     RoyalGuardCaptain(125, 4,
             AudioEnums.Large_Ship_Destroyed,
             ImageEnums.RoyalGuardCaptain, ImageEnums.Explosion2, 55, EnemyCategory.Medium, EnemyTribes.RoyalGuard, 10,
-            10, 15, 0.2f, 1, 0.65f, 201, 84,
+            11, 15, 0.2f, 1, 0.65f, 201, 84,
             0),
 
     RoyalGuardFlagbearer(120, 5,
             AudioEnums.Large_Ship_Destroyed,
             ImageEnums.RoyalGuardFlagbearer, ImageEnums.Explosion2, 85, EnemyCategory.Medium, EnemyTribes.RoyalGuard, 10,
-            10, 15, 0.3f, 1.6f, 0.55f, 175, 61,
+            11, 15, 0.3f, 1.6f, 0.55f, 175, 61,
             99),
 
 
     RoyalGuardGrenadier(125, 10,
             AudioEnums.Large_Ship_Destroyed,
             ImageEnums.RoyalGuardGrenadier, ImageEnums.Explosion2, 55, EnemyCategory.Medium, EnemyTribes.RoyalGuard, 10,
-            10, 15, 0.55f, 1, 0.65f, 190, 128,
+            11, 15, 0.55f, 1, 0.65f, 190, 128,
             50),
 
     RoyalGuardGuardsmen(150, 10,
             AudioEnums.Large_Ship_Destroyed,
             ImageEnums.RoyalGuardGuardsmen, ImageEnums.Explosion2, 75, EnemyCategory.Medium, EnemyTribes.RoyalGuard, 10,
-            10, 15, 0.55f, 1.3f, 0.5f, 177, 67,
+            11, 15, 0.55f, 1.3f, 0.5f, 177, 67,
             0),
 
 
     RoyalGuardShieldbearer(140, 10,
             AudioEnums.Large_Ship_Destroyed,
             ImageEnums.RoyalGuardShieldbearer, ImageEnums.Explosion2, 75, EnemyCategory.Medium, EnemyTribes.RoyalGuard, 10,
-            10, 15, 0.55f, 1.3f, 0.5f, 221, 122,
+            11, 15, 0.55f, 1.3f, 0.5f, 221, 122,
             0),
 
     ;

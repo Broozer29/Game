@@ -146,7 +146,7 @@ public class FinalBoss extends Enemy {
         GameState.getInstance().setFinalBossDefeated(true);
         GameState.getInstance().setGameState(GameStatusEnums.Show_Level_Score_Card);
 
-        if(!PlayerProfileManager.getInstance().getLoadedProfile().isMutaliskUnlocked()) {
+        if(!PlayerProfileManager.getInstance().getLoadedProfile().isMutaliskUnlocked() && GameState.getInstance().getBossesDefeated() == 1) {
 //            BoardManager.getInstance().getShopBoard().addGUIAnimation(AchievementUnlockHelper.createUnlockGUIComponent(ImageEnums.CarrierUnlock)); //todo replace with actual graphic
             PlayerProfileManager.getInstance().getLoadedProfile().setMutaliskUnlocked(true);
             PlayerProfileManager.getInstance().exportCurrentProfile();
