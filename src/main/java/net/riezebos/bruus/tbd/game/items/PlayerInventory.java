@@ -261,7 +261,7 @@ public class PlayerInventory {
                 return new BarbedMissiles();
             case ModuleElectrify:
                 return new ModuleElectrify();
-            case ModuleCommand:
+            case ModuleSynergize:
                 return new ModuleCommand();
             case RocketLauncher:
                 return new RocketLauncher();

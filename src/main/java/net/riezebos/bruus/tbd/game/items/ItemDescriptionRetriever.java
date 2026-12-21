@@ -154,7 +154,7 @@ Legendary: Violent Restitution
                 return "Reduces all damage taken by " + Math.round(PlatinumSponge.damageReduction) + ". Damage taken cannot be reduced below 1";
             } //rare
             case UpgradeOverload -> {
-                return "When a drone strikes a target, it has a " + Math.round(UpgradeOverload.procChance * 100) + "% chance to fire a Plasma Shot at the target. Increases the damage dealt by Plasma Shots by " + Math.round(UpgradeOverload.plasmaShotDamageIncrease * 100) + "% (+" + Math.round(UpgradeOverload.plasmaShotDamageIncrease * 100) + "%).";
+                return "When a drone strikes a target, it has a " + Math.round(UpgradeOverload.procChance * 100) + "% chance to fire a Plasma Shot at the target. Increases all Plasma damage by " + Math.round(UpgradeOverload.plasmaDamageIncrease * 100) + "% (+" + Math.round(UpgradeOverload.plasmaDamageIncrease * 100) + "%).";
             } //rare
             case UpgradeSpeed -> {
                 return "Drones gain " + Math.round(UpgradeSpeed.attackSpeedModifier * 100) + "% increased attack speed.";
@@ -199,7 +199,7 @@ Legendary: Violent Restitution
                         String.format("%.1f", ModuleElectrify.cooldown) +
                         " seconds. Electroshred fired from drones destroys enemy projectiles.";
             } //relic
-            case ModuleCommand -> {
+            case ModuleSynergize -> {
                 return "Your drones now fire when you fire. Maximum drone capacity is increased to " + ModuleCommand.maxDronesCapacity + ".";
             } //relic
             case RocketLauncher -> {
@@ -236,7 +236,7 @@ Legendary: Violent Restitution
                 return "Your missiles gain " + (Math.round(HighVelocityLasers.moveSpeedModifier * 100) + "% movement speed.");
             } //rare
             case PlasmaLauncher -> {
-                return "Your attacks gain a " + Math.round(PlasmaLauncher.procChance * 100) + "% chance on hitting an enemy to fire a piercing plasma shot for " + Math.round(PlasmaLauncher.damageMultiplier * 100) + "% (+" + Math.round(PlasmaLauncher.damageMultiplier * 100) + "%) damage";
+                return "Your attacks gain a " + Math.round(PlasmaLauncher.procChance * 100) + "% chance on hitting an enemy to fire a piercing Plasma Shot for " + Math.round(PlasmaLauncher.damageMultiplier * 100) + "% damage. Increases all Plasma damage by " + Math.round(PlasmaLauncher.plasmaDamageIncrease * 100) + "% (+" + Math.round(PlasmaLauncher.plasmaDamageIncrease * 100) + "%).";
             } //rare
 
             //3
@@ -387,11 +387,9 @@ Legendary: Violent Restitution
             } //legendary -> captain/firefighter
 
             case PlasmaCoatedBullets -> {
-                return "Your attacks apply damage over time. Enemies take " +
-                        Math.round(Math.round(PlasmaCoatedBullets.burningDamage * 100) * (PlasmaCoatedBullets.duration / DamageOverTime.damageInterval)) +
-                        "% (+" +
-                        Math.round(Math.round(PlasmaCoatedBullets.burningDamage * 100) * (PlasmaCoatedBullets.duration / DamageOverTime.damageInterval)) + "%) damage over " +
-                        PlasmaCoatedBullets.duration + " seconds.";
+                return "Your attacks apply a Plasma burn, dealing " + Math.round(PlasmaCoatedBullets.burnDamage * 100) + "% damage over " +
+                        PlasmaCoatedBullets.duration + " seconds. Increases all Plasma damage by " + Math.round(PlasmaCoatedBullets.plasmaDamageIncrease * 100) +
+                        "% (+" + Math.round(PlasmaCoatedBullets.plasmaDamageIncrease * 100) + "%).";
             } //common -> carrier/captain
 
 

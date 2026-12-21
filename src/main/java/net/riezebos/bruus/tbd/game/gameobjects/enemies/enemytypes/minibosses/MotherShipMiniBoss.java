@@ -76,6 +76,7 @@ public class MotherShipMiniBoss extends Enemy {
     }
 
     public void triggerOnDeathActions() {
+        super.triggerOnDeathActions(); //Counts the mini-boss kill (Help Requested contracts) and the other shared on-death actions
         for(Enemy drone :droneList){
             drone.takeDamage(9999);
         }

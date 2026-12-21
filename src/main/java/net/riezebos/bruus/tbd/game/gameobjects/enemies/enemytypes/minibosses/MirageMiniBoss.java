@@ -33,7 +33,7 @@ public class MirageMiniBoss extends Enemy {
     private int cloneCooldown = 20;
     private boolean isChild = false;
 
-    private int cloneCount = 1;
+    private int cloneCount = 0;
     private List<Direction> availableDirections = new ArrayList<>();
 
     public MirageMiniBoss(SpriteAnimationConfiguration spriteAnimationConfigurationion, EnemyConfiguration enemyConfiguration, MovementConfiguration movementConfiguration) {

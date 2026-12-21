@@ -46,9 +46,9 @@ public enum ItemEnums {
 
     //captain relics
     ModuleAccuracy(ItemRarityEnums.Relic, ImageEnums.Starcraft2LockOn, "Module: Accuracy", true, ItemCategoryEnums.Offensive),
-    BouncingLasers(ItemRarityEnums.Relic, ImageEnums.Starcraft2BouncingLaser, "Bouncing Lasers", true, ItemCategoryEnums.Offensive),
-    ModuleElectrify(ItemRarityEnums.Relic, ImageEnums.ModuleElectrify, "Module: Electric Razor", true, ItemCategoryEnums.Offensive),
-    ModuleCommand(ItemRarityEnums.Relic, ImageEnums.ModuleCommand, "Module: Synergize", true, ItemCategoryEnums.Offensive),
+    BouncingLasers(ItemRarityEnums.Relic, ImageEnums.Starcraft2BouncingLaser, "Bouncing Lasers", true, ItemCategoryEnums.Utility),
+    ModuleElectrify(ItemRarityEnums.Relic, ImageEnums.ModuleElectrify, "Module: Electric Razor", true, ItemCategoryEnums.Utility),
+    ModuleSynergize(ItemRarityEnums.Relic, ImageEnums.ModuleCommand, "Module: Synergize", true, ItemCategoryEnums.Utility),
     UpgradeFocusFire(ItemRarityEnums.Relic, ImageEnums.ModuleFocusFire, "Upgrade: Focus Fire", true, ItemCategoryEnums.Offensive),
     AnionInverter(ItemRarityEnums.Relic, ImageEnums.AnionInverter, "Anion Inverter", true, ItemCategoryEnums.Utility),
     BigIron(ItemRarityEnums.Relic, ImageEnums.BigIron, "Big Iron", false, null), //disabled want dit voelt buggy aan en ook niet echt fijn om mee te spelen
@@ -57,7 +57,7 @@ public enum ItemEnums {
     SideCannons(ItemRarityEnums.Relic, ImageEnums.SideCannons, "Side Cannons", true, ItemCategoryEnums.Offensive),
 
     //firefighter relics
-    ModuleScorch(ItemRarityEnums.Relic, ImageEnums.ModuleScorchIcon, "Module: Scorch", true, ItemCategoryEnums.Offensive),
+    ModuleScorch(ItemRarityEnums.Relic, ImageEnums.ModuleScorchIcon, "Module: Scorch", true, ItemCategoryEnums.Utility),
     BeckoningFlames(ItemRarityEnums.Relic, ImageEnums.EntanglingFlames, "Beckoning Flames", true, ItemCategoryEnums.Offensive),
     RingOfFire(ItemRarityEnums.Relic, ImageEnums.RingOfFire, "Ring of Fire", true, ItemCategoryEnums.Offensive),
     FieryImplosion(ItemRarityEnums.Relic, ImageEnums.FieryImplosion, "Fiery Implosion", true, ItemCategoryEnums.Offensive),

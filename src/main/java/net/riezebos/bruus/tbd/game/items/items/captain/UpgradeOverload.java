@@ -14,10 +14,10 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 import java.util.Random;
 
-//When a drone strikes a target it may fire a Plasma Shot at it. Every stack also raises the damage of all Plasma Shots, see PlasmaShot.getDamageMultiplier()
+//When a drone strikes a target it may fire a Plasma Shot at it. Every stack also raises all Plasma damage, see PlasmaShot.getPlasmaDamageBonus()
 public class UpgradeOverload extends Item {
     public static float procChance = 0.1f;
-    public static float plasmaShotDamageIncrease = 1f;
+    public static float plasmaDamageIncrease = 1f; //All Plasma damage per stack, see PlasmaShot.getPlasmaDamageBonus()
     private Random rand;
 
     public UpgradeOverload() {

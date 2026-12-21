@@ -24,7 +24,7 @@ public class SpecialAttackDrone extends Drone {
     @Override
     public void activateObject () {
         PlayerInventory playerInventory = PlayerInventory.getInstance();
-        if (playerInventory.getItemFromInventoryIfExists(ItemEnums.ModuleCommand) != null) {
+        if (playerInventory.getItemFromInventoryIfExists(ItemEnums.ModuleSynergize) != null) {
             return;
         }
         if (this.droneType == DroneTypes.FireBall) {

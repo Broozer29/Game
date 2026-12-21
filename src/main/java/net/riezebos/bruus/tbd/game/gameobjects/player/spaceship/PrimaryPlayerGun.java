@@ -33,7 +33,7 @@ public abstract class PrimaryPlayerGun {
     }
 
     protected void fireGenericBehaviour(SpaceShip owner) {
-        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ModuleCommand) != null) {
+        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ModuleSynergize) != null) {
             for (Drone drone : FriendlyManager.getInstance().getAllPlayerDrones(owner)) {
                 drone.fireAction();
             }

@@ -1,9 +1,11 @@
 package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.PlasmaShot;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
+import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
@@ -16,7 +18,8 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.Sprit
 
 public class PlasmaCoatedBullets extends Item {
 
-    public static float burningDamage = 0.02f;
+    public static float burnDamage = 1f; //The whole burn deals this times base damage, plus the Plasma damage bonus
+    public static float plasmaDamageIncrease = 1f; //All Plasma damage per stack, see PlasmaShot.getPlasmaDamageBonus()
     public static double duration = 2f;
 
     public PlasmaCoatedBullets() {
@@ -44,7 +47,10 @@ public class PlasmaCoatedBullets extends Item {
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, true);
             SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
 
-            DamageOverTime burningEffect = new DamageOverTime((burningDamage * PlayerStats.getInstance().getBaseDamage()) * quantity, duration, spriteAnimation, EffectIdentifiers.PlasmaCoatedBulletsBurning);
+            //DamageOverTime deals its damage once per game tick, so the total is spread over the ticks in the burn
+            float totalDamage = PlayerStats.getInstance().getBaseDamage() * (burnDamage + PlasmaShot.getPlasmaDamageBonus());
+            double ticksInBurn = duration * 1000 / GameState.getInstance().getDELAY();
+            DamageOverTime burningEffect = new DamageOverTime((float) (totalDamage / ticksInBurn), duration, spriteAnimation, EffectIdentifiers.PlasmaCoatedBulletsBurning);
             if (burningEffect.getAnimations().get(0) != null) {
                 burningEffect.getAnimations().get(0).setCenterCoordinates(target.getCenterXCoordinate(), target.getCenterYCoordinate());
             }

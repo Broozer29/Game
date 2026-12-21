@@ -46,7 +46,7 @@ public class UpgradeFocusFire extends Item {
             return false;
         }
 
-        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ModuleCommand) != null){
+        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ModuleSynergize) != null){
             return false;
         }
 

@@ -9,6 +9,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
+import net.riezebos.bruus.tbd.game.items.items.captain.PlasmaCoatedBullets;
 import net.riezebos.bruus.tbd.game.items.items.captain.PlasmaLauncher;
 import net.riezebos.bruus.tbd.game.items.items.captain.UpgradeOverload;
 import net.riezebos.bruus.tbd.game.movement.Direction;
@@ -25,11 +26,17 @@ public class PlasmaShot extends GenericMissile {
         super(spriteConfiguration, missileConfiguration, movementConfiguration);
     }
 
+    //All Plasma damage (Plasma Shots and the Plasma Coated Bullets burn) gains this on top of its base damage:
+    //every stack of PlasmaLauncher, UpgradeOverload and PlasmaCoatedBullets adds its plasmaDamageIncrease (100%)
+    public static float getPlasmaDamageBonus() {
+        return PlasmaLauncher.plasmaDamageIncrease * getQuantity(ItemEnums.PlasmaLauncher)
+                + UpgradeOverload.plasmaDamageIncrease * getQuantity(ItemEnums.UpgradeOverload)
+                + PlasmaCoatedBullets.plasmaDamageIncrease * getQuantity(ItemEnums.PlasmaCoatedBullets);
+    }
+
+    //What a Plasma Shot deals as a multiple of the base damage of whoever fires it: its base (100%) plus the Plasma damage bonus
     public static float getDamageMultiplier() {
-        int launcherQuantity = getQuantity(ItemEnums.PlasmaLauncher);
-        int overloadQuantity = getQuantity(ItemEnums.UpgradeOverload);
-        return PlasmaLauncher.damageMultiplier * Math.max(launcherQuantity, 1)
-                * (1 + UpgradeOverload.plasmaShotDamageIncrease * overloadQuantity);
+        return PlasmaLauncher.damageMultiplier + getPlasmaDamageBonus();
     }
 
     private static int getQuantity(ItemEnums itemEnum) {

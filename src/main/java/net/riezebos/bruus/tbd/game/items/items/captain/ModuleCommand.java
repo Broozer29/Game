@@ -12,7 +12,7 @@ public class ModuleCommand extends Item {
 
     public static int maxDronesCapacity = 12;
     public ModuleCommand () {
-        super(ItemEnums.ModuleCommand, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.Captain);
+        super(ItemEnums.ModuleSynergize, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.Captain);
     }
 
     @Override
