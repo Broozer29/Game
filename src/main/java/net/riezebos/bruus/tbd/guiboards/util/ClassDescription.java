@@ -60,11 +60,11 @@ public class ClassDescription {
                 break;
             case Mutalisk:
                 title = "Mutalisk";
-                description = "There is no good Zerg but a dead one. This little goober being the exception. The Mutalisk is a biological creature and has no shields, but enjoys a passive health regeneration. The Mutalisk can spend hitpoints to dramatically increase the damage of Vile Eruption and use Bile to either restore health or deal damage by detonating it into Bile Bits.";
+                description = "There is no good Zerg but a dead one. This little goober being the exception. The Mutalisk is a biological creature and has no shields, but enjoys a strong constant health regeneration instead. The Mutalisk can spend hitpoints to dramatically increase the damage of Vile Eruption and use Bile to either restore health or deal damage by detonating it into Bile Bits.";
                 maxHitpoints = PlayerStats.mutaliskBaseHitpoints;
                 attackSpeed = PlayerStats.mutaliskBaseAttackSpeed;
                 difficulty = "Very Difficult";
-                unlockCondition = "Deze gaat nog heel lang duren voordat die speelbaar is";
+                unlockCondition = "Defeat the Final Boss as the Captain before defeating 2 bosses.";
             default:
                 break;
         }

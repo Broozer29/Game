@@ -20,6 +20,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.finalbo
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.*;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.ReflectiveBlocks;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.finalboss.FinalBossMine;
+import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
@@ -146,11 +147,11 @@ public class FinalBoss extends Enemy {
         GameState.getInstance().setFinalBossDefeated(true);
         GameState.getInstance().setGameState(GameStatusEnums.Show_Level_Score_Card);
 
-        if(!PlayerProfileManager.getInstance().getLoadedProfile().isMutaliskUnlocked() && GameState.getInstance().getBossesDefeated() == 1) {
+        if(!PlayerProfileManager.getInstance().getLoadedProfile().isMutaliskUnlocked() && GameState.getInstance().getBossesDefeated() == 2 && PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)) {
 //            BoardManager.getInstance().getShopBoard().addGUIAnimation(AchievementUnlockHelper.createUnlockGUIComponent(ImageEnums.CarrierUnlock)); //todo replace with actual graphic
             PlayerProfileManager.getInstance().getLoadedProfile().setMutaliskUnlocked(true);
             PlayerProfileManager.getInstance().exportCurrentProfile();
-//            AudioManager.getInstance().addAudio(AudioEnums.AchievementUnlocked);
+            AudioManager.getInstance().addAudio(AudioEnums.AchievementUnlocked);
         }
     }
 
