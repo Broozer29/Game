@@ -31,7 +31,7 @@ public class BombasticBarrier extends Item {
 
     private Explosion createExplosion(GameObject gameObject){
 
-        float baseDamage = gameObject.getDamage() * (modifierBonus * quantity);
+        float baseDamage = gameObject.getDamage() * (modifierBonus * quantity * GlassCannon.getGlassCannonModifier());
         SpriteConfiguration explosionSpriteConfig = new SpriteConfiguration();
         explosionSpriteConfig.setImageType(ImageEnums.BombasticBarrierExplosion); //todo placeholder
         explosionSpriteConfig.setxCoordinate(gameObject.getCenterXCoordinate());

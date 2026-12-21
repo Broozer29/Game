@@ -7,7 +7,7 @@ import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class VileEruptionBileBits extends Item {
-    public static float maxBileBits = 30;
+    public static int maxBileBits = 30;
 
     public VileEruptionBileBits() {
         super(ItemEnums.ToxicEruption, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);

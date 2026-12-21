@@ -9,6 +9,7 @@ import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageReductionEffect;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.items.GlassCannon;
 
 public class VileEruptionDamageReduction extends Item {
 
@@ -36,7 +37,7 @@ public class VileEruptionDamageReduction extends Item {
 
     //Every stack reduces the REMAINING damage by damageReductionPercentage
     public float getDamageReductionRatio() {
-        return 1 - (float) Math.pow(1 - damageReductionPercentage, quantity);
+        return 1 - (float) Math.pow(1 - (damageReductionPercentage * GlassCannon.getGlassCannonModifier()), quantity);
     }
 
     @Override

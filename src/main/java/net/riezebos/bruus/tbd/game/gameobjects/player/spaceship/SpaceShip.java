@@ -341,10 +341,6 @@ public class SpaceShip extends GameObject {
             lastGameSecondDamageTaken = GameState.getInstance().getGameSeconds();
             this.currentShieldRegenDelayFrame = 0;
 
-            if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.GlassCannon) != null) {
-                damageTaken *= 2f;
-            }
-
             Item item = PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.Adrenaline);
             if (item != null) {
                 item.applyEffectToObject(this); //apply adrenaline attack speed or refresh it

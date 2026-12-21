@@ -6,6 +6,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.items.GlassCannon;
 
 public class ThickHide extends Item {
     public static float maxHitpointsModifier = 0.2f;
@@ -18,7 +19,7 @@ public class ThickHide extends Item {
     @Override
     public void applyEffectToObject (GameObject gameObject) {
         if(gameObject instanceof SpaceShip spaceShip){
-            spaceShip.setMaxHitpointsModifier(spaceShip.getMaxHitpointsModifier() + (quantity * maxHitpointsModifier));
+            spaceShip.setMaxHitpointsModifier(spaceShip.getMaxHitpointsModifier() + (quantity * maxHitpointsModifier * GlassCannon.getGlassCannonModifier()));
         }
     }
 

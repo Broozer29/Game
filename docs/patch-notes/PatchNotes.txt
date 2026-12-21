@@ -2,12 +2,18 @@ Patch notes:
 Content update time. 3 grote toevoegingen:
 1.) Spotify integratie: onder settings staat nu een optie om met je Spotify afspeellijst te verbinden. Dit vereist dat je de Spotify applicatie draaiend hebt en een afspeellijst geselecteerd hebt.
 2.) Final Boss: eindelijk een manier om de run te eindigen naast sterven of crashen. Na het verslaan van de eerste baas blijft een rooie portaal verschijnen. Meer is spoilers.
-3.) Nieuwe class: versla de Final Boss met de Captain voordat je de met een 2e baas vecht en speel de nieuwe class vrij. Meer is spoilers.
+3.) Nieuwe class (|||||||||||): om de ||||||||||| vrij te spelen moet je de Final Boss verslaan als de Captain voordat je 2 ordinaire bazen hebt verslagen.
+
+Kleinere wijzigingen:
+Royal Guard dropt nu 10% meer minerals, in mijn oog was het gewoon niet lonend genoeg om tegen deze categorie vijanden te vechten, ook niet wanneer je al een paar items in de pocket hebt. Met een simpele mineral increase hoop ik de overweging van enemy category wat interessanter te maken.
+Een aantal items (inclusief relics) hebben een rework gekregen, dit waren items waar ik al langer voor voelde dat ze een rework nodig hadden omdat ze gewoon ingeinspireerd voelden.
+
 
 General:
 - Spotify integration:
     - You can now play music from Spotify directly in-game.
 - All classes are now unlocked from the start on a new profile
+- All items now have a category: Offensive, Defensive or Utility
 - Run score (NEW):
     - Beating the Final Boss ends the run with a total score out of 1000 and a grade (Bronze to Grand Master)
     - Speed: up to 500 points. The fewer normal bosses you defeated before entering the red portal, the more points:
@@ -20,7 +26,7 @@ General:
 
 
 Classes:
-- |||||||||||: NEW class!
+- |||||||||||: NEW class! (no spoilers, behalve voor niels die al lang weet wat het is)
 - Fire Fighter:
     - Flamethrower fuel use: 0.3 -> 0.325
     - Flamethrower fuel regeneration: 0.35 -> 0.25
@@ -38,7 +44,7 @@ Items:
 - Commons:
     - 7 new commons for the |||||||||||
 
-- Wisdomball(Generic relic):
+- Wisdomball (Generic relic):
     - The first refresh after acquiring Wisdomball will now guarantee a wondrous refresh!
 - Placeholder (Generic relic):
     - Placeholder drones attack range increased from 250 -> 275
@@ -46,7 +52,7 @@ Items:
     - Can no longer be rolled in the first relic selection of the run.
 - Glass Cannon:
 - Reworked: (OLD) You deal double damage. All damage taken is doubled.
-            (NEW) Deal 5% increased damage for each Offensive item you have. All Defensive item effects are halved in strength.
+            (NEW) Deal 5% increased damage for each unique Offensive item you have. All Defensive item effects are halved in strength.
 - Plasma Launcher (Captain Rare):
     - Reworked: (OLD) Your missiles have a 10% chance to fire a piercing Plasma Missile dealing 250% (+250%) damage.
                 (NEW) Your missiles have a 10% chance to fire a piercing Plasma Shot dealing 100% damage. Increase Plasma Shot damage by 100% (+100%)

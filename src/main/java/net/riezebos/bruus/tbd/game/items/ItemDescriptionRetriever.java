@@ -87,7 +87,7 @@ Legendary: Violent Restitution
             //--------------------------------------generic items--------------------------------------
             //7
             case GlassCannon -> {
-                return "You deal double damage. You take double damage.";
+                return "Deal " + Math.round(GlassCannon.damagePerOffensiveItem * 100) + "% increased damage for each unique Offensive item you have. All Defensive item effects are halved in strength.";
             } //relic
             case HelpRequested -> {
                 return "Contracts become FREE and will always reward LEGENDARY items. Contracts now require you to kill " + HelpRequested.miniBossesRequired + " mini bosses during a SINGLE LEVEL to be completed.";
@@ -458,7 +458,7 @@ Legendary: Violent Restitution
                 return "Increases maximum health by " + Math.round(ThickHide.maxHitpointsModifier * 100) + "%";
             }
             case RestorativeTissue -> {
-                return "Increases ALL healing by " + Math.round(MutaliskHealingBonus.healingBonus * 100) + "%";
+                return "Increases ALL healing by " + Math.round(RestorativeTissue.healingBonus * 100) + "%";
             }
             case FragmentationSacs -> {
                 return "Increases the amount of Bile Bits created from Bile by " + FragmentationSacs.bonusBileBits + ".";

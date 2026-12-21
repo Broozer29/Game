@@ -17,7 +17,7 @@ public class BarrierBooster extends Item {
     @Override
     public void applyEffectToObject(GameObject gameObject) {
         if (gameObject instanceof SpaceShip spaceShip) {
-            spaceShip.setMaxShieldPoints(spaceShip.getMaxShieldPoints() * (1 + modifierBonus * quantity));
+            spaceShip.setMaxShieldPoints(spaceShip.getMaxShieldPoints() * (1 + modifierBonus * quantity * GlassCannon.getGlassCannonModifier()));
         }
     }
 

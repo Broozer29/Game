@@ -8,6 +8,7 @@ import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.AdaptiveChitinEffect;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.items.GlassCannon;
 
 public class AdaptiveChitin extends Item {
 
@@ -28,11 +29,11 @@ public class AdaptiveChitin extends Item {
 
     //Every stack reduces the REMAINING damage by damageReductionPercentage
     public float getDamageReductionRatio() {
-        return 1 - (float) Math.pow(1 - damageReductionPercentage, quantity);
+        return 1 - (float) Math.pow(1 - (damageReductionPercentage * GlassCannon.getGlassCannonModifier()), quantity);
     }
 
     public float getMovementSpeedBonus() {
-        return movementSpeedBonus * quantity;
+        return (movementSpeedBonus * GlassCannon.getGlassCannonModifier()) * quantity;
     }
 
     @Override

@@ -28,81 +28,81 @@ public enum ItemEnums {
     EnergySiphon(ItemRarityEnums.Rare, ImageEnums.Starcraft2_Energy_Siphon, "Energy Siphon", false, null),
 
     //Shield package: remove this comment before pushing
-    BombasticBarrier(ItemRarityEnums.Rare, ImageEnums.BombasticBarrier, "Bombastic Barrier", true, null),
-    BarrierBooster(ItemRarityEnums.Common, ImageEnums.Starcraft2_BatteryUpgrade, "Barrier Booster", true, null),
-    BarrierBackfire(ItemRarityEnums.Legendary, ImageEnums.ReflectiveShielding, "Barrier Backfire", true, null),
-    BlizzardBarrier(ItemRarityEnums.Legendary, ImageEnums.CalmInChaos, "Blizzard Barrier", true, null),
+    BombasticBarrier(ItemRarityEnums.Rare, ImageEnums.BombasticBarrier, "Bombastic Barrier", true, ItemCategoryEnums.Defensive),
+    BarrierBooster(ItemRarityEnums.Common, ImageEnums.Starcraft2_BatteryUpgrade, "Barrier Booster", true, ItemCategoryEnums.Defensive),
+    BarrierBackfire(ItemRarityEnums.Legendary, ImageEnums.ReflectiveShielding, "Barrier Backfire", true, ItemCategoryEnums.Defensive),
+    BlizzardBarrier(ItemRarityEnums.Legendary, ImageEnums.CalmInChaos, "Blizzard Barrier", true, ItemCategoryEnums.Offensive),
 
     //Relics 2.0
     //generic relics
-    Placeholder(ItemRarityEnums.Relic, ImageEnums.SmallDroneItemIcon, "Placeholder", true, null),
-    BonusKaart(ItemRarityEnums.Relic, ImageEnums.BonusKaart, "Bonus Kaart", true, null),
-    CashInfusion(ItemRarityEnums.Relic, ImageEnums.CashInfusion, "Cash Infusion", true, null),
-    ShieldStabilizer(ItemRarityEnums.Relic, ImageEnums.ShieldStabilizer, "Shield Stabilizer", true, null),
-    GlassCannon(ItemRarityEnums.Relic, ImageEnums.GlassCannon, "Glass Cannon", true, null),
-    HelpRequested(ItemRarityEnums.Relic, ImageEnums.MoneyPrinter, "Help Requested", true, null),
-    WisdomBall(ItemRarityEnums.Relic, ImageEnums.WondrousWisdomball, "Wondrous Wisdomball", true, null),
-    Stuivie(ItemRarityEnums.Relic, ImageEnums.StuiversBestFriend, "Stuivie", true, null),
+    Placeholder(ItemRarityEnums.Relic, ImageEnums.SmallDroneItemIcon, "Placeholder", true, ItemCategoryEnums.Offensive),
+    BonusKaart(ItemRarityEnums.Relic, ImageEnums.BonusKaart, "Bonus Kaart", true, ItemCategoryEnums.Utility),
+    CashInfusion(ItemRarityEnums.Relic, ImageEnums.CashInfusion, "Cash Infusion", true, ItemCategoryEnums.Utility),
+    ShieldStabilizer(ItemRarityEnums.Relic, ImageEnums.ShieldStabilizer, "Shield Stabilizer", true, ItemCategoryEnums.Defensive),
+    GlassCannon(ItemRarityEnums.Relic, ImageEnums.GlassCannon, "Glass Cannon", true, ItemCategoryEnums.Offensive),
+    HelpRequested(ItemRarityEnums.Relic, ImageEnums.MoneyPrinter, "Help Requested", true, ItemCategoryEnums.Utility),
+    WisdomBall(ItemRarityEnums.Relic, ImageEnums.WondrousWisdomball, "Wondrous Wisdomball", true, ItemCategoryEnums.Utility),
+    Stuivie(ItemRarityEnums.Relic, ImageEnums.StuiversBestFriend, "Stuivie", true, ItemCategoryEnums.Defensive),
 
     //captain relics
-    ModuleAccuracy(ItemRarityEnums.Relic, ImageEnums.Starcraft2LockOn, "Module: Accuracy", true, null),
-    BouncingLasers(ItemRarityEnums.Relic, ImageEnums.Starcraft2BouncingLaser, "Bouncing Lasers", true, null),
-    ModuleElectrify(ItemRarityEnums.Relic, ImageEnums.ModuleElectrify, "Module: Electric Razor", true, null),
-    ModuleCommand(ItemRarityEnums.Relic, ImageEnums.ModuleCommand, "Module: Synergize", true, null),
-    UpgradeFocusFire(ItemRarityEnums.Relic, ImageEnums.ModuleFocusFire, "Upgrade: Focus Fire", true, null),
-    AnionInverter(ItemRarityEnums.Relic, ImageEnums.AnionInverter, "Anion Inverter", true, null),
+    ModuleAccuracy(ItemRarityEnums.Relic, ImageEnums.Starcraft2LockOn, "Module: Accuracy", true, ItemCategoryEnums.Offensive),
+    BouncingLasers(ItemRarityEnums.Relic, ImageEnums.Starcraft2BouncingLaser, "Bouncing Lasers", true, ItemCategoryEnums.Offensive),
+    ModuleElectrify(ItemRarityEnums.Relic, ImageEnums.ModuleElectrify, "Module: Electric Razor", true, ItemCategoryEnums.Offensive),
+    ModuleCommand(ItemRarityEnums.Relic, ImageEnums.ModuleCommand, "Module: Synergize", true, ItemCategoryEnums.Offensive),
+    UpgradeFocusFire(ItemRarityEnums.Relic, ImageEnums.ModuleFocusFire, "Upgrade: Focus Fire", true, ItemCategoryEnums.Offensive),
+    AnionInverter(ItemRarityEnums.Relic, ImageEnums.AnionInverter, "Anion Inverter", true, ItemCategoryEnums.Utility),
     BigIron(ItemRarityEnums.Relic, ImageEnums.BigIron, "Big Iron", false, null), //disabled want dit voelt buggy aan en ook niet echt fijn om mee te spelen
-    OneShotOneKill(ItemRarityEnums.Relic, ImageEnums.OneShotOneKill, "One shot, one kill", true, null),
-    ElectricDestabilizer(ItemRarityEnums.Relic, ImageEnums.Starcraft2_Protoss_Shield_Disintegrate, "Electric Destabilizer", true, null),
-    SideCannons(ItemRarityEnums.Relic, ImageEnums.SideCannons, "Side Cannons", true, null),
+    OneShotOneKill(ItemRarityEnums.Relic, ImageEnums.OneShotOneKill, "One shot, one kill", true, ItemCategoryEnums.Offensive),
+    ElectricDestabilizer(ItemRarityEnums.Relic, ImageEnums.Starcraft2_Protoss_Shield_Disintegrate, "Electric Destabilizer", true, ItemCategoryEnums.Utility),
+    SideCannons(ItemRarityEnums.Relic, ImageEnums.SideCannons, "Side Cannons", true, ItemCategoryEnums.Offensive),
 
     //firefighter relics
-    ModuleScorch(ItemRarityEnums.Relic, ImageEnums.ModuleScorchIcon, "Module: Scorch", true, null),
-    BeckoningFlames(ItemRarityEnums.Relic, ImageEnums.EntanglingFlames, "Beckoning Flames", true, null),
-    RingOfFire(ItemRarityEnums.Relic, ImageEnums.RingOfFire, "Ring of Fire", true, null),
-    FieryImplosion(ItemRarityEnums.Relic, ImageEnums.FieryImplosion, "Fiery Implosion", true, null),
-    FireWithoutGasIsAss(ItemRarityEnums.Relic, ImageEnums.WithoutGasItsAss, "Without gas it's ass", true, null),
+    ModuleScorch(ItemRarityEnums.Relic, ImageEnums.ModuleScorchIcon, "Module: Scorch", true, ItemCategoryEnums.Offensive),
+    BeckoningFlames(ItemRarityEnums.Relic, ImageEnums.EntanglingFlames, "Beckoning Flames", true, ItemCategoryEnums.Offensive),
+    RingOfFire(ItemRarityEnums.Relic, ImageEnums.RingOfFire, "Ring of Fire", true, ItemCategoryEnums.Offensive),
+    FieryImplosion(ItemRarityEnums.Relic, ImageEnums.FieryImplosion, "Fiery Implosion", true, ItemCategoryEnums.Offensive),
+    FireWithoutGasIsAss(ItemRarityEnums.Relic, ImageEnums.WithoutGasItsAss, "Without gas it's ass", true, ItemCategoryEnums.Offensive),
 
     //carrier relics
-    ArbiterDamage(ItemRarityEnums.Relic, ImageEnums.ArbiterDamage, "Arbit Inversion", true, null),
-    PulsingBeacon(ItemRarityEnums.Relic, ImageEnums.PulsingBeacon, "Pulsing Beacon", true, null),
-    InverseRetrieval(ItemRarityEnums.Relic, ImageEnums.InversionRetrieval, "Inverse Retrieval", true, null),
+    ArbiterDamage(ItemRarityEnums.Relic, ImageEnums.ArbiterDamage, "Arbit Inversion", true, ItemCategoryEnums.Offensive),
+    PulsingBeacon(ItemRarityEnums.Relic, ImageEnums.PulsingBeacon, "Pulsing Beacon", true, ItemCategoryEnums.Offensive),
+    InverseRetrieval(ItemRarityEnums.Relic, ImageEnums.InversionRetrieval, "Inverse Retrieval", true, ItemCategoryEnums.Utility),
 
 
     //Mutalisk relics
-    Consume(ItemRarityEnums.Relic, ImageEnums.Consume, "Consume", true, null),
-    InstantVileEruption(ItemRarityEnums.Relic, ImageEnums.InstantVileEruption, "Spontaneous Combustion", true, null),
-    ExplosiveBile(ItemRarityEnums.Relic, ImageEnums.ExplosiveBile, "Explosive Bile", true, null),
-    TripleTongue(ItemRarityEnums.Relic, ImageEnums.TripleTongue, "Triple Tongue", true, null),
-    PiercingBileBit(ItemRarityEnums.Relic, ImageEnums.PiercingBileBits, "Piercing Bile Bit", true, null),
-    PoisonedNeedles(ItemRarityEnums.Relic, ImageEnums.PoisonedNeedles, "Poisoned Needles", true, null),
+    Consume(ItemRarityEnums.Relic, ImageEnums.Consume, "Consume", true, ItemCategoryEnums.Utility),
+    InstantVileEruption(ItemRarityEnums.Relic, ImageEnums.InstantVileEruption, "Spontaneous Combustion", true, ItemCategoryEnums.Utility),
+    ExplosiveBile(ItemRarityEnums.Relic, ImageEnums.ExplosiveBile, "Explosive Bile", true, ItemCategoryEnums.Offensive),
+    TripleTongue(ItemRarityEnums.Relic, ImageEnums.TripleTongue, "Triple Tongue", true, ItemCategoryEnums.Offensive),
+    PiercingBileBit(ItemRarityEnums.Relic, ImageEnums.PiercingBileBits, "Piercing Bile Bit", true, ItemCategoryEnums.Offensive),
+    PoisonedNeedles(ItemRarityEnums.Relic, ImageEnums.PoisonedNeedles, "Poisoned Needles", true, ItemCategoryEnums.Offensive),
 
     //Mutalisk items
     //defensive/healing
-    ThickHide(ItemRarityEnums.Common, ImageEnums.ThickHide, "Thick Hide", true, null),
-    RestorativeTissue(ItemRarityEnums.Common, ImageEnums.RestorativeTissue, "Restorative Tissue", true, null),
-    RavenousRegeneration(ItemRarityEnums.Rare, ImageEnums.RavenousRegeneration, "Ravenous Regeneration", true, null),
+    ThickHide(ItemRarityEnums.Common, ImageEnums.ThickHide, "Thick Hide", true, ItemCategoryEnums.Defensive),
+    RestorativeTissue(ItemRarityEnums.Common, ImageEnums.RestorativeTissue, "Restorative Tissue", true, ItemCategoryEnums.Defensive),
+    RavenousRegeneration(ItemRarityEnums.Rare, ImageEnums.RavenousRegeneration, "Ravenous Regeneration", true, ItemCategoryEnums.Defensive),
 
     //todo vilehardening has too much overlap with adaptivechitin
-    VileHardening(ItemRarityEnums.Rare, ImageEnums.VileHardening, "Vile Hardening", false, null),
+    VileHardening(ItemRarityEnums.Rare, ImageEnums.VileHardening, "Vile Hardening", false, ItemCategoryEnums.Defensive),
 
     //offensive/damage
-    ToxicEruption(ItemRarityEnums.Legendary, ImageEnums.ToxicEruption, "Toxic Eruption", true, null),
-    FragmentationSacs(ItemRarityEnums.Common, ImageEnums.FragmentationSacs, "Fragmentation Sacs", true, null),
-    PoisonedBile(ItemRarityEnums.Rare, ImageEnums.PoisonedBile, "Poisoned Bile", true, null),
-    DigestiveCoating(ItemRarityEnums.Rare, ImageEnums.DigestiveCoating, "Digestive Coating", true, null),
-    ForcefulDetonation(ItemRarityEnums.Rare, ImageEnums.ForcefulDetonation, "Forceful Detonation", true, null),
-    VileInfestation(ItemRarityEnums.Legendary, ImageEnums.VileInfestation, "Vile Infestation", true, null),
-    VileReverberation(ItemRarityEnums.Legendary, ImageEnums.VileReverberation, "Vile Reverberation", true, null),
-    PredatoryMetabolism(ItemRarityEnums.Common, ImageEnums.PredatoryMetabolism, "Predatory Metabolism", true, null),
-    SiphoningBile(ItemRarityEnums.Legendary, ImageEnums.SiphoningBile, "Siphoning Bile", true, null),
-    Carnivorism(ItemRarityEnums.Common, ImageEnums.Carnivorism, "Carnivorism", true, null),
-    AdaptiveChitin(ItemRarityEnums.Common, ImageEnums.VileHardening, "Adaptive Chitin", true, null),
-    ViolentRestitution(ItemRarityEnums.Legendary, ImageEnums.ViolentRestitution, "Violent Restitution", true, null),
+    ToxicEruption(ItemRarityEnums.Legendary, ImageEnums.ToxicEruption, "Toxic Eruption", true, ItemCategoryEnums.Offensive),
+    FragmentationSacs(ItemRarityEnums.Common, ImageEnums.FragmentationSacs, "Fragmentation Sacs", true, ItemCategoryEnums.Offensive),
+    PoisonedBile(ItemRarityEnums.Rare, ImageEnums.PoisonedBile, "Poisoned Bile", true, ItemCategoryEnums.Offensive),
+    DigestiveCoating(ItemRarityEnums.Rare, ImageEnums.DigestiveCoating, "Digestive Coating", true, ItemCategoryEnums.Offensive),
+    ForcefulDetonation(ItemRarityEnums.Rare, ImageEnums.ForcefulDetonation, "Forceful Detonation", true, ItemCategoryEnums.Utility),
+    VileInfestation(ItemRarityEnums.Legendary, ImageEnums.VileInfestation, "Vile Infestation", true, ItemCategoryEnums.Offensive),
+    VileReverberation(ItemRarityEnums.Legendary, ImageEnums.VileReverberation, "Vile Reverberation", true, ItemCategoryEnums.Offensive),
+    PredatoryMetabolism(ItemRarityEnums.Common, ImageEnums.PredatoryMetabolism, "Predatory Metabolism", true, ItemCategoryEnums.Offensive),
+    SiphoningBile(ItemRarityEnums.Legendary, ImageEnums.SiphoningBile, "Siphoning Bile", true, ItemCategoryEnums.Utility),
+    Carnivorism(ItemRarityEnums.Common, ImageEnums.Carnivorism, "Carnivorism", true, ItemCategoryEnums.Defensive),
+    AdaptiveChitin(ItemRarityEnums.Common, ImageEnums.VileHardening, "Adaptive Chitin", true, ItemCategoryEnums.Defensive),
+    ViolentRestitution(ItemRarityEnums.Legendary, ImageEnums.ViolentRestitution, "Violent Restitution", true, ItemCategoryEnums.Defensive),
 
     //other/utlity
-    CentripetalExplosion(ItemRarityEnums.Legendary, ImageEnums.CentripetalExplosion, "Centripetal Explosion", true, null),
-    ForcefulSpit(ItemRarityEnums.Common, ImageEnums.ForcefulSpit, "Forceful Spit", true, null),
+    CentripetalExplosion(ItemRarityEnums.Legendary, ImageEnums.CentripetalExplosion, "Centripetal Explosion", true, ItemCategoryEnums.Utility),
+    ForcefulSpit(ItemRarityEnums.Common, ImageEnums.ForcefulSpit, "Forceful Spit", true, ItemCategoryEnums.Utility),
 
 
     //-----------------------------

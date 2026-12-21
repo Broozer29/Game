@@ -53,7 +53,7 @@ public class BarrierBackfire extends Item {
             }
             else {
 //                return true;
-                return random.nextFloat() < (procChance + (procChanceIncrease * (quantity - 1)));
+                return random.nextFloat() < ((procChance * GlassCannon.getGlassCannonModifier()) + (procChanceIncrease * (quantity - 1)));
             }
         }
         return false; //if it aint a non-explosive missile, we cant reflect it

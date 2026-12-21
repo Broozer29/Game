@@ -1,25 +1,40 @@
 package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
+import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.enums.ItemCategoryEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemRarityEnums;
 
 public class GlassCannon extends Item {
-    private boolean shouldApply;
+    public static float damagePerOffensiveItem = 0.05f;
+    public static float glassCannonModifier = 0.5f; //What Defensive items multiply their scaling value with while the player has Glass Cannon
 
     public GlassCannon(){
-        super(ItemEnums.GlassCannon, 1, ItemApplicationEnum.UponAcquiring);
-        shouldApply = true;
+        super(ItemEnums.GlassCannon, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
     }
 
-    //Activate upon purchase, it gets reset when the player dies
+    public static float getGlassCannonModifier() {
+        return PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.GlassCannon) != null ? glassCannonModifier : 1f;
+    }
+
+    public static int getOffensiveItemCount() {
+        int count = 0;
+        for (Item item : PlayerInventory.getInstance().getItems().values()) {
+            if (item.getItemCategory() == ItemCategoryEnums.Offensive) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     @Override
     public void applyEffectToObject (GameObject gameObject) {
-        if(shouldApply) {
-            shouldApply = false;
+        if (gameObject instanceof SpaceShip spaceShip) {
+            spaceShip.modifyBonusDamageMultiplier(damagePerOffensiveItem * getOffensiveItemCount());
         }
     }
 

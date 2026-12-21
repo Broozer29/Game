@@ -7,6 +7,7 @@ import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.MutaliskHealthRegenBonusEffect;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.items.GlassCannon;
 
 public class RavenousRegeneration extends Item {
     public static float healingModifier = 1f;
@@ -22,7 +23,7 @@ public class RavenousRegeneration extends Item {
     }
 
     public EffectInterface createEffect(){
-        EffectInterface effect = new MutaliskHealthRegenBonusEffect(healingModifier * quantity, duration);
+        EffectInterface effect = new MutaliskHealthRegenBonusEffect(healingModifier * quantity * GlassCannon.getGlassCannonModifier(), duration);
         return effect;
     }
 

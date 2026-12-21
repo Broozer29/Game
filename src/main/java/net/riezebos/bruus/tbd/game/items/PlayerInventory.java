@@ -132,7 +132,7 @@ public class PlayerInventory {
             case FragmentationSacs:
                 return new FragmentationSacs();
             case RestorativeTissue:
-                return new MutaliskHealingBonus();
+                return new RestorativeTissue();
             case PoisonedBile:
                 return new PoisonedBile();
             case ForcefulSpit:

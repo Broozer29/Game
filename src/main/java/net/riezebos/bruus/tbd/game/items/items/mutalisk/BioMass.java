@@ -12,6 +12,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.items.GlassCannon;
 import net.riezebos.bruus.tbd.game.movement.Direction;
 import net.riezebos.bruus.tbd.game.movement.MovementConfiguration;
 import net.riezebos.bruus.tbd.game.movement.pathfinders.BouncingPathFinder;
@@ -52,7 +53,7 @@ public class BioMass extends Item {
     }
 
     public float getSpawnChance() {
-        return Math.min(1f, spawnChancePerStack * quantity);
+        return Math.min(1f, spawnChancePerStack * quantity * GlassCannon.getGlassCannonModifier());
     }
 
     private BioMassOrb createOrb(GameObject target) {

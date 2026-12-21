@@ -18,7 +18,12 @@ public class ShieldStabilizer extends Item {
     public void applyEffectToObject (GameObject gameObject) {
         if(gameObject instanceof SpaceShip spaceShip) {
             spaceShip.setContinueShieldRegenThroughDamage(true);
-            spaceShip.modifyShieldRegenModifier(-shieldRegenMultiplier);
+            if(GlassCannon.getGlassCannonModifier() < 0.9999){
+                spaceShip.modifyShieldRegenModifier(-0.875f); //todo sloppy fix, if shieldRegenMultiplier ever changes, the diff between 1.0 and the actual multiplier is not properly halved
+            } else {
+                spaceShip.modifyShieldRegenModifier(-shieldRegenMultiplier);
+            }
+
         }
     }
 

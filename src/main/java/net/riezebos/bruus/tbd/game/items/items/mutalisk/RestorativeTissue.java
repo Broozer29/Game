@@ -5,18 +5,19 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.items.GlassCannon;
 
-public class MutaliskHealingBonus extends Item {
+public class RestorativeTissue extends Item {
 
     public static float healingBonus = 0.15f;
 
-    public MutaliskHealingBonus(){
+    public RestorativeTissue(){
         super(ItemEnums.RestorativeTissue, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Mutalisk);
     }
 
     @Override
     public void applyEffectToObject(GameObject gameObject){
-        gameObject.modifyHealingBonus(this.quantity * (1 + healingBonus));
+        gameObject.modifyHealingBonus(this.quantity * (healingBonus * GlassCannon.getGlassCannonModifier()));
     }
 
     @Override

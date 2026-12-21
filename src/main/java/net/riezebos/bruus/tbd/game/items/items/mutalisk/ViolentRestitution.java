@@ -8,6 +8,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.secondary.Mutali
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
+import net.riezebos.bruus.tbd.game.items.items.GlassCannon;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -34,7 +35,7 @@ public class ViolentRestitution extends Item {
             return;
         }
 
-        spaceShip.heal(healPerKill * quantity, true);
+        spaceShip.heal(healPerKill * quantity * GlassCannon.getGlassCannonModifier(), true);
 
         if (spaceShip.getCurrentHitpoints() >= spaceShip.getMaxHitPoints() && spaceShip.getSecondaryGun() instanceof MutaliskSecondaryGun secondaryGun) {
             double castTime = secondaryGun.getLastSecondsSpecialAttackUsed();
