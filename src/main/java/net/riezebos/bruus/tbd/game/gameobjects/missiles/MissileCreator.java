@@ -94,6 +94,9 @@ public class MissileCreator {
             case FinalBossSpreadMissile -> {
                 return new FinalBossSpreadMissile(upgradeConfig(spriteConfiguration, 1), missileConfiguration, movementConfiguration);
             }
+            case PlasmaShot -> {
+                return new PlasmaShot(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);
+            }
             case FinalBossMine -> {
                 return new FinalBossMine(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);
             }

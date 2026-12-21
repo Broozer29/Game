@@ -38,8 +38,14 @@ Items:
 - Commons:
     - 7 new commons for the |||||||||||
 
+- Plasma Launcher (Captain Rare):
+    - Reworked: (OLD) Your missiles have a 10% chance to fire a piercing Plasma Missile dealing 250% (+250%) damage.
+                (NEW) Your missiles have a 10% chance to fire a piercing Plasma Shot dealing 100% damage. Increase Plasma Shot damage by 100% (+100%)
+- Upgrade Overload (Captain Rare):
+    - Reworked: (OLD) Your drones deal 15% (+15%) increased damage.
+                (NEW) After your drones hit an enemy, they have a 10% chance to fire a piercing Plasma Shot dealing 100% damage. Increase Plasma Shot damage by 100% (+100%)
 - Module: Accuracy (Captain relic):
-    - Now Captain only. Fire Fighter can no longer find it in the shop
+    - Now Captain only. Fire Fighter can no longer find it.
 - Upgrade: Overload, Upgrade: Precision, Upgrade: Speed (Captain):
     - Now only appear in the shop once you own Guardian Drone
 

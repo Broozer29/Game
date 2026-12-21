@@ -154,7 +154,7 @@ Legendary: Violent Restitution
                 return "Reduces all damage taken by " + Math.round(PlatinumSponge.damageReduction) + ". Damage taken cannot be reduced below 1";
             } //rare
             case UpgradeOverload -> {
-                return "Drones deal an additional " + Math.round(UpgradeOverload.damageMultiplier * 100) + "% damage.";
+                return "When a drone strikes a target, it has a " + Math.round(UpgradeOverload.procChance * 100) + "% chance to fire a Plasma Shot at the target. Increases the damage dealt by Plasma Shots by " + Math.round(UpgradeOverload.plasmaShotDamageIncrease * 100) + "% (+" + Math.round(UpgradeOverload.plasmaShotDamageIncrease * 100) + "%).";
             } //rare
             case UpgradeSpeed -> {
                 return "Drones gain " + Math.round(UpgradeSpeed.attackSpeedModifier * 100) + "% increased attack speed.";

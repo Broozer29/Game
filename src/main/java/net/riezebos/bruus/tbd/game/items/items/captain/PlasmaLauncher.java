@@ -1,26 +1,20 @@
 package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.*;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.PlasmaShot;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
-import net.riezebos.bruus.tbd.game.movement.Direction;
-import net.riezebos.bruus.tbd.game.movement.MovementConfiguration;
-import net.riezebos.bruus.tbd.game.movement.Point;
-import net.riezebos.bruus.tbd.game.movement.pathfinders.StraightLinePathFinder;
-import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
-import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.SpriteConfiguration;
 
 import java.util.Random;
 
 public class PlasmaLauncher extends Item {
 
     public static float procChance = 0.1f;
-    public static float damageMultiplier = 2.5f;
+    public static float damageMultiplier = 1f; //Damage of a Plasma Shot per stack, see PlasmaShot.getDamageMultiplier()
     private Random rand;
 
     public PlasmaLauncher() {
@@ -44,62 +38,8 @@ public class PlasmaLauncher extends Item {
 
         float chance = rand.nextFloat(0.0f, 1.01f); // Generates a float between 0.0 (inclusive) and 1.0 (exclusive)
         if (chance <= procChance) {
-            createPlasmaMissile(origin.getOwnerOrCreator(), gameObject);
+            PlasmaShot.createPlasmaShot(origin.getOwnerOrCreator(), gameObject, PlayerStats.getInstance().getBaseDamage());
         }
-    }
-
-
-
-    private void createPlasmaMissile(GameObject origin, GameObject target) {
-        SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-        spriteConfiguration.setxCoordinate(origin.getXCoordinate());
-        spriteConfiguration.setyCoordinate(origin.getYCoordinate());
-        spriteConfiguration.setImageType(ImageEnums.PlasmaLauncherMissile);
-        spriteConfiguration.setScale(0.6f);
-
-        int movementSpeed = 6;
-        StraightLinePathFinder pathFinder = new StraightLinePathFinder();
-        MovementConfiguration movementConfiguration = MissileCreator.getInstance().createMissileMovementConfig(
-                movementSpeed, pathFinder, Direction.RIGHT
-        );
-        movementConfiguration.initDefaultSettingsForSpecializedPathFinders();
-
-        boolean isFriendly = true;
-
-        movementConfiguration.setDestination(
-                new Point(
-                        target.getCenterXCoordinate(),
-                        target.getCenterYCoordinate()
-                ));
-
-
-        MissileConfiguration missileConfiguration = getMissileConfiguration(isFriendly);
-
-        Missile missile = MissileCreator.getInstance().createMissile(spriteConfiguration, missileConfiguration, movementConfiguration);
-        missile.resetMovementPath();
-        missile.getAnimation().changeImagetype(ImageEnums.PlasmaLauncherMissile);
-        missile.getAnimation().setAnimationScale(0.6f);
-        missile.setCenterCoordinates(origin.getXCoordinate() + origin.getWidth(), origin.getCenterYCoordinate());
-        missile.getMovementConfiguration().setDestination(
-                new Point(
-                        target.getCenterXCoordinate() - (missile.getWidth() / 2),
-                        target.getCenterYCoordinate() - (missile.getHeight() / 2)
-                ));
-        missile.setPiercesThroughObjects(true);
-        missile.setAmountOfPiercesLeft(99999);
-        missile.setOwnerOrCreator(origin);
-        missile.rotateObjectTowardsDestination(false);
-        missile.setAllowedVisualsToRotate(false);
-        MissileManager.getInstance().addExistingMissile(missile);
-    }
-
-    private MissileConfiguration getMissileConfiguration(boolean isFriendly) {
-        ImageEnums impactType = PlayerStats.getInstance().getPlayerMissileImpactImage();
-        float damage = PlayerStats.getInstance().getBaseDamage() * (damageMultiplier * quantity);
-
-        return MissileCreator.getInstance().createMissileConfiguration(MissileEnums.DefaultAnimatedBullet,
-                damage, impactType, isFriendly,
-                false, false, true);
     }
 
     @Override
