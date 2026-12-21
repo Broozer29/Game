@@ -1,5 +1,6 @@
 package net.riezebos.bruus.tbd.guiboards.boardcreators;
 
+import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gamestate.ShopManager;
 import net.riezebos.bruus.tbd.game.gamestate.shop.ShopContents;
@@ -47,6 +48,9 @@ public class ShopBoardCreator {
         int initCursorY = textC.getComponents().get(0).getYCoordinate();
         float scale = objectScale;
         SpriteConfiguration spriteConfiguration = createSpriteConfiguration(initCursorX, initCursorY, scale, PlayerStats.getInstance().getSpaceShipImage());
+        if(PlayerStats.getInstance().getPlayerClass() == PlayerClass.Mutalisk){
+            scale *= 0.75f;
+        }
         MenuCursor button = new MenuCursor(spriteConfiguration);
         return button;
     }

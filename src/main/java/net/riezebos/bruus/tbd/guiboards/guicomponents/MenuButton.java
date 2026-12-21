@@ -152,7 +152,7 @@ public class MenuButton extends GUIComponent {
                 BoardManager.getInstance().getClassSelectionBoard().recreateCursor();
                 BoardManager.getInstance().getClassSelectionBoard().addCursorAnimation();
                 AudioManager.getInstance().addAudio(AudioEnums.GenericSelect);
-                AudioManager.getInstance().addAudio(AudioEnums.getSelectClassAudioByClass(PlayerClass.Carrier));
+                AudioManager.getInstance().addAudio(AudioEnums.getSelectClassAudioByClass(PlayerClass.Mutalisk));
                 break;
             case ContinueSaveFile:
                 SaveManager.getInstance().loadSaveFile();

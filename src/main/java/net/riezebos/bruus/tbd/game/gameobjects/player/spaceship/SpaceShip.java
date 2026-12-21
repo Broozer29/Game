@@ -167,6 +167,7 @@ public class SpaceShip extends GameObject {
         this.setImmune(false);
     }
 
+    public static final int MutaliskFrameDelay = 3;
     private void initShip() {
         this.isImmune = false;
         directionx = 0;
@@ -198,8 +199,8 @@ public class SpaceShip extends GameObject {
             spriteConfiguration.setImageType(ImageEnums.Mutalisk);
             spriteConfiguration.setxCoordinate(this.xCoordinate);
             spriteConfiguration.setyCoordinate(this.yCoordinate);
-            spriteConfiguration.setScale(0.6f);
-            SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, true);
+            spriteConfiguration.setScale(0.55f);
+            SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, MutaliskFrameDelay, true);
             setAnimation(new SpriteAnimation(spriteAnimationConfiguration));
             shouldLoadEngineAnim = false;
         } else {

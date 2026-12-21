@@ -17,7 +17,7 @@ Items, boons, the shop, rerolls and prices.
 - Escalating Flames probably adds its max-stack bonus twice per extra copy
   - `increaseQuantityOfItem` applies the effect, and `PlayerInventory.activateUponPurchaseItemEffects` applies it again for UponAcquiring items
 - Explosive Laserbeams' explosion uses the enemy's damage, not the player's
-  - ExplosiveLaserbeams.java:42 `target.getDamage() * quantity`; the static `damageModifier` is never read
+  - ExplosiveLaserbeams.java:42 `target.getDamage() * quantity`; the static `vileEruptionBaseDamageModifier` is never read
 - Sticky Dynamite's explosion deals about 1.75 flat damage instead of 175%
   - StickyDynamite.java:37 passes `explosionDamage * quantity` as raw damage, without the player's damage
 - Adrenaline's regeneration ends after 2 seconds while its attack-speed bonus keeps refreshing

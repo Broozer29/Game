@@ -3,6 +3,8 @@ Content update time. 2 major updates: Final Boss and a new class. Finally, there
 
 
 General:
+- Spotify integration:
+    - You can now play music from Spotify directly in-game.
 - All classes are now unlocked from the start on a new profile
 - Run score (NEW):
     - Beating the Final Boss ends the run with a total score out of 1000 and a grade (Bronze to Grand Master)

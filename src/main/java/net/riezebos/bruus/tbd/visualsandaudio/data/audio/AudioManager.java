@@ -171,9 +171,14 @@ public class AudioManager {
     //Checks that the chosen music app answers the game, for a "test connection" button.
     //Blocks for a few seconds at most (up to 14 the first time on Windows), so call it off the game loop
     public MediaPlayerConnectionResult testMusicMediaPlayerConnection() {
-        if (this.musicMediaPlayer == MusicMediaPlayer.iTunesMacOS) {
+        return testMusicMediaPlayerConnection(this.musicMediaPlayer);
+    }
+
+    //The same check for a music app that isn't in use yet, so the settings page can check Spotify before switching to it
+    public MediaPlayerConnectionResult testMusicMediaPlayerConnection(MusicMediaPlayer musicMediaPlayer) {
+        if (musicMediaPlayer == MusicMediaPlayer.iTunesMacOS) {
             return macOSMediaPlayer.testConnection();
-        } else if (this.musicMediaPlayer == MusicMediaPlayer.SpotifyWindows) {
+        } else if (musicMediaPlayer == MusicMediaPlayer.SpotifyWindows) {
             return windowsMediaPlayer.testConnection();
         }
         return new MediaPlayerConnectionResult(true, "Local music files need no connection");

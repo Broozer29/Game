@@ -1,22 +1,18 @@
 package net.riezebos.bruus.tbd.controllerInput;
 
-import net.riezebos.bruus.tbd.guiboards.guicomponents.GUIComponent;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.GUITextCollection;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.MenuText;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.MenuWindow;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.ResizableCard;
+import net.riezebos.bruus.tbd.guiboards.guicomponents.*;
 import net.riezebos.bruus.tbd.visualsandaudio.data.DataClass;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.SpriteConfiguration;
 
-import java.awt.Graphics;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
 // Short notices ("CONTROLLER 2 CONNECTED"), each in its own card, stacked at the top centre and drawn by the screens as their last drawing step
 public class ControllerNotices {
     private static ControllerNotices instance = new ControllerNotices();
-    private static final long NOTICE_DURATION_MILLIS = 3000;
+    private static final long NOTICE_DURATION_MILLIS = 2000;
     private static final int MAX_NOTICES = 3; //A new notice pushes the oldest out
     private static final int SIDE_MARGIN = 30; //From the card edge to the letters, left and right
     private static final int VERTICAL_MARGIN = 36; //From the card edge to the letters, top and bottom; keeps the card higher than its two corners, so the corners are not shrunk and the straight side edges show
@@ -45,10 +41,15 @@ public class ControllerNotices {
     }
 
     public synchronized void addNotice(String text) {
+        addNotice(text, NOTICE_DURATION_MILLIS);
+    }
+
+    //For a notice that needs more reading time than the default
+    public synchronized void addNotice(String text, long durationMillis) {
         if (notices.size() >= MAX_NOTICES) {
-            notices.remove(0); //All notices last equally long, so the first is the oldest
+            notices.remove(0); //The first is the one added earliest
         }
-        notices.add(new Notice(text, System.currentTimeMillis() + NOTICE_DURATION_MILLIS));
+        notices.add(new Notice(text, System.currentTimeMillis() + durationMillis));
     }
 
     public synchronized void draw(Graphics g) {

@@ -32,7 +32,7 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
     private float hitPointsPerTick = 0;
     public static float hitPointCostScalingPerTick = 0.0075f; //every tick costs 0.75% more than the base cost to make it impossible for health regen to permanently overtake it
     public static float damagePerTickBonus = 0.175f;
-    public static float damageModifier = 1.5f;
+    public static float vileEruptionBaseDamageModifier = 0.5f;
     public int ticksCounted = 0;
     public static float bileBitsMaxChargeSeconds = 2f;
     private double chargeStartTime = 0;
@@ -81,7 +81,7 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
     public void stopFiring(SpaceShip owner) {
         if (ticksCounted >= 1) {
             //Lock in the damage on release, ticksCounted is reset here so holding the button cannot release it again
-            vileEruptionDamage = (owner.getSpecialAttackDamage() * damageModifier) * (1 + damagePerTickBonus * ticksCounted);
+            vileEruptionDamage = (owner.getSpecialAttackDamage() * vileEruptionBaseDamageModifier) * (1 + damagePerTickBonus * ticksCounted);
             ticksCounted = 0;
             chargingUpAnimation.setVisible(false);
 

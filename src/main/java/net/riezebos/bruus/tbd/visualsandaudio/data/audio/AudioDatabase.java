@@ -240,6 +240,11 @@ public class AudioDatabase {
         put(AudioEnums.AlarakIdk, 1);
 
 
+        put(AudioEnums.Mutalisk1, 1);
+        put(AudioEnums.Mutalisk2, 1);
+        put(AudioEnums.Mutalisk3, 1);
+        put(AudioEnums.Mutalisk4, 1);
+        put(AudioEnums.Mutalisk5, 1);
 
         put(AudioEnums.CarrierRdy0, 1);
         put(AudioEnums.CarrierWhat0, 1);

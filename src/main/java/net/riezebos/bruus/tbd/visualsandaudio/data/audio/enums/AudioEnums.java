@@ -8,6 +8,11 @@ import java.util.List;
 import java.util.Random;
 
 public enum AudioEnums {
+    Mutalisk1,
+    Mutalisk2,
+    Mutalisk3,
+    Mutalisk4,
+    Mutalisk5,
     CustomMusicFile,
     GenericError,
     Player_Laserbeam,
@@ -284,6 +289,11 @@ public enum AudioEnums {
                     break;
                 case FireFighter:
                     if (enumName.startsWith("FireFighter")) {
+                        availableSounds.add(audioEnum);
+                    }
+                    break;
+                case Mutalisk:
+                    if (enumName.startsWith("Mutalisk")) {
                         availableSounds.add(audioEnum);
                     }
                     break;

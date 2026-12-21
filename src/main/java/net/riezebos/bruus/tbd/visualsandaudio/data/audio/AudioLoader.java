@@ -132,6 +132,12 @@ public class AudioLoader {
 
 
         switch (audioFile) {
+            case Mutalisk1: return "/audio/selectclass/mutalisk/mutalisk1.wav";
+            case Mutalisk2: return "/audio/selectclass/mutalisk/mutalisk2.wav";
+            case Mutalisk3: return "/audio/selectclass/mutalisk/mutalisk3.wav";
+            case Mutalisk4: return "/audio/selectclass/mutalisk/mutalisk4.wav";
+            case Mutalisk5: return "/audio/selectclass/mutalisk/mutalisk5.wav";
+
             case CaptainMisc0: return "/audio/selectclass/captain/misc0.wav";
             case CaptainMisc1: return "/audio/selectclass/captain/misc1.wav";
             case CaptainRdy0: return "/audio/selectclass/captain/rdy0.wav";
