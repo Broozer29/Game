@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -16,7 +15,7 @@ public class VileEruptionDamageReduction extends Item {
     public static float damageReductionPercentage = 0.2f; //25% this should not have lineair scaling but diminishing returns, meaning 100% should NEVER be reached
 
     public VileEruptionDamageReduction() {
-        super(ItemEnums.VileHardening, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.VileHardening, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -46,6 +45,6 @@ public class VileEruptionDamageReduction extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

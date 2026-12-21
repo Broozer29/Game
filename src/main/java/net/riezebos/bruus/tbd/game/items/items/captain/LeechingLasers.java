@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -12,7 +11,7 @@ public class LeechingLasers extends Item {
     public static int healAmount = 2;
 
     public LeechingLasers() {
-        super(ItemEnums.LeechingLasers, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.LeechingLasers, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain);
     }
 
 
@@ -35,7 +34,7 @@ public class LeechingLasers extends Item {
             return false;
         }
 
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
         return true;

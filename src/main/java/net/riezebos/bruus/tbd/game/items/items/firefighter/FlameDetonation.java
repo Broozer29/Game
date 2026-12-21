@@ -22,7 +22,7 @@ public class FlameDetonation extends Item {
     public static float duration = 4;
 
     public FlameDetonation () {
-        super(ItemEnums.FlameDetonation, 1, ItemApplicationEnum.BeforeCollision); //Before collision to ensure the explosion goes off even if the target already has 0 HP
+        super(ItemEnums.FlameDetonation, 1, ItemApplicationEnum.BeforeCollision, PlayerClass.FireFighter); //Before collision to ensure the explosion goes off even if the target already has 0 HP
         this.explosionDamage = 0;
         this.burningDamage = calculateBurningDamage(quantity);
     }
@@ -62,7 +62,7 @@ public class FlameDetonation extends Item {
         if (!this.itemEnum.isEnabled()) {
             return false;
         }
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter);
+        return isAllowedForCurrentClass();
     }
 
     public float getDuration () {

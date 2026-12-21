@@ -27,7 +27,7 @@ public class KineticDynamo extends Item {
     public static float damageRatio = 15;
 
     public KineticDynamo() {
-        super(ItemEnums.KineticDynamo, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.KineticDynamo, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Carrier);
         calculateMaxEnergyCap();
     }
 
@@ -98,6 +98,6 @@ public class KineticDynamo extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

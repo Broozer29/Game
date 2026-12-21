@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
@@ -13,7 +12,7 @@ public class RegenerativeSteel extends Item {
     public static float repairAmount = 0.0115f;
 
     public RegenerativeSteel() {
-        super(ItemEnums.RegenerativeSteel, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.RegenerativeSteel, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
     }
 
 
@@ -43,7 +42,7 @@ public class RegenerativeSteel extends Item {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)){
+        if (!isAllowedForCurrentClass()) {
             return false;
         }
 

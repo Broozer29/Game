@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class UpgradeOverload extends Item {
     public static float damageMultiplier = 0.15f;
 
     public UpgradeOverload() {
-        super(ItemEnums.UpgradeOverload, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.UpgradeOverload, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain);
     }
 
     @Override
@@ -38,7 +37,7 @@ public class UpgradeOverload extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 
 }

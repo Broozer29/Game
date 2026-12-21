@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class ElectroShredding extends Item {
     public static float bonusDamage = 1;
 
     public ElectroShredding() {
-        super(ItemEnums.ElectroShredding, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.ElectroShredding, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -43,6 +42,6 @@ public class ElectroShredding extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 }

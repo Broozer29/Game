@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.firefighter;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.FlameThrower;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class InfernalPreIgniter extends Item {
 
     public static float scalingFactor = 0.005f;
     public InfernalPreIgniter () {
-        super(ItemEnums.InfernalPreIgniter, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.InfernalPreIgniter, 1, ItemApplicationEnum.CustomActivation, PlayerClass.FireFighter);
     }
 
     @Override
@@ -41,7 +40,7 @@ public class InfernalPreIgniter extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter)){
+        if(isAllowedForCurrentClass()){
             isAvailable = true;
         }
 

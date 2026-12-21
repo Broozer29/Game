@@ -24,7 +24,7 @@ public class PlasmaLauncher extends Item {
     private Random rand;
 
     public PlasmaLauncher() {
-        super(ItemEnums.PlasmaLauncher, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.PlasmaLauncher, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain);
         rand = new Random();
     }
 
@@ -107,6 +107,6 @@ public class PlasmaLauncher extends Item {
         if (!this.itemEnum.isEnabled()) {
             return false;
         }
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 }

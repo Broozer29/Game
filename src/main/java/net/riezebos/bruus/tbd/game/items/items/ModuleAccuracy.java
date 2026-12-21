@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class ModuleAccuracy extends Item {
     public static float damageBonus = 0.35f;
 
     public ModuleAccuracy() {
-        super(ItemEnums.ModuleAccuracy, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ModuleAccuracy, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain);
     }
 
 
@@ -46,6 +45,6 @@ public class ModuleAccuracy extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 }

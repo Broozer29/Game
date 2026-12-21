@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -19,7 +18,7 @@ public class Adrenaline extends Item {
     public static float duration = 2f;
 
     public Adrenaline() {
-        super(ItemEnums.Adrenaline, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.Adrenaline, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain, PlayerClass.FireFighter);
     }
 
     @Override
@@ -50,13 +49,10 @@ public class Adrenaline extends Item {
             return false;
         }
 
-        if (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)) {
+        if (!isAllowedForCurrentClass()) {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)){
-            return false;
-        }
         return true;
     }
 

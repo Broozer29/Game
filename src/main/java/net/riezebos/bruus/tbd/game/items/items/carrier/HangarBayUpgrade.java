@@ -13,7 +13,7 @@ public class HangarBayUpgrade extends Item {
     public static int additionalShipsPerItem = 6;
 
     public HangarBayUpgrade() {
-        super(ItemEnums.HangarBayUpgrade, 1, ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.HangarBayUpgrade, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.Carrier);
         shouldApply = true;
     }
 
@@ -45,6 +45,6 @@ public class HangarBayUpgrade extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

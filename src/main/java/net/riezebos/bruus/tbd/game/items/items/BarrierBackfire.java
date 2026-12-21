@@ -18,7 +18,7 @@ public class BarrierBackfire extends Item {
     private static Random random = new Random();
 
     public BarrierBackfire() {
-        super(ItemEnums.BarrierBackfire, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.BarrierBackfire, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
         shouldApply = true;
     }
 
@@ -65,6 +65,6 @@ public class BarrierBackfire extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        return !PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

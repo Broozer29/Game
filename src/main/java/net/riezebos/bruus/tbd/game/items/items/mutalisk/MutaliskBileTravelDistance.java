@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.primary.MutaliskPrimaryGun;
 import net.riezebos.bruus.tbd.game.items.Item;
@@ -14,7 +13,7 @@ public class MutaliskBileTravelDistance extends Item {
     public static float travelDistanceModifier = 0.25f;
 
     public MutaliskBileTravelDistance(){
-        super(ItemEnums.ForcefulSpit, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ForcefulSpit, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -37,7 +36,7 @@ public class MutaliskBileTravelDistance extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 
 }

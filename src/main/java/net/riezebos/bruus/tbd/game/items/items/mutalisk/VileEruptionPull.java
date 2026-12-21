@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -14,7 +13,7 @@ public class VileEruptionPull extends Item {
     public static float pullRangeModifierBonus = 0.25f;
 
     public VileEruptionPull() {
-        super(ItemEnums.CentripetalExplosion, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.CentripetalExplosion, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -36,6 +35,6 @@ public class VileEruptionPull extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

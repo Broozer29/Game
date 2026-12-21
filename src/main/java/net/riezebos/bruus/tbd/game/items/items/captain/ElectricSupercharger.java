@@ -12,7 +12,7 @@ public class ElectricSupercharger extends Item {
     public static float buffAmount = 3f;
 
     public ElectricSupercharger() {
-        super(ItemEnums.ElectricSupercharger, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ElectricSupercharger, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain);
     }
 
     @Override
@@ -35,6 +35,6 @@ public class ElectricSupercharger extends Item {
         if (!this.itemEnum.isEnabled()) {
             return false;
         }
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 }

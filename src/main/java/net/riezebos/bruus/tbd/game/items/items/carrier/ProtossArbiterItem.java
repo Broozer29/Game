@@ -14,7 +14,7 @@ public class ProtossArbiterItem extends Item {
     private boolean shouldApply;
 
     public ProtossArbiterItem(){
-        super(ItemEnums.ProtossArbiter, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ProtossArbiter, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Carrier);
     }
 
     @Override
@@ -46,7 +46,7 @@ public class ProtossArbiterItem extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
 

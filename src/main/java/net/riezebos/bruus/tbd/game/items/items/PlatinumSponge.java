@@ -12,7 +12,7 @@ public class PlatinumSponge extends Item {
     public static float damageReduction = 1;
 
     public PlatinumSponge () {
-        super(ItemEnums.PlatinumSponge, 1,  ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.PlatinumSponge, 1,  ItemApplicationEnum.UponAcquiring, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
         shouldApply = true;
     }
 
@@ -44,7 +44,7 @@ public class PlatinumSponge extends Item {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)){
+        if (!isAllowedForCurrentClass()) {
             return false;
         }
 

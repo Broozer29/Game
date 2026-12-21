@@ -5,7 +5,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.neutral.Explosion;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.ExplosionConfiguration;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.ExplosionManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.FreezeEffect;
@@ -21,7 +20,7 @@ public class BombasticBarrier extends Item {
     //todo needs to do more and replace the spriteanimation and item icon with actual stuff
 
     public BombasticBarrier() {
-        super(ItemEnums.BombasticBarrier, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.BombasticBarrier, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
     }
 
     @Override
@@ -69,6 +68,6 @@ public class BombasticBarrier extends Item {
             return false;
         }
 
-        return !PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

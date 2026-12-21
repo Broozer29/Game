@@ -4,7 +4,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossUtils;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -12,7 +11,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 public class ProtossScoutItem extends Item {
 
     public ProtossScoutItem(){
-        super(ItemEnums.ProtossScout, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ProtossScout, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Carrier);
     }
 
 
@@ -31,7 +30,7 @@ public class ProtossScoutItem extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
 

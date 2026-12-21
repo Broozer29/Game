@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -15,7 +14,7 @@ public class AnionInverter extends Item {
     public static float scaleBonus = 0.2f;
 
     public AnionInverter() {
-        super(ItemEnums.AnionInverter, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.AnionInverter, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain);
     }
 
 
@@ -38,7 +37,7 @@ public class AnionInverter extends Item {
             return false;
         }
 
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
         

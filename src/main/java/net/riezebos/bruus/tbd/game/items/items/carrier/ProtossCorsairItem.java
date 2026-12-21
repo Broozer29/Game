@@ -4,7 +4,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossUtils;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -15,7 +14,7 @@ public class ProtossCorsairItem extends Item {
     public static float hitpointsDamage = 0.25f;
 
     public ProtossCorsairItem(){
-        super(ItemEnums.ProtossCorsair, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ProtossCorsair, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Carrier);
     }
     @Override
     public void applyEffectToObject (GameObject gameObject) {
@@ -36,7 +35,7 @@ public class ProtossCorsairItem extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
 

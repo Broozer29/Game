@@ -4,7 +4,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
@@ -15,7 +14,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 public class UpgradeFocusFire extends Item {
 
     public UpgradeFocusFire() {
-        super(ItemEnums.UpgradeFocusFire, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.UpgradeFocusFire, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain);
     }
 
 
@@ -59,6 +58,6 @@ public class UpgradeFocusFire extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 }

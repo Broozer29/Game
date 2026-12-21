@@ -60,7 +60,7 @@ public class ClassDescription {
                 break;
             case Mutalisk:
                 title = "Mutalisk";
-                description = "Mutalisk";
+                description = "The Mutalisk is a biological creature that has no shields. The Mutalisk can spend hitpoints to dramatically increase the damage of Vile Eruption and use Bile to either restore health or deal damage by detonating it into Bile Bits.";
                 maxHitpoints = PlayerStats.mutaliskBaseHitpoints;
                 attackSpeed = PlayerStats.mutaliskBaseAttackSpeed;
                 difficulty = "Very Difficult";

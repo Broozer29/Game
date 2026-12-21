@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -11,7 +10,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 public class PoisonedNeedles extends Item {
 
     public PoisonedNeedles() {
-        super(ItemEnums.PoisonedNeedles, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.PoisonedNeedles, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -38,6 +37,6 @@ public class PoisonedNeedles extends Item {
             return false; //dont have the item required for this to work so dont offer it
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -11,7 +10,7 @@ public class VileEruptionBileBits extends Item {
     public static float maxBileBits = 30;
 
     public VileEruptionBileBits() {
-        super(ItemEnums.ToxicEruption, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.ToxicEruption, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -31,6 +30,6 @@ public class VileEruptionBileBits extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

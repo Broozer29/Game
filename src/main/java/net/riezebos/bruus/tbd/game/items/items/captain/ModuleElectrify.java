@@ -4,7 +4,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
@@ -16,7 +15,7 @@ public class ModuleElectrify extends Item {
     public static float cooldown = 0.5f;
 
     public ModuleElectrify () {
-        super(ItemEnums.ModuleElectrify, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ModuleElectrify, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain);
     }
 
     @Override
@@ -49,7 +48,7 @@ public class ModuleElectrify extends Item {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain) && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) == null){
+        if(isAllowedForCurrentClass() && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) == null){
             return true;
         }
 

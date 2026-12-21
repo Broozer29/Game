@@ -20,7 +20,7 @@ public class PyrrhicProtocol extends Item {
     public static float explosionDamageRatio = 15;
 
     public PyrrhicProtocol() {
-        super(ItemEnums.PyrrhicProtocol, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.PyrrhicProtocol, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Carrier);
     }
 
     @Override
@@ -58,6 +58,6 @@ public class PyrrhicProtocol extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

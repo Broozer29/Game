@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.firefighter;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class FuelCannister extends Item {
     public static float bonusFuelMultiplier = 0.25f;
 
     public FuelCannister() {
-        super(ItemEnums.FuelCannister, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.FuelCannister, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.FireFighter);
     }
 
     @Override
@@ -36,7 +35,7 @@ public class FuelCannister extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter);
+        return isAllowedForCurrentClass();
     }
 
 }

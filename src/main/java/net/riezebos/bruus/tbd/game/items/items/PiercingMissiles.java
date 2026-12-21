@@ -11,7 +11,7 @@ public class PiercingMissiles extends Item {
     private boolean shouldApply;
 
     public PiercingMissiles() {
-        super(ItemEnums.PiercingMissiles, 1, ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.PiercingMissiles, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.Captain, PlayerClass.Carrier);
         shouldApply = true;
     }
 
@@ -42,6 +42,6 @@ public class PiercingMissiles extends Item {
         if (!this.itemEnum.isEnabled()) {
             return false;
         }
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain) || PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

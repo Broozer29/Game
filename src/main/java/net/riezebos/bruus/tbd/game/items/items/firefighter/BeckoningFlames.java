@@ -14,7 +14,7 @@ public class BeckoningFlames extends Item {
 
 
     public BeckoningFlames() {
-        super(ItemEnums.BeckoningFlames, 1, ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.BeckoningFlames, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.FireFighter);
     }
 
     @Override
@@ -34,6 +34,6 @@ public class BeckoningFlames extends Item {
         if (!this.itemEnum.isEnabled()) {
             return false;
         }
-        return (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter) && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.getItemEnum()) == null);
+        return (isAllowedForCurrentClass() && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.getItemEnum()) == null);
     }
 }

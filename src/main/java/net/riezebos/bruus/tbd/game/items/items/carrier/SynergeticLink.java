@@ -4,7 +4,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.DroneTypes;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -18,7 +17,7 @@ public class SynergeticLink extends Item {
 
     //todo implementatie reworken met multiplayer, de recalculate methodes vereisen een spaceship owner
     public SynergeticLink() {
-        super(ItemEnums.SynergeticLink, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.SynergeticLink, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Carrier);
     }
 
     @Override
@@ -56,6 +55,6 @@ public class SynergeticLink extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

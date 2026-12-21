@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttack;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -17,7 +16,7 @@ public class BlizzardBarrier extends Item {
     );
 
     public BlizzardBarrier() {
-        super(ItemEnums.BlizzardBarrier, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.BlizzardBarrier, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
     }
 
 
@@ -47,7 +46,7 @@ public class BlizzardBarrier extends Item {
             return false;
         }
 
-        if (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)) {
+        if (!isAllowedForCurrentClass()) {
             return false;
         }
 

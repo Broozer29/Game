@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskBile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -15,7 +14,7 @@ public class BileDamageAtFullHealth extends Item {
 
     // Bile bits take their damage from the SpaceShip (MutaliskBileBit.createBileBit), not from the Bile, so this bonus only buffs Bile itself
     public BileDamageAtFullHealth() {
-        super(ItemEnums.PredatoryMetabolism, 1, ItemApplicationEnum.BeforeCollision);
+        super(ItemEnums.PredatoryMetabolism, 1, ItemApplicationEnum.BeforeCollision, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -40,6 +39,6 @@ public class BileDamageAtFullHealth extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

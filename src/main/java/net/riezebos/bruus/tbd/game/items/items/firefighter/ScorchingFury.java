@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.firefighter;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class ScorchingFury extends Item {
     public static float bonusDamageMultiplier = 0.2f;
 
     public ScorchingFury(){
-        super(ItemEnums.ScorchingFury, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ScorchingFury, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.FireFighter);
     }
 
     @Override
@@ -34,7 +33,7 @@ public class ScorchingFury extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter);
+        return isAllowedForCurrentClass();
     }
 
 }

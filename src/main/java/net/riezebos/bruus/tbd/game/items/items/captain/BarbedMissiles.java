@@ -19,7 +19,7 @@ public class BarbedMissiles extends Item {
     public static float procChance = 0.25f;
 
     public BarbedMissiles() {
-        super(ItemEnums.BarbedMissiles, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.BarbedMissiles, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain);
     }
 
     @Override
@@ -48,7 +48,7 @@ public class BarbedMissiles extends Item {
             return false;
         }
 
-        if (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)) {
+        if (isAllowedForCurrentClass()) {
             Item item = PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum);
             if (item != null) {
                 return this.quantity * 0.2f < 1;

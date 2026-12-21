@@ -7,6 +7,10 @@ All notable changes on the `Nelis` branch.
 ### Added
 - Run score for beating the final boss, out of 1000: Speed (fewer bosses defeated before the final boss, up to 500), Kills (average kill percentage over the normal levels plus time with the god run detector active, up to 300) and Risk (difficulty and mini bosses chosen in the shop, and mini bosses killed, up to 200). The victory screen shows the total and the three parts, and the grade now comes from the total instead of only the boss count. The stats are kept in the save file.
 
+### Changed
+- The relic choice after a boss now always offers at least one relic made for your class, on a random card, as long as one is left that you don't own. The other two cards stay random.
+- Internal: every item now lists the classes it can be offered to, and isAvailable() checks that list instead of checking classes itself. Which classes get which items is unchanged.
+
 ## 2026-10-28
 
 ### Added

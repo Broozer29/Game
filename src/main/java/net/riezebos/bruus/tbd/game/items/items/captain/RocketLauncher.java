@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -12,7 +11,7 @@ public class RocketLauncher extends Item {
     public static float damagePerStack = 1f;
 
     public RocketLauncher() {
-        super(ItemEnums.RocketLauncher, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.RocketLauncher, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain);
     }
 
     @Override
@@ -31,7 +30,7 @@ public class RocketLauncher extends Item {
             return false;
         }
 
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
 

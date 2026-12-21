@@ -1,8 +1,9 @@
 package net.riezebos.bruus.tbd.game.UI;
 
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
-import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.gamestate.shop.ShopRoller;
+import net.riezebos.bruus.tbd.game.gamestate.shop.ShopSlot;
+import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemRarityEnums;
 import net.riezebos.bruus.tbd.game.level.LevelManager;
 import net.riezebos.bruus.tbd.guiboards.guicomponents.DisplayOnly;
@@ -98,18 +99,19 @@ public class GameBoardCreator {
         List<ItemEnums> alreadySelectedRelics = new ArrayList<>();
 
         // Create relics
-        firstRelicShopItem = createUniqueRelicShopItem(firstRelicBackgroundCard, cardScale, relicDimensions, alreadySelectedRelics);
-        secondRelicShopItem = createUniqueRelicShopItem(secondRelicBackgroundCard, cardScale, relicDimensions, alreadySelectedRelics);
-        thirdRelicShopItem = createUniqueRelicShopItem(thirdRelicBackgroundCard, cardScale, relicDimensions, alreadySelectedRelics);
-
+        firstRelicShopItem = createUniqueRelicShopItem(firstRelicBackgroundCard, cardScale, relicDimensions, alreadySelectedRelics, true);
+        secondRelicShopItem = createUniqueRelicShopItem(secondRelicBackgroundCard, cardScale, relicDimensions, alreadySelectedRelics, false);
+        thirdRelicShopItem = createUniqueRelicShopItem(thirdRelicBackgroundCard, cardScale, relicDimensions, alreadySelectedRelics, false);
     }
 
-    private ShopItem createUniqueRelicShopItem(DisplayOnly backgroundCard, float cardScale, int relicDimensions, List<ItemEnums> alreadySelectedRelics) {
+    private ShopItem createUniqueRelicShopItem(DisplayOnly backgroundCard, float cardScale, int relicDimensions, List<ItemEnums> alreadySelectedRelics, boolean classSpecific) {
         int xCoordinate = backgroundCard.getCenterXCoordinate();
         int yCoordinate = Math.round(backgroundCard.getYCoordinate() + backgroundCard.getHeight() * 0.4f);
         SpriteConfiguration config = new SpriteConfiguration(xCoordinate, yCoordinate, cardScale, ImageEnums.GlassCannon);
 
-        ShopItem shopItem = new ShopItem(config, ShopRoller.rollSlot(ItemRarityEnums.Relic));
+        //When every relic of the class is already owned, this card gets a random relic like the others
+        ShopSlot classSpecificRelicSlot = classSpecific ? ShopRoller.rollClassSpecificRelicSlot(alreadySelectedRelics) : null;
+        ShopItem shopItem = new ShopItem(config, classSpecificRelicSlot != null ? classSpecificRelicSlot : ShopRoller.rollSlot(ItemRarityEnums.Relic));
 
         int attempts = 0;
         while (alreadySelectedRelics.contains(shopItem.getShopItemInformation().getItem()) && attempts < 10) {

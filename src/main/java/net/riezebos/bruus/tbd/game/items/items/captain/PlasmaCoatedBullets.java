@@ -20,7 +20,7 @@ public class PlasmaCoatedBullets extends Item {
     public static double duration = 2f;
 
     public PlasmaCoatedBullets() {
-        super(ItemEnums.PlasmaCoatedBullets, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.PlasmaCoatedBullets, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain, PlayerClass.Carrier);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -59,6 +59,6 @@ public class PlasmaCoatedBullets extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain) || PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

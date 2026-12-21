@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.firefighter;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -15,7 +14,7 @@ public class DistributedHeat extends Item {
 
 
     public DistributedHeat() {
-        super(ItemEnums.DistributedHeat, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.DistributedHeat, 1, ItemApplicationEnum.CustomActivation, PlayerClass.FireFighter);
     }
 
     @Override
@@ -34,6 +33,6 @@ public class DistributedHeat extends Item {
         if (!this.itemEnum.isEnabled()) {
             return false;
         }
-        return (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter) && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.getItemEnum()) == null);
+        return (isAllowedForCurrentClass() && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.getItemEnum()) == null);
     }
 }

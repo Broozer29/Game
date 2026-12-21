@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskBileBit;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -21,7 +20,7 @@ public class PoisonedBile extends Item {
     public static float hpDamageRatio = 0.0005f; // 0.0005 = 5%, it DOES stack with quantity but is not calculated here
 
     public PoisonedBile() {
-        super(ItemEnums.PoisonedBile, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.PoisonedBile, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Mutalisk);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -66,6 +65,6 @@ public class PoisonedBile extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

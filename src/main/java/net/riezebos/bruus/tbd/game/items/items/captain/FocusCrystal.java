@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -15,7 +14,7 @@ public class FocusCrystal extends Item {
     private int distance = Math.round(180);
 
     public FocusCrystal () {
-        super(ItemEnums.FocusCrystal, 1, ItemApplicationEnum.BeforeCollision);
+        super(ItemEnums.FocusCrystal, 1, ItemApplicationEnum.BeforeCollision, PlayerClass.Captain);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -76,7 +75,7 @@ public class FocusCrystal extends Item {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)){
+        if(isAllowedForCurrentClass()){
             return true;
         }
         return false;

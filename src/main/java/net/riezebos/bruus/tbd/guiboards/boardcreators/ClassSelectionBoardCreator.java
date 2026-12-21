@@ -230,7 +230,7 @@ public class ClassSelectionBoardCreator {
                 return ClassDescription.getInstance(PlayerClass.Carrier).getUnlockCondition();
             case Mutalisk:
                 if (PlayerProfileManager.getInstance().getLoadedProfile().isMutaliskUnlocked()) {
-                    return "Spit a ball of Bile that explodes after a short distance. Exploding Bile creates Bile Bits that damages enemies. If Bile strikes an enemy instead, deal " + Math.round(MutaliskPrimaryGun.damageRatio * 100) + "% damage and heal for " + Math.round(MutaliskBile.healAmount) + " hitpoints.";
+                    return "Spit a ball of Bile that explodes after a short distance or after manual detonation. Exploding Bile creates Bile Bits that damages enemies. If Bile strikes an enemy instead, deal " + Math.round(MutaliskPrimaryGun.damageRatio * 100) + "% damage and heal for " + Math.round(MutaliskBile.healAmount) + " hitpoints.";
                 }
 
                 return ClassDescription.getInstance(PlayerClass.Mutalisk).getUnlockCondition();

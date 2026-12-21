@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -12,7 +11,7 @@ public class Battery extends Item {
 
     public static float cooldownReduction = 0.04f;
     public Battery () {
-        super(ItemEnums.Battery, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.Battery, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain, PlayerClass.FireFighter);
     }
 
     @Override
@@ -33,14 +32,10 @@ public class Battery extends Item {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)){
+        if (!isAllowedForCurrentClass()) {
             return false;
         }
 
-
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)){
-            return false;
-        }
         return true;
     }
 

@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.VileEruption;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.secondary.MutaliskSecondaryGun;
 import net.riezebos.bruus.tbd.game.items.Item;
@@ -15,14 +14,14 @@ import java.util.Map;
 
 public class ViolentRestitution extends Item {
 
-    public static float healPerKill = 2.5f;
+    public static float healPerKill = 3;
     public static float cooldownReduction = 0.5f;
 
     //The cast (game second the Vile Eruption was released) that last reduced the cooldown, per player, so it procs only once per cast
     private Map<SpaceShip, Double> lastProccedCast = new HashMap<>();
 
     public ViolentRestitution() {
-        super(ItemEnums.ViolentRestitution, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.ViolentRestitution, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -59,6 +58,6 @@ public class ViolentRestitution extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

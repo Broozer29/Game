@@ -9,7 +9,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class EscalatingFlames extends Item {
     public EscalatingFlames() {
-        super(ItemEnums.EscalatingFlames, 1, ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.EscalatingFlames, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.FireFighter);
     }
 
     @Override
@@ -38,6 +38,6 @@ public class EscalatingFlames extends Item {
         if (!this.itemEnum.isEnabled()) {
             return false;
         }
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter);
+        return isAllowedForCurrentClass();
     }
 }

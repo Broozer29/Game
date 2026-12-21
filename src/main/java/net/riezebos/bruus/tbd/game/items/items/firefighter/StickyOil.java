@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.firefighter;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class StickyOil extends Item {
     public static float bonusDurationMultiplier = 0.4f;
 
     public StickyOil(){
-        super(ItemEnums.StickyOil, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.StickyOil, 1,  ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.FireFighter);
     }
 
     @Override
@@ -35,7 +34,7 @@ public class StickyOil extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter);
+        return isAllowedForCurrentClass();
     }
 
 }

@@ -8,7 +8,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.VileErupt
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.interactable.BioMassOrb;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.interactable.InteractableManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -34,7 +33,7 @@ public class BioMass extends Item {
     private Set<GameObject> rolledKills = Collections.newSetFromMap(new WeakHashMap<>());
 
     public BioMass() {
-        super(ItemEnums.Carnivorism, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.Carnivorism, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -90,6 +89,6 @@ public class BioMass extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

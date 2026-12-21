@@ -5,7 +5,7 @@ public class DevTestSettings {
     public static boolean blockDirectors = false; // if true: prevents ALL enemies from spawning
     public static boolean blockMusic = false; // if true: does NOT activate music during levels, making it impossible to
                                               // end the level too and breaks localfiles audio
-    public static boolean useItunes = false;
+    public static boolean useItunes = true;
     public static boolean macOSPlayerUsesSpotify = false; // if true: the macOS media player controls the Spotify desktop app instead of Apple Music
     public static boolean useWindowsSpotify = false; // if true: music comes from the Spotify desktop app on Windows, through the Windows media controls
     public static boolean stressTestSpawns = false; // if true: directors receive 5x spawn credits, for memory and performance test runs
@@ -25,7 +25,7 @@ public class DevTestSettings {
     public static boolean rollFullShop = false; // If true, all 3 rows in the shop are available
     public static boolean exportPerformanceLogs = false; // If true, exports logs after each level to help analyze performance
     public static boolean exportCachePerformance = false;
-    public static boolean enableMutalisk = false; // If true, enables the mutalisk class
+    public static boolean enableMutalisk = true; // If true, enables the mutalisk class
     public static boolean enableDirectShopAccess = false; // If true, enables direct access to the shop
     public static boolean disableImageCacheBudget = false; // If true, the rotated/resized image cache has no memory budget and never evicts, to compare old and new behaviour
 

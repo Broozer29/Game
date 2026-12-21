@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -14,7 +13,7 @@ public class PhotonPiercer extends Item {
     public static float hpRequirement = 0.9f;
 
     public PhotonPiercer () {
-        super(ItemEnums.PhotonPiercer, 1, ItemApplicationEnum.BeforeCollision);
+        super(ItemEnums.PhotonPiercer, 1, ItemApplicationEnum.BeforeCollision, PlayerClass.Captain);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -40,6 +39,6 @@ public class PhotonPiercer extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 }

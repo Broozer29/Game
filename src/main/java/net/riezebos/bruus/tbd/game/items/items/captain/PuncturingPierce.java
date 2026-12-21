@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -14,7 +13,7 @@ public class PuncturingPierce extends Item {
     public static float damageIncreasePerMoveSpeedIncreaseModifier = 0.5f; //for every 100% move speed, gain 50% damage
 
     public PuncturingPierce () {
-        super(ItemEnums.PuncturingPierce, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.PuncturingPierce, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain);
     }
 
     @Override
@@ -36,7 +35,7 @@ public class PuncturingPierce extends Item {
             return false;
         }
 
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
         return true;

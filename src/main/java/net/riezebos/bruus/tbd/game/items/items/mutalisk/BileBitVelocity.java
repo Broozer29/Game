@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class BileBitVelocity extends Item {
     public static float rangeModifier = 0.1f;
 
     public BileBitVelocity() {
-        super(ItemEnums.ForcefulDetonation, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ForcefulDetonation, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -36,6 +35,6 @@ public class BileBitVelocity extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

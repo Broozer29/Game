@@ -11,7 +11,7 @@ public class ProtossThorns extends Item {
     public static float thornsBonusDamageRatio = 0.2f;
 
     public ProtossThorns() {
-        super(ItemEnums.ProtossThorns, 1, ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.ProtossThorns, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.Carrier);
     }
 
     @Override
@@ -40,6 +40,6 @@ public class ProtossThorns extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

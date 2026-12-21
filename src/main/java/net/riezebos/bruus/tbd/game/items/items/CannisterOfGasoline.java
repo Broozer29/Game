@@ -19,7 +19,7 @@ public class CannisterOfGasoline extends Item {
     public static float igniteDamageBonus = 0.3f;
 
     public CannisterOfGasoline() {
-        super(ItemEnums.CannisterOfGasoline, 1, ItemApplicationEnum.BeforeCollision); //Before collision to ensure the explosion goes off even if the target already has 0 HP
+        super(ItemEnums.CannisterOfGasoline, 1, ItemApplicationEnum.BeforeCollision, PlayerClass.FireFighter); //Before collision to ensure the explosion goes off even if the target already has 0 HP
     }
 
     @Override
@@ -48,7 +48,7 @@ public class CannisterOfGasoline extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter);
+        return isAllowedForCurrentClass();
     }
 
 }

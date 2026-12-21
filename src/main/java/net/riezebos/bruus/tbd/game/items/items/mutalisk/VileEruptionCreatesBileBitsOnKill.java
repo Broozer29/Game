@@ -6,7 +6,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.MutaliskBil
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.VileEruption;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -18,7 +17,7 @@ public class VileEruptionCreatesBileBitsOnKill extends Item {
     public static int bileBitsCreatedOnKill = 10;
 
     public VileEruptionCreatesBileBitsOnKill() {
-        super(ItemEnums.VileInfestation, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.VileInfestation, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Mutalisk);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -48,6 +47,6 @@ public class VileEruptionCreatesBileBitsOnKill extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

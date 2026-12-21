@@ -6,7 +6,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.neutral.Explosion;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.ExplosionConfiguration;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.ExplosionManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -21,7 +20,7 @@ public class ExplosiveLaserbeams extends Item {
     public static float damageModifier = 1;
 
     public ExplosiveLaserbeams() {
-        super(ItemEnums.ExplosiveLaserbeams, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.ExplosiveLaserbeams, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -60,6 +59,6 @@ public class ExplosiveLaserbeams extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 }

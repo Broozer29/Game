@@ -398,7 +398,7 @@ Legendary: Violent Restitution
             //--------------------------------------Mutalisk items--------------------------------------
             //---------Relics
             case Consume -> {
-                return "Whenever you kill an enemy, permanently increase your maximum health " + String.format("%.2f", Consume.hitsPointsGrantedPerKill) + ".";
+                return "Whenever you kill an enemy, permanently increase your maximum health by " + String.format("%.2f", Consume.hitsPointsGrantedPerKill) + ".";
             }
             case InstantVileEruption -> {
                 return "Vile Eruption no longer charges. Instead it releases instantly and consumes up to " + Math.round(InstantVileEruption.hitpointsPerUse * 100) + " % of your maximum health and converts this into bonnus damage.";

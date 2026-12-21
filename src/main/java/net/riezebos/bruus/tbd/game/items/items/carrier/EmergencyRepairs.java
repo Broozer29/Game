@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.carrier;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
@@ -16,7 +15,7 @@ public class EmergencyRepairs extends Item {
     public static float duration = 1.75f;
 
     public EmergencyRepairs(){
-        super(ItemEnums.EmergencyRepairs, 1,  ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.EmergencyRepairs, 1,  ItemApplicationEnum.CustomActivation, PlayerClass.Carrier);
     }
 
     @Override
@@ -37,7 +36,7 @@ public class EmergencyRepairs extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
 

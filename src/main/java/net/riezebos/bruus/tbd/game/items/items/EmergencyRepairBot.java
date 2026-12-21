@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -15,7 +14,7 @@ public class EmergencyRepairBot extends Item {
     public static float healthActivationRatio = 0.25f;
 
     public EmergencyRepairBot () {
-        super(ItemEnums.EmergencyRepairBot, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.EmergencyRepairBot, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
     }
 
     @Override
@@ -46,7 +45,7 @@ public class EmergencyRepairBot extends Item {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)){
+        if (!isAllowedForCurrentClass()) {
             return false;
         }
 

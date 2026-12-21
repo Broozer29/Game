@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -13,7 +12,7 @@ public class SiphoningBile extends Item {
 
     public SiphoningBile() {
         //CustomActivation, the piercing is set on the Bile itself in MutaliskBile
-        super(ItemEnums.SiphoningBile, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.SiphoningBile, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -36,6 +35,6 @@ public class SiphoningBile extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

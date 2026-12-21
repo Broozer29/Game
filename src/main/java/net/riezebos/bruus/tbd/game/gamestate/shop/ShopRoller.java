@@ -7,7 +7,9 @@ import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.enums.ItemRarityEnums;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 // The rolling rules of the shop: the rare-slot rule, rows locked by difficulty and Help Requested's free Contracts.
 public class ShopRoller {
@@ -88,6 +90,24 @@ public class ShopRoller {
 
         ItemEnums item = getRandomAvailableItemByRarity(actualItemRarity);
         return new ShopSlot(item, item.getItemRarity(), item.getItemRarity().getItemCost(), actualItemRarity.equals(ItemRarityEnums.Locked) ? ShopSlotStatusEnums.Locked : ShopSlotStatusEnums.Available);
+    }
+
+    // Rolls an available relic made for the current class only, or returns null when none is left
+    public static ShopSlot rollClassSpecificRelicSlot(List<ItemEnums> excludedRelics) {
+        List<ItemEnums> classSpecificRelics = Arrays.stream(ItemEnums.values())
+                .filter(item -> item.getItemRarity() == ItemRarityEnums.Relic && !excludedRelics.contains(item))
+                .filter(item -> {
+                    Item tempItem = PlayerInventory.getInstance().getItemForAvailabilityCheck(item);
+                    return tempItem != null && tempItem.isClassSpecific() && tempItem.isAvailable();
+                })
+                .toList();
+
+        if (classSpecificRelics.isEmpty()) {
+            return null;
+        }
+
+        ItemEnums relic = classSpecificRelics.get(new Random().nextInt(classSpecificRelics.size()));
+        return new ShopSlot(relic, relic.getItemRarity(), relic.getItemRarity().getItemCost(), ShopSlotStatusEnums.Available);
     }
 
     private static boolean hasAvailableRareSlot(ShopSlot slot) {

@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -15,7 +14,7 @@ public class BouncingLasers extends Item {
     public static float bonusDamagePercentage = 0.25f;
 
     public BouncingLasers() {
-        super(ItemEnums.BouncingLasers, 1, ItemApplicationEnum.BeforeCollision);
+        super(ItemEnums.BouncingLasers, 1, ItemApplicationEnum.BeforeCollision, PlayerClass.Captain);
     }
 
     @Override
@@ -47,7 +46,7 @@ public class BouncingLasers extends Item {
             return false;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain) && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) == null){
+        if(isAllowedForCurrentClass() && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) == null){
             isAvailable = true;
         }
 

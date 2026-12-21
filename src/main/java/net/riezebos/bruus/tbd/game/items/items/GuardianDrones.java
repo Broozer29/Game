@@ -10,7 +10,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class GuardianDrones extends Item {
     public GuardianDrones() {
-        super(ItemEnums.GuardianDrone, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.GuardianDrone, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain, PlayerClass.FireFighter);
     }
 
     @Override
@@ -30,18 +30,13 @@ public class GuardianDrones extends Item {
             return false;
         }
 
-        if (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)) {
+        if (!isAllowedForCurrentClass()) {
             return false;
         }
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)){
-            return false;
-        }
-
 
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) != null) {
             return PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum).getQuantity() < PlayerStats.getInstance().getMaximumAmountOfDrones();
         }
-
 
         return true;
     }

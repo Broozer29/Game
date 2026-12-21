@@ -12,7 +12,7 @@ public class ModuleCommand extends Item {
 
     public static int maxDronesCapacity = 12;
     public ModuleCommand () {
-        super(ItemEnums.ModuleCommand, 1, ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.ModuleCommand, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.Captain);
     }
 
     @Override
@@ -26,6 +26,6 @@ public class ModuleCommand extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain) && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) == null;
+        return isAllowedForCurrentClass() && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) == null;
     }
 }

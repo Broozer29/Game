@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttack;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -17,7 +16,7 @@ public class AdvancedOptics extends Item {
     private Random random = new Random();
 
     public AdvancedOptics() {
-        super(ItemEnums.AdvancedOptics, 1,  ItemApplicationEnum.BeforeCollision);
+        super(ItemEnums.AdvancedOptics, 1,  ItemApplicationEnum.BeforeCollision, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
     }
 
     public void increaseQuantityOfItem(int amount) {
@@ -65,10 +64,9 @@ public class AdvancedOptics extends Item {
             return isAvailable;
         }
 
-        if(PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)){
+        if (!isAllowedForCurrentClass()) {
             return false;
         }
-
 
         Item owned = PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum);
         if(owned != null){

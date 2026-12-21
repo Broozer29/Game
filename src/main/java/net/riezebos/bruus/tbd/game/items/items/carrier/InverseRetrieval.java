@@ -24,7 +24,7 @@ public class InverseRetrieval extends Item {
     public static int disableDuration = 2;
 
     public InverseRetrieval() {
-        super(ItemEnums.InverseRetrieval, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.InverseRetrieval, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Carrier);
     }
 
     @Override
@@ -77,7 +77,7 @@ public class InverseRetrieval extends Item {
             return false;
         }
 
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier) || PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ArbiterDamage) != null){
+        if(!isAllowedForCurrentClass() || PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ArbiterDamage) != null){
             return false;
         }
 

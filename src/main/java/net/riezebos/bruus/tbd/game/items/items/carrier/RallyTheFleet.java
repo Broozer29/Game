@@ -5,7 +5,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossUtils;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
@@ -26,7 +25,7 @@ public class RallyTheFleet extends Item {
     public static int armorBonus = 15;
 
     public RallyTheFleet() {
-        super(ItemEnums.RallyTheFleet, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.RallyTheFleet, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Carrier);
     }
 
     @Override
@@ -88,6 +87,6 @@ public class RallyTheFleet extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

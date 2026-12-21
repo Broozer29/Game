@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.carrier;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -13,7 +12,7 @@ public class ArbiterDamage extends Item {
     public static float damageIncreaseMultiplier = 2f;
 
     public ArbiterDamage() {
-        super(ItemEnums.ArbiterDamage, 1, ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.ArbiterDamage, 1, ItemApplicationEnum.UponAcquiring, PlayerClass.Carrier);
     }
 
     @Override
@@ -30,7 +29,7 @@ public class ArbiterDamage extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier) || PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ArbiterDamage) != null){
+        if(!isAllowedForCurrentClass() || PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ArbiterDamage) != null){
             return false;
         }
 

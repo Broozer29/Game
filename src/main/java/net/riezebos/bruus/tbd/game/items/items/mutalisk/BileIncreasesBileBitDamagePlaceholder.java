@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
@@ -15,7 +14,7 @@ public class BileIncreasesBileBitDamagePlaceholder extends Item {
     public static float duration = 3;
 
     public BileIncreasesBileBitDamagePlaceholder() {
-        super(ItemEnums.DigestiveCoating, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.DigestiveCoating, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -39,6 +38,6 @@ public class BileIncreasesBileBitDamagePlaceholder extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }

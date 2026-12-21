@@ -5,7 +5,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.neutral.Explosion;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.ExplosionConfiguration;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.ExplosionManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -24,7 +23,7 @@ public class StickyDynamite extends Item {
     private Random random = new Random();
 
     public StickyDynamite () {
-        super(ItemEnums.StickyDynamite, 1, ItemApplicationEnum.AfterCollision);
+        super(ItemEnums.StickyDynamite, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain);
     }
 
     public void increaseQuantityOfItem (int amount) {
@@ -57,7 +56,7 @@ public class StickyDynamite extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain);
+        return isAllowedForCurrentClass();
     }
 
 }

@@ -70,7 +70,7 @@ public enum ItemEnums {
 
     //Mutalisk relics
     Consume(ItemRarityEnums.Relic, ImageEnums.Consume, "Consume", true),
-    InstantVileEruption(ItemRarityEnums.Relic, ImageEnums.InstantVileEruption, "InstantVileEruption", true),
+    InstantVileEruption(ItemRarityEnums.Relic, ImageEnums.InstantVileEruption, "Spontaneous Combustion", true),
     ExplosiveBile(ItemRarityEnums.Relic, ImageEnums.ExplosiveBile, "Explosive Bile", true),
     TripleTongue(ItemRarityEnums.Relic, ImageEnums.TripleTongue, "Triple Tongue", true),
     PiercingBileBit(ItemRarityEnums.Relic, ImageEnums.PiercingBileBits, "Piercing Bile Bit", true),

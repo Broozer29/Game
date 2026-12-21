@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.firefighter;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -14,7 +13,7 @@ public class EternaBurn extends Item {
     public static float igniteDamageReduction = 0.15f; //15%
 
     public EternaBurn(){
-        super(ItemEnums.EternaFlame, 1,  ItemApplicationEnum.UponAcquiring);
+        super(ItemEnums.EternaFlame, 1,  ItemApplicationEnum.UponAcquiring, PlayerClass.FireFighter);
     }
 
     @Override
@@ -37,7 +36,7 @@ public class EternaBurn extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.FireFighter);
+        return isAllowedForCurrentClass();
     }
 
 }

@@ -19,7 +19,7 @@ public class VengeanceProtocol extends Item {
     private static float scale = 0.8f;
 
     public VengeanceProtocol() {
-        super(ItemEnums.VengeanceProtocol, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.VengeanceProtocol, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Carrier);
     }
 
     @Override
@@ -52,7 +52,7 @@ public class VengeanceProtocol extends Item {
         if(!this.itemEnum.isEnabled()){
             return false;
         }
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
 

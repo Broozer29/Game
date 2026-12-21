@@ -85,7 +85,8 @@ public class ShopItem extends GUIComponent {
             applySlot();
             SaveManager.getInstance().exportCurrentSave();
         } else if (shopItemInformation.isAvailable() && !shopItemInformation.canAfford()) {
-            AudioManager.getInstance().getAlarakBarker().playNotEnoughMineralsBark();
+            AudioManager.getInstance().addAudio(AudioEnums.NotEnoughMinerals);
+//            AudioManager.getInstance().getAlarakBarker().playNotEnoughMineralsBark();
         }
     }
 

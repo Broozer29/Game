@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.carrier;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
@@ -13,7 +12,7 @@ public class ConstructionKit extends Item {
     public static float additionalConstructionSpeed = 1f;
 
     public ConstructionKit() {
-        super(ItemEnums.ConstructionKit, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation);
+        super(ItemEnums.ConstructionKit, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Carrier);
     }
 
     @Override
@@ -34,6 +33,6 @@ public class ConstructionKit extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier);
+        return isAllowedForCurrentClass();
     }
 }

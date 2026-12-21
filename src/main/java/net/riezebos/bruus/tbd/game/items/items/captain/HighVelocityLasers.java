@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -13,7 +12,7 @@ public class HighVelocityLasers extends Item {
     public static float moveSpeedModifier = 0.4f;
 
     public HighVelocityLasers () {
-        super(ItemEnums.HighVelocityLasers, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.HighVelocityLasers, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain);
     }
 
     @Override
@@ -33,7 +32,7 @@ public class HighVelocityLasers extends Item {
             return false;
         }
 
-        if(!PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)){
+        if(!isAllowedForCurrentClass()){
             return false;
         }
         return true;

@@ -2,7 +2,6 @@ package net.riezebos.bruus.tbd.game.items.items.mutalisk;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -12,7 +11,7 @@ public class MutaliskSideCannons extends Item {
     public static int additionalMissiles = 2;
 
     public MutaliskSideCannons() {
-        super(ItemEnums.TripleTongue, 1, ItemApplicationEnum.CustomActivation);
+        super(ItemEnums.TripleTongue, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
     }
 
     @Override
@@ -36,6 +35,6 @@ public class MutaliskSideCannons extends Item {
             return false;
         }
 
-        return PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk);
+        return isAllowedForCurrentClass();
     }
 }
