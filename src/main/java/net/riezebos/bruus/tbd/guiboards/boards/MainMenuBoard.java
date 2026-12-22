@@ -1,9 +1,9 @@
 package net.riezebos.bruus.tbd.guiboards.boards;
 
 import net.riezebos.bruus.tbd.DevTestSettings;
+import net.riezebos.bruus.tbd.controllerInput.ControllerNotices;
 import net.riezebos.bruus.tbd.controllerInput.MenuAction;
 import net.riezebos.bruus.tbd.controllerInput.MenuInput;
-import net.riezebos.bruus.tbd.controllerInput.ControllerNotices;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.gamestate.save.SaveManager;
 import net.riezebos.bruus.tbd.game.util.OnScreenText;
@@ -365,6 +365,7 @@ public class MainMenuBoard extends JPanel implements TimerHolder {
         try {
             super.paintComponent(g);
             Graphics2D g2d = (Graphics2D) g.create(); // Create a copy to avoid modifying the original graphics context
+            DataClass.getInstance().applyScreenScaling(g2d);
 
             try {
                 // Draws all background objects

@@ -274,7 +274,8 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
     public void paintComponent(Graphics g) {
         long loadDrawStart = System.nanoTime();
         super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D) g;
+        Graphics2D g2d = (Graphics2D) g.create(); // A copy, so the screen scaling doesn't stick to the original graphics context
+        DataClass.getInstance().applyScreenScaling(g2d);
         drawObjects(g2d);
         if (gameState.getGameState() == GameStatusEnums.Dying) {
             playerManager.startDyingScene();
@@ -305,6 +306,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
         }
 
         ControllerNotices.getInstance().draw(g2d);
+        g2d.dispose();
 
         Toolkit.getDefaultToolkit().sync();
         if (GameLoadLogger.getInstance().isEnabled()) {

@@ -32,6 +32,5 @@ public class DevTestSettings {
     public static boolean testFinalBossMode = false; // If true, spawns the final boss instead of any other boss
     public static boolean enableAlarakBarker = false;
 
-    public static boolean enablePlayerRevivers = false; // todo niet een echte test setting, verwijderen wanneer dit
-                                                        // getest is
+    public static boolean enablePlayerRevivers = false; // todo dit is nog bugged en crashed wanneer het true is, vereist een lading bug fixes, misschien niet overwegen om dit te introduceren als feature
 }

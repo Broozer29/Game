@@ -703,7 +703,8 @@ public class ShopBoard extends JPanel implements TimerHolder {
     public void paintComponent(Graphics g) {
         try {
             super.paintComponent(g);
-            Graphics2D g2d = (Graphics2D) g;
+            Graphics2D g2d = (Graphics2D) g.create(); // A copy, so the screen scaling doesn't stick to the original graphics context
+            DataClass.getInstance().applyScreenScaling(g2d);
             // Draws all background objects
             for (BackgroundObject bgObject : backgroundManager.getAllBGO()) {
                 drawImage(g2d, bgObject);
@@ -721,6 +722,7 @@ public class ShopBoard extends JPanel implements TimerHolder {
             }
 
             ControllerNotices.getInstance().draw(g2d);
+            g2d.dispose();
             animationManager.updateGameTick();
             backgroundManager.updateGameTick();
             AudioManager.getInstance().getAlarakBarker().playIdleInShopBark();

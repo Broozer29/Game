@@ -76,8 +76,8 @@ public class BoardManager extends JFrame {
 
     public void finishInitialization() {
         // Now that window is visible, get actual dimensions
-        data.setWindowWidth(getWidth());
-        data.setWindowHeight(getHeight());
+        data.setScreenSize(getWidth(), getHeight());
+        logDiagnostic("Window size: " + getWidth() + "x" + getHeight() + ", game size: " + data.getWindowWidth() + "x" + data.getWindowHeight() + ", screen scale: " + data.getScreenScale());
 
         // Created before any screen opens, so the key tracking is in place from the start
         MenuInput.getInstance();
@@ -171,8 +171,7 @@ public class BoardManager extends JFrame {
         }
 
         logDiagnostic("Getting window dimensions...");
-        data.setWindowWidth(getWidth());
-        data.setWindowHeight(getHeight());
+        data.setScreenSize(getWidth(), getHeight());
 
         // Create new board instance
         logDiagnostic("Creating board for type: " + screenType);

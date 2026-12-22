@@ -1,8 +1,8 @@
 package net.riezebos.bruus.tbd.guiboards.boards;
 
+import net.riezebos.bruus.tbd.controllerInput.ControllerNotices;
 import net.riezebos.bruus.tbd.controllerInput.MenuAction;
 import net.riezebos.bruus.tbd.controllerInput.MenuInput;
-import net.riezebos.bruus.tbd.controllerInput.ControllerNotices;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.level.LevelManager;
@@ -396,6 +396,7 @@ public class DifficultySelectionBoard extends JPanel implements TimerHolder {
         try {
             super.paintComponent(g);
             Graphics2D g2d = (Graphics2D) g.create(); // Create a copy to avoid modifying the original graphics context
+            DataClass.getInstance().applyScreenScaling(g2d);
 
             try {
                 // Draws all background objects

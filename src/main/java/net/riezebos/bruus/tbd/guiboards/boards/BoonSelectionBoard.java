@@ -1,8 +1,8 @@
 package net.riezebos.bruus.tbd.guiboards.boards;
 
+import net.riezebos.bruus.tbd.controllerInput.ControllerNotices;
 import net.riezebos.bruus.tbd.controllerInput.MenuAction;
 import net.riezebos.bruus.tbd.controllerInput.MenuInput;
-import net.riezebos.bruus.tbd.controllerInput.ControllerNotices;
 import net.riezebos.bruus.tbd.game.gameobjects.player.boons.Boon;
 import net.riezebos.bruus.tbd.game.gameobjects.player.boons.BoonEnums;
 import net.riezebos.bruus.tbd.game.gameobjects.player.boons.BoonManager;
@@ -528,6 +528,7 @@ public class BoonSelectionBoard extends JPanel implements TimerHolder {
         try {
             super.paintComponent(g);
             Graphics2D g2d = (Graphics2D) g.create(); // Create a copy to avoid modifying the original graphics context
+            DataClass.getInstance().applyScreenScaling(g2d);
 
             try {
                 // Draws all background objects

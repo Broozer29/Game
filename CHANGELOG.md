@@ -2,6 +2,11 @@
 
 All notable changes on the `Nelis` branch.
 
+## 2026-12-23
+
+### Fixed
+- The game now always runs at the dev laptop's window size (1728x1077) and scales the picture to the screen it is shown on, with black bars where the screen has a different shape. On screens where Windows display scaling made the window smaller (a TV or beamer at 150%), the playfield used to shrink while enemies and attacks kept their size, so boss attacks left far less room and the menus were cramped. The startup log now also records the window size and the screen scale.
+
 ## 2026-12-21
 
 ### Added
