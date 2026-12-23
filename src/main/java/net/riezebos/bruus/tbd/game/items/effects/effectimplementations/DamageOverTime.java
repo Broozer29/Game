@@ -92,6 +92,13 @@ public class DamageOverTime implements EffectInterface {
     }
 
 
+    public void scaleToTarget(GameObject target) {
+        if (!scaledToTarget && !this.animationList.isEmpty() && this.animationList.get(0) != null) {
+            EffectAnimationHelper.scaleAnimation(target, this.animationList.get(0));
+            scaledToTarget = true;
+        }
+    }
+
     @Override
     public void activateEffect(GameObject target) {
         double currentTime = GameState.getInstance().getGameSeconds();

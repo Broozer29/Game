@@ -107,6 +107,7 @@ Legendary: Violent Restitution
             case Placeholder -> {
                 SpaceShip spaceShip = PlayerManager.getInstance().getSpaceship();
                 double value = PlaceholderDrone.getStationDamage(spaceShip) / PlaceholderDrone.getStationAttackInterval(spaceShip);
+                value = 4f; //todo currently this translates to 400% dmg/sec but this item needs a rework so only a description update for now
                 return "Killing an enemy spawns a temporary stationary drone dealing " + String.format("%.1f", value) + " damage per second. Drone upgrades are twice as effective on Placeholder drones. Maximum of " + Placeholder.maxStations + " drones can be spawned at once.";
             } //relic
             case WisdomBall -> {

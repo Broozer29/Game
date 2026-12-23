@@ -239,7 +239,7 @@ public class ImageLoader {
                 return "/images/Icons/ringoffire.png";
             case Starcraft2_Auto_Tracking:
                 return "/images/Icons/Starcraft2 Auto Tracking.png";
-            case ReflectiveShielding:
+            case BarrierBackfire:
                 return "/images/Icons/reflectiveshielding.png";
             case BombasticBarrier:
                 return "/images/Icons/bombasticbarrier.png";

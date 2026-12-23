@@ -656,7 +656,7 @@ public class ImageDatabase {
         this.spaceclouds3 = imgLoader.getImage(ImageEnums.SpaceClouds3);
         this.spaceclouds4 = imgLoader.getImage(ImageEnums.SpaceClouds4);
         this.bombasticBarrier = imgLoader.getImage(ImageEnums.BombasticBarrier);
-        this.reflectiveShielding = imgLoader.getImage(ImageEnums.ReflectiveShielding);
+        this.reflectiveShielding = imgLoader.getImage(ImageEnums.BarrierBackfire);
         this.bossHealthBarBackground = imgLoader.getImage(ImageEnums.BossHealthBarBackground);
         this.bossHealthBarFront = imgLoader.getImage(ImageEnums.BossHealthBarFront);
         this.bossHealthBarRed = imgLoader.getImage(ImageEnums.BossHealthBarRed);
@@ -1157,7 +1157,7 @@ public class ImageDatabase {
                 return this.chooseone;
             case BossHealthBarBackground:
                 return bossHealthBarBackground;
-            case ReflectiveShielding:
+            case BarrierBackfire:
                 return reflectiveShielding;
             case BombasticBarrier:
                 return bombasticBarrier;

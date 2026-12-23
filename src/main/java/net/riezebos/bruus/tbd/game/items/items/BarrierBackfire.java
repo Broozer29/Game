@@ -12,8 +12,8 @@ import java.util.Random;
 
 public class BarrierBackfire extends Item {
     public static float buffAmount = 4f;
-    public static float procChance = 0.25f;
-    public static float procChanceIncrease = 0.05f;
+    public static float procChance = 0.15f;
+    public static float procChanceIncrease = 0.1f;
     private boolean shouldApply;
     private static Random random = new Random();
 

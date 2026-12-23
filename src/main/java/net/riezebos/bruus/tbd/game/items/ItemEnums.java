@@ -27,10 +27,9 @@ public enum ItemEnums {
     KineticDynamo(ItemRarityEnums.Legendary, ImageEnums.KineticDynamoIcon, "Kinetic Dynamo", false, null), //todo multiplayer update broke it and I never fixed it
     EnergySiphon(ItemRarityEnums.Rare, ImageEnums.Starcraft2_Energy_Siphon, "Energy Siphon", false, null),
 
-    //Shield package: remove this comment before pushing
-    BombasticBarrier(ItemRarityEnums.Rare, ImageEnums.BombasticBarrier, "Bombastic Barrier", true, ItemCategoryEnums.Defensive),
+    BombasticBarrier(ItemRarityEnums.Rare, ImageEnums.BombasticBarrier, "Bombastic Barrier", false, ItemCategoryEnums.Defensive),
     BarrierBooster(ItemRarityEnums.Common, ImageEnums.Starcraft2_BatteryUpgrade, "Barrier Booster", true, ItemCategoryEnums.Defensive),
-    BarrierBackfire(ItemRarityEnums.Legendary, ImageEnums.ReflectiveShielding, "Barrier Backfire", true, ItemCategoryEnums.Defensive),
+    BarrierBackfire(ItemRarityEnums.Legendary, ImageEnums.BarrierBackfire, "Barrier Backfire", true, ItemCategoryEnums.Defensive),
     BlizzardBarrier(ItemRarityEnums.Legendary, ImageEnums.CalmInChaos, "Blizzard Barrier", true, ItemCategoryEnums.Offensive),
 
     //Relics 2.0

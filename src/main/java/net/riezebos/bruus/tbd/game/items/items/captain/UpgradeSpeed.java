@@ -33,9 +33,14 @@ public class UpgradeSpeed extends Item {
             return false;
         }
 
-        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.GuardianDrone) == null){
+        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.GuardianDrone) == null ){
             return false;
         }
+
+        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ModuleSynergize) != null ){
+            return false;
+        }
+
 
         return isAllowedForCurrentClass();
     }

@@ -10,6 +10,7 @@ import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
+import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageOverTime;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 import net.riezebos.bruus.tbd.game.items.items.CashInfusion;
 import net.riezebos.bruus.tbd.game.movement.*;
@@ -200,6 +201,9 @@ public class GameObject extends Sprite {
 
             if (existingEffect == null) {
                 effects.add(effect);
+                if (effect instanceof DamageOverTime damageOverTime) {
+                    damageOverTime.scaleToTarget(this);
+                }
             } else {
                 refreshEffect(existingEffect);
                 return; //Already have it, so we don't need to add the animation of the new effect

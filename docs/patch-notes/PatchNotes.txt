@@ -18,6 +18,7 @@ General:
 - All classes are now unlocked from the start on a new profile
 - All items now have a category: Offensive, Defensive or Utility
 = GUI scaling of the game improved, playing on a TV screen or beamer should feel considerably less constricted.
+- Relic selection: First relic selection of the run now guarantees atleast 1 class-specific relic.
 - Run score (NEW):
     - Beating the Final Boss ends the run with a total score out of 1000 and a grade (Bronze to Grand Master)
     - Speed: up to 500 points. The fewer normal bosses you defeated before entering the red portal, the more points:
@@ -52,11 +53,16 @@ Items:
     - The first refresh after acquiring Wisdomball will now guarantee a wondrous refresh!
 - Placeholder (Generic relic):
     - Placeholder drones attack range increased from 250 -> 275
-- Cash Infusion:
+- Cash Infusion (Generic relic):
     - Can no longer be rolled in the first relic selection of the run.
+- Barrier Backfire (Legendary):
+    - Base chance reduced: 25% -> 15%
+    - Chance increase per stack increased: 5% -> 10%
 - Glass Cannon:
-- Reworked: (OLD) You deal double damage. All damage taken is doubled.
+    - Reworked: (OLD) You deal double damage. All damage taken is doubled.
             (NEW) Deal 5% increased damage for each unique Offensive item you have. All Defensive item effects are halved in strength.C
+- One Shot, One Kill (Captain relic):
+    - Buffed: Hitpoint requirement reduced from 100% to 90%
 - Plasma Launcher (Captain Rare):
     - Reworked: (OLD) Your missiles have a 10% chance to fire a piercing Plasma Missile dealing 250% (+250%) damage.
                 (NEW) Your missiles have a 10% chance to fire a piercing Plasma Shot dealing 100% damage. Increases all Plasma damage by 100% (+100%)
@@ -66,12 +72,12 @@ Items:
 - Plasma Bullets (Captain/Carrier Rare):
     - Reworked: (OLD) Your attacks apply damage over time. Enemies take 400% (+400%) damage over 2.0 seconds.
                 (NEW) Your attacks apply a coat of Plasma dealing 100% Plasma damage over 2 seconds. Increases all Plasma damage by 100% (+100%)
-- Plasma Missiles (Captain/Carrier Rare):
-
 - Module: Accuracy (Captain relic):
     - Now Captain only. Fire Fighter can no longer find it.
 - Upgrade: Overload, Upgrade: Precision, Upgrade: Speed (Captain):
     - Now only appear in the shop once you own Guardian Drone
+- Upgrade: Speed (Captain rare):
+    - No longer appears in the shop if Module: Synergize is in the inventory
 
 
 
