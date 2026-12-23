@@ -10,10 +10,13 @@ import net.riezebos.bruus.tbd.game.gameobjects.neutral.ExplosionConfiguration;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.ExplosionManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
+import net.riezebos.bruus.tbd.game.items.ItemEnums;
+import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.effects.DormentExplosionActivationMethods;
 import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
+import net.riezebos.bruus.tbd.game.items.items.captain.ElectricDestabilizer;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.AudioManager;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.AudioEnums;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
@@ -42,6 +45,7 @@ public class DormentExplosion implements EffectInterface {
     private EffectIdentifiers effectIdentifier;
     private AudioEnums audioEnums;
     private GameObject ownerOrCreator;
+    private EffectIdentifiers requiredEffectIdentifier; //If set, the target must have this effect when it dies for the explosion to go off
 
     private List<EffectInterface> additionalEffects = new ArrayList<>();
 
@@ -71,7 +75,7 @@ public class DormentExplosion implements EffectInterface {
         if (!activated) {
             switch (activationMethod) {
                 case OnDeath -> {
-                    if (gameObject.getCurrentHitpoints() <= 0) {
+                    if (gameObject.getCurrentHitpoints() <= 0 && hasRequiredEffect(gameObject)) {
                         activateDormantExplosion(gameObject);
                         activated = true;
                     }
@@ -84,6 +88,10 @@ public class DormentExplosion implements EffectInterface {
                 }
             }
         }
+    }
+
+    private boolean hasRequiredEffect (GameObject gameObject) {
+        return requiredEffectIdentifier == null || gameObject.hasEffect(requiredEffectIdentifier);
     }
 
     private void activateDormantExplosion (GameObject gameObject) {
@@ -117,6 +125,16 @@ public class DormentExplosion implements EffectInterface {
                 burningConfig.getSpriteConfiguration().setScale(1);
                 EffectInterface igniteEffect = PlayerManager.getInstance().getRandomSpaceShip().initIgniteEffect();
                 explosion.addEffectToApply(igniteEffect);
+            }
+        }
+
+        if (this.effectIdentifier.equals(EffectIdentifiers.ElectricDestabilizerDormentExplosion)) {
+            explosion.setScale(ElectricDestabilizer.explosionScale);
+
+            ElectricDestabilizer electricDestabilizer = (ElectricDestabilizer) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ElectricDestabilizer);
+            if (electricDestabilizer != null) {
+                explosion.addEffectToApply(electricDestabilizer.createFreezeEffect(gameObject.getXCoordinate(), gameObject.getYCoordinate()));
+                explosion.addEffectToApply(electricDestabilizer.createDormentExplosion(ownerOrCreator));
             }
         }
         explosion.getAnimation().setCenterCoordinates(gameObject.getCenterXCoordinate(), gameObject.getCenterYCoordinate());
@@ -196,7 +214,12 @@ public class DormentExplosion implements EffectInterface {
 
     @Override
     public EffectInterface copy () {
-        return new DormentExplosion(burningDamage, imageType, activationMethod, boxCollision, effectIdentifier, delayBeforeExplosion, activationTypes, allowedToApplyOnHitEffects, ownerOrCreator);
+        DormentExplosion copiedEffect = new DormentExplosion(damage, imageType, activationMethod, boxCollision, effectIdentifier, delayBeforeExplosion, activationTypes, allowedToApplyOnHitEffects, ownerOrCreator);
+        copiedEffect.burningDamage = this.burningDamage;
+        copiedEffect.burningDuration = this.burningDuration;
+        copiedEffect.audioEnums = this.audioEnums;
+        copiedEffect.requiredEffectIdentifier = this.requiredEffectIdentifier;
+        return copiedEffect;
     }
 
     public float getDamage () {
@@ -228,6 +251,10 @@ public class DormentExplosion implements EffectInterface {
     @Override
     public EffectIdentifiers getEffectIdentifier () {
         return effectIdentifier;
+    }
+
+    public void setRequiredEffectIdentifier (EffectIdentifiers requiredEffectIdentifier) {
+        this.requiredEffectIdentifier = requiredEffectIdentifier;
     }
 
     public void setAudioEnums (AudioEnums audioEnums) {

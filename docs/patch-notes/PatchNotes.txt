@@ -10,7 +10,7 @@ Een aantal items (inclusief relics) hebben een rework gekregen, dit waren items 
 Een GUI scaling fix, het probleem dat spelen op TV's of beamers de resolutie verkleind en het spel claustrofobisch maakt zou nu gefixt moeten zijn. Spelen op TV/beamer moet nu vergelijkbaar zijn met een normaal beeldscherm.
 Performance improvements van Niels toegevoegd.
 Enemy scaling en movement speed scaling iets teruggebracht, zou voornamelijk merkbaar moeten zijn des te meer spelers er zijn, minder merkbaar voor single player.
-
+Een lading aan item changes (buffs/nerfs/reworks)
 
 General:
 - Spotify integration:
@@ -58,11 +58,21 @@ Items:
 - Barrier Backfire (Legendary):
     - Base chance reduced: 25% -> 15%
     - Chance increase per stack increased: 5% -> 10%
+- ElectroShredding (Captain Legendary):
+    - Damage bonus increased: up to 100% based on current shieldpoints -> up to 300% based on current shieldpoints
+- Recycler:
+    = Spawn chance increased: 7,5% -> 15%
 - Glass Cannon:
     - Reworked: (OLD) You deal double damage. All damage taken is doubled.
             (NEW) Deal 5% increased damage for each unique Offensive item you have. All Defensive item effects are halved in strength.C
 - One Shot, One Kill (Captain relic):
     - Buffed: Hitpoint requirement reduced from 100% to 90%
+- Electric Supercharger (Captain relic):
+    - Buffed: (OLD): Your Electro Shred area of effect is improved and deals +300% (+300%) damage.
+              (NEW): Your Electro Shred area of effect is improved and deals +300% (+300%) damage. Electro Shred gains 15% (+15%) increased size.
+- Electric Destabilizer (Captain relic):
+    - Buffed: (OLD): Electroshred now stuns non-boss enemies for 2 seconds. Preventing them from moving and attacking.
+              (NEW): Electroshred now stuns non-boss enemies for 2 seconds. Preventing them from moving and attacking. Enemies that die whilst frozen create a Frost Explosion dealing 100% damage that again freezes enemies for 2 seconds.
 - Plasma Launcher (Captain Rare):
     - Reworked: (OLD) Your missiles have a 10% chance to fire a piercing Plasma Missile dealing 250% (+250%) damage.
                 (NEW) Your missiles have a 10% chance to fire a piercing Plasma Shot dealing 100% damage. Increases all Plasma damage by 100% (+100%)
@@ -72,13 +82,14 @@ Items:
 - Plasma Bullets (Captain/Carrier Rare):
     - Reworked: (OLD) Your attacks apply damage over time. Enemies take 400% (+400%) damage over 2.0 seconds.
                 (NEW) Your attacks apply a coat of Plasma dealing 100% Plasma damage over 2 seconds. Increases all Plasma damage by 100% (+100%)
-- Module: Accuracy (Captain relic):
-    - Now Captain only. Fire Fighter can no longer find it.
 - Upgrade: Overload, Upgrade: Precision, Upgrade: Speed (Captain):
     - Now only appear in the shop once you own Guardian Drone
 - Upgrade: Speed (Captain rare):
     - No longer appears in the shop if Module: Synergize is in the inventory
-
+- Fiery Implosion (Firefighter relic):
+    - No longer gets offered in multiplayer.
+- Bombastic Barrier (Generic Rare):
+    - Disabled whilst waiting for a rework.
 
 
 Enemies:

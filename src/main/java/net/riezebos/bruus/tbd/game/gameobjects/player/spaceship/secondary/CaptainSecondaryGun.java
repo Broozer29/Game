@@ -10,6 +10,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.items.captain.AnionInverter;
+import net.riezebos.bruus.tbd.game.items.items.captain.ElectricSupercharger;
 import net.riezebos.bruus.tbd.game.items.items.captain.ElectroShredding;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.AudioManager;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.AudioEnums;
@@ -26,13 +27,19 @@ public class CaptainSecondaryGun extends SecondaryPlayerGun {
             fireElectroShred(xCoordinate, yCoordinate, owner);
             spendCharge(owner);
         }
+
+        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ElectricSupercharger) != null) {
+            ElectricSupercharger electricSupercharger = (ElectricSupercharger) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ElectricSupercharger);
+            this.electroSizeScaleModifier = 1 + electricSupercharger.getBonusSizeMultiplier();
+        }
     }
 
     public static float electroShredBonusDamageModifier = 1.5f;
+    private float electroSizeScaleModifier = 1;
     private void fireElectroShred(int xCoordinate, int yCoordinate, SpaceShip owner) {
         float damage = owner.getSpecialAttackDamage() * electroShredBonusDamageModifier;
 
-        float scale = 1.5f;
+        float scale = 1.25f * electroSizeScaleModifier;
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.AnionInverter) != null) {
             scale *= (1 + AnionInverter.scaleBonus);
         }

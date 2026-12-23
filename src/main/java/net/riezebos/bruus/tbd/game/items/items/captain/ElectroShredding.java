@@ -9,7 +9,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class ElectroShredding extends Item {
 
-    public static float bonusDamage = 1;
+    public static float bonusDamage = 3;
 
     public ElectroShredding() {
         super(ItemEnums.ElectroShredding, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain);

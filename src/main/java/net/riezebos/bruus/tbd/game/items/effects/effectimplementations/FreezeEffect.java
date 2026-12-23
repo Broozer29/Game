@@ -33,6 +33,15 @@ public class FreezeEffect implements EffectInterface {
         }
         this.startTimeInSeconds = GameState.getInstance().getGameSeconds();
     }
+    //Called when the effect is applied to a target, so the animation never shows unscaled for a tick
+    public void scaleToTarget(GameObject target) {
+        if (!scaledToTarget && !this.animationList.isEmpty() && this.animationList.get(0) != null) {
+            EffectAnimationHelper.scaleAnimation(target, this.animationList.get(0));
+            scaledToTarget = true;
+            this.animationList.get(0).setCenterCoordinates(target.getCenterXCoordinate(), target.getCenterYCoordinate());
+        }
+    }
+
     @Override
     public void activateEffect (GameObject target) {
         if(target instanceof Enemy enemy){

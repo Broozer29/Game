@@ -2,6 +2,7 @@ package net.riezebos.bruus.tbd.game.items.items.firefighter;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
+import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
@@ -27,6 +28,10 @@ public class FieryImplosion  extends Item {
     @Override
     public boolean isAvailable() {
         if (!this.itemEnum.isEnabled()) {
+            return false;
+        }
+
+        if(PlayerManager.getInstance().getPlayerCount() > 1){
             return false;
         }
         return (isAllowedForCurrentClass() && PlayerInventory.getInstance().getItemFromInventoryIfExists(this.getItemEnum()) == null);

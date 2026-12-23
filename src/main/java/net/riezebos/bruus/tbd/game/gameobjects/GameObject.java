@@ -11,6 +11,7 @@ import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageOverTime;
+import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.FreezeEffect;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 import net.riezebos.bruus.tbd.game.items.items.CashInfusion;
 import net.riezebos.bruus.tbd.game.movement.*;
@@ -203,6 +204,8 @@ public class GameObject extends Sprite {
                 effects.add(effect);
                 if (effect instanceof DamageOverTime damageOverTime) {
                     damageOverTime.scaleToTarget(this);
+                } else if (effect instanceof FreezeEffect freezeEffect) {
+                    freezeEffect.scaleToTarget(this);
                 }
             } else {
                 refreshEffect(existingEffect);

@@ -70,6 +70,7 @@ public enum ImageEnums {
     VengeanceProtocolIcon,
     Explosion3,
     Explosion5,
+    BlueExplosion,
     StrikerBoss,
     ExplosiveGreed,
     StrikerCornerDrone,

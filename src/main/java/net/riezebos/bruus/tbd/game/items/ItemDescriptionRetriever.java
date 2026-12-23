@@ -93,7 +93,7 @@ Legendary: Violent Restitution
                 return "Contracts become FREE and will always reward LEGENDARY items. Contracts now require you to kill " + HelpRequested.miniBossesRequired + " mini bosses during a SINGLE LEVEL to be completed.";
             } //relic
             case ElectricDestabilizer -> {
-                return "Electroshred now stuns non-boss enemies for " + Math.round(ElectricDestabilizer.duration) + " seconds. Preventing them from moving and attacking.";
+                return "Electroshred now stuns non-boss enemies for " + Math.round(ElectricDestabilizer.duration) + " seconds. Preventing them from moving and attacking. Enemies that die whilst frozen create a Frost Explosion dealing " + Math.round(ElectricDestabilizer.explosionDamageMultiplier * 100) + "% damage that freezes enemies for " + Math.round(ElectricDestabilizer.duration) + " seconds.";
             } //relic
             case ShieldStabilizer -> {
                 return "Shield regeneration is no longer interrupted by taking damage.";
@@ -223,10 +223,10 @@ Legendary: Violent Restitution
             case ElectricSupercharger -> {
                 return "Your Electro Shred area of effect is improved and deals +" +
                         Math.round(ElectricSupercharger.buffAmount * 100) +
-                        "% damage.";
+                        "% damage. Your Electro Shred gains " + Math.round(ElectricSupercharger.bonusSizeMultiplier * 100) + "% size.";
             } //legendary
             case ExplosiveLaserbeams -> {
-                return "Your missiles cause an additional explosion when striking enemies dealing " + Math.round(ExplosiveLaserbeams.damageModifier * 100) + "% additional damage.";
+                return "Your missiles cause an explosion when striking enemies dealing " + Math.round(ExplosiveLaserbeams.damageModifier * 100) + "% additional damage.";
             } //legendary
             case ElectroShredding -> {
                 return "Electroshred damage is increased by up to " + Math.round(ElectroShredding.bonusDamage * 100) + "% (+" + Math.round(ElectroShredding.bonusDamage * 100) + "%) based on the percentage of your current shield hitpoints. Also applies to the Electroshred of your drones.";
@@ -388,7 +388,7 @@ Legendary: Violent Restitution
             } //legendary -> captain/firefighter
 
             case PlasmaCoatedBullets -> {
-                return "Your attacks apply a Plasma burn, dealing " + Math.round(PlasmaCoatedBullets.burnDamage * 100) + "% damage over " +
+                return "Your attacks apply a burn, dealing " + Math.round(PlasmaCoatedBullets.burnDamage * 100) + "% Plasma damage over " +
                         PlasmaCoatedBullets.duration + " seconds. Increases all Plasma damage by " + Math.round(PlasmaCoatedBullets.plasmaDamageIncrease * 100) +
                         "% (+" + Math.round(PlasmaCoatedBullets.plasmaDamageIncrease * 100) + "%).";
             } //common -> carrier/captain

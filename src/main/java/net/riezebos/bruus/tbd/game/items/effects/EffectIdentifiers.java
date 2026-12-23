@@ -24,6 +24,7 @@ public enum EffectIdentifiers {
     SpawnScrapMetalOnDeath,
     SpawnRecyclePartOnDeath,
     ElectricDestabilizerFreeze,
+    ElectricDestabilizerDormentExplosion,
     DevourerMoveSpeedDebuff,
     DevourerAttackSpeedDebuff,
     MutaliskDeathMissiles,

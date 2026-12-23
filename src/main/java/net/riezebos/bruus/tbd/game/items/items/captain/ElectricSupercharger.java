@@ -10,6 +10,7 @@ import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class ElectricSupercharger extends Item {
     public static float buffAmount = 3f;
+    public static float bonusSizeMultiplier = 0.15f;
 
     public ElectricSupercharger() {
         super(ItemEnums.ElectricSupercharger, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain);
@@ -28,6 +29,10 @@ public class ElectricSupercharger extends Item {
         if (gameObject instanceof SpaceShip spaceShip) {
             spaceShip.modifySpecialAttackDamageModifier(quantity * buffAmount);
         }
+    }
+
+    public float getBonusSizeMultiplier() {
+        return bonusSizeMultiplier * quantity;
     }
 
     @Override

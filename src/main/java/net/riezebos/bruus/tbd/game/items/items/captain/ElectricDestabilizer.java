@@ -5,10 +5,15 @@ import net.riezebos.bruus.tbd.game.gameobjects.enemies.Enemy;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enums.EnemyCategory;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.ElectroShred;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
+import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
+import net.riezebos.bruus.tbd.game.items.effects.DormentExplosionActivationMethods;
+import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
+import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DormentExplosion;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.FreezeEffect;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
@@ -18,6 +23,8 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.Sprit
 
 public class ElectricDestabilizer extends Item {
     public static float duration = 2;
+    public static float explosionDamageMultiplier = 1f; //Multiplier of the players base damage
+    public static float explosionScale = 1f;
 
     public ElectricDestabilizer () {
         super(ItemEnums.ElectricDestabilizer, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain);
@@ -35,18 +42,32 @@ public class ElectricDestabilizer extends Item {
 
 
         if (applier instanceof ElectroShred) {
-            SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-            spriteConfiguration.setxCoordinate(target.getXCoordinate());
-            spriteConfiguration.setyCoordinate(target.getYCoordinate());
-            spriteConfiguration.setScale(1);
-            spriteConfiguration.setImageType(ImageEnums.FreezeEffect);
-
-            SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, true);
-            SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
-
-            FreezeEffect freezeEffect = new FreezeEffect(duration * quantity, spriteAnimation);
-            target.addEffect(freezeEffect);
+            target.addEffect(createFreezeEffect(target.getXCoordinate(), target.getYCoordinate()));
+            target.addEffect(createDormentExplosion(applier.getOwnerOrCreator()));
         }
+    }
+
+    public FreezeEffect createFreezeEffect (int xCoordinate, int yCoordinate) {
+        SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
+        spriteConfiguration.setxCoordinate(xCoordinate);
+        spriteConfiguration.setyCoordinate(yCoordinate);
+        spriteConfiguration.setScale(1);
+        spriteConfiguration.setImageType(ImageEnums.FreezeEffect);
+
+        SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, true);
+        SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
+
+        return new FreezeEffect(duration * quantity, spriteAnimation);
+    }
+
+    //Explodes on death, but only while the target is still affected by the freeze. The explosion spreads both effects again
+    public DormentExplosion createDormentExplosion (GameObject ownerOrCreator) {
+        float explosionDamage = PlayerStats.getInstance().getBaseDamage() * explosionDamageMultiplier;
+        DormentExplosion dormentExplosion = new DormentExplosion(explosionDamage, ImageEnums.Explosion5,
+                DormentExplosionActivationMethods.OnDeath, false, EffectIdentifiers.ElectricDestabilizerDormentExplosion,
+                0, EffectActivationTypes.OnObjectDeath, false, ownerOrCreator);
+        dormentExplosion.setRequiredEffectIdentifier(EffectIdentifiers.ElectricDestabilizerFreeze);
+        return dormentExplosion;
     }
 
 

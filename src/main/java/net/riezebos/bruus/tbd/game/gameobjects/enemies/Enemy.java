@@ -15,6 +15,7 @@ import net.riezebos.bruus.tbd.game.gamestate.GameStatsTracker;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.items.Placeholder;
 import net.riezebos.bruus.tbd.game.level.LevelManager;
 import net.riezebos.bruus.tbd.game.level.directors.DirectorManager;
@@ -189,6 +190,19 @@ public class Enemy extends GameObject {
             explosion.setFrameDelay(offsetAndFrameDelay[2]);
             this.bossDeathExplosions.add(explosion);
         }
+    }
+
+    @Override
+    public void addEffect(EffectInterface effect) {
+        if (this.enemyType.getEnemyCategory().equals(EnemyCategory.Boss) && isBossImmuneEffect(effect)) {
+            return;
+        }
+        super.addEffect(effect);
+    }
+
+    private boolean isBossImmuneEffect(EffectInterface effect) {
+        EffectIdentifiers identifier = effect.getEffectIdentifier();
+        return identifier == EffectIdentifiers.ElectricDestabilizerFreeze || identifier == EffectIdentifiers.ElectricDestabilizerDormentExplosion;
     }
 
     @Override
