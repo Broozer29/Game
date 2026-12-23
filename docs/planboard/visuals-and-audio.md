@@ -3,7 +3,7 @@ Sprites, effects, explosions, music and sounds.
 
 ## Bugs
 - The "local files" music option never plays the player's own files
-  - `AudioLoader.getRandomCustomMusicFile` only reads the track list inside the jar (`/audio/music/custom/tracks.txt`); nothing looks in an outside folder, and `isExternalFolder` is always false
+  - Level songs come from the compiled-in `MusicTrack` list (`MusicTrack.getRandomLevelTrack`); nothing looks in an outside folder
 - Spotify option is an unfinished stub
   - `SpotifyMediaPlayer` makes no network calls; it has placeholder client ID, client secret, token and device ID, and its playback position is always 0
   - No menu button selects it (MenuButton.java only switches between iTunes and local files)
@@ -29,5 +29,3 @@ Sprites, effects, explosions, music and sounds.
   - Still to check: the Spotify path on macOS, and all of `WindowsMediaPlayer` on a Windows machine (does Spotify report position and length, does jumping to 0 work)
 - Let players add their own music folder
   - Fixes the "local files" bug above. JavaFX plays WAV, MP3 and AAC (m4a), not OGG
-- Store the music as MP3 or AAC instead of WAV
-  - All music is WAV: 1.7 GB of the roughly 2 GB jar. MP3 or AAC at normal quality would shrink it to roughly a seventh to a tenth, and JavaFX plays both

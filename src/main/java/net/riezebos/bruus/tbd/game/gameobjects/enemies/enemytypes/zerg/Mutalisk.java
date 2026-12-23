@@ -25,7 +25,7 @@ public class Mutalisk extends Enemy {
         this.damage = 2;
         this.detonateOnCollision = false;
         this.knockbackStrength = 8;
-        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.25f);
+        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.15f);
         initOnDeathEffect();
     }
 

@@ -39,11 +39,11 @@ public class ShurikenMiniBoss extends Enemy {
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteAnimationConfigurationion.getSpriteConfiguration(), 0, false);
         destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
-        this.destructionAnimation.setAnimationScale(3f);
+        initBossDeathExplosions(destroyedExplosionfiguration);
         this.detonateOnCollision = false;
         this.knockbackStrength = 8;
 
-        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.4f);
+        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.25f);
 
         this.hasAttack = false;
         if(this.movementConfiguration.getPathFinder() instanceof BouncingPathFinder bouncingPathFinder){

@@ -27,7 +27,7 @@ public class Flamer extends Enemy {
         this.attackSpeed = 5 - (EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.3f);
         this.detonateOnCollision = false;
         this.knockbackStrength = 8;
-        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.2f);
+        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.15f);
         if(this.chargingUpAttackAnimation != null){
             this.chargingUpAttackAnimation.setFrameDelay(this.chargingUpAttackAnimation.getFrameDelay() + 1); //idk what the default value is so this
         }

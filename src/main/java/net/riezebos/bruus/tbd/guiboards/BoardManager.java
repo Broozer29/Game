@@ -9,10 +9,12 @@ import net.riezebos.bruus.tbd.game.gamestate.GameMode;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.gamestate.shop.ShopFreezer;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
+import net.riezebos.bruus.tbd.game.level.LevelPreloader;
+import net.riezebos.bruus.tbd.game.util.performancelogger.LOG_GameLoadLogger;
 import net.riezebos.bruus.tbd.guiboards.boards.*;
 import net.riezebos.bruus.tbd.visualsandaudio.data.DataClass;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.AudioManager;
-import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.AudioEnums;
+import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.MusicTrack;
 
 import javax.swing.*;
 import java.awt.*;
@@ -143,16 +145,16 @@ public class BoardManager extends JFrame {
 
 
     private void playMenuMusic() {
-//        if(audioManager.getBackGroundMusicCustomAudioclip() != null && !audioManager.getBackGroundMusicCustomAudioclip().getAudioType().equals(AudioEnums.mainmenu)) {
-        audioManager.stopMusicAudio();
-        audioManager.playDefaultBackgroundMusicForALevel(AudioEnums.mainmenu, true);
+//        if (audioManager.getCurrentSong() != MusicTrack.MAIN_MENU) {
+            audioManager.stopMusicAudio();
+            audioManager.playDefaultBackgroundMusicForALevel(MusicTrack.MAIN_MENU, true);
 //        }
 
     }
 
     private void playShopMenuMusic() {
         audioManager.stopMusicAudio();
-        audioManager.playDefaultBackgroundMusicForALevel(AudioEnums.Lemmino_Firecracker, true);
+        audioManager.playDefaultBackgroundMusicForALevel(MusicTrack.SHOP, true);
     }
 
     private void stopMusic() {
@@ -161,6 +163,9 @@ public class BoardManager extends JFrame {
 
     public void switchScreen(ScreenType screenType) {
         logDiagnostic("switchScreen() called for: " + screenType);
+        if (LOG_GameLoadLogger.getInstance().isEnabled()) {
+            LOG_GameLoadLogger.getInstance().LOG_resetGap();
+        }
         // Stop timer on current screen
         if (currentBoard != null) {
             if (currentBoard instanceof TimerHolder) {
@@ -250,6 +255,7 @@ public class BoardManager extends JFrame {
     }
 
     public void initGame() {
+        LevelPreloader.getInstance().preloadNextLevel(); //before the GAME screen, so before startGame
         switchScreen(ScreenType.GAME);
     }
 
@@ -264,6 +270,7 @@ public class BoardManager extends JFrame {
     public void menuToClassSelection() {
         switchScreen(ScreenType.CLASS_SELECTION);
     }
+
     public void openDifficultyScreen() {
         switchScreen(ScreenType.DIFFICULTY_SELECTION);
     }

@@ -29,7 +29,7 @@ public class Seeker extends Enemy {
         this.destructionAnimation.setAnimationScale(1f);
         this.missileTypePathFinders = PathFinderEnums.StraightLine;
         this.attackSpeed = 5 - (EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.75f);
-        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.3f);
+        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.2f);
         this.detonateOnCollision = false;
         this.knockbackStrength = 8;
 //        this.attackSpeed = 1;

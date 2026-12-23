@@ -8,7 +8,8 @@ Kleinere wijzigingen die notitie waardig zijn:
 Royal Guard dropt nu 10% meer minerals, in mijn oog was het gewoon niet lonend genoeg om tegen deze categorie vijanden te vechten, ook niet wanneer je al een paar items in de pocket hebt. Met een simpele mineral increase hoop ik de overweging van enemy category wat interessanter te maken.
 Een aantal items (inclusief relics) hebben een rework gekregen, dit waren items waar ik al langer voor voelde dat ze een rework nodig hadden omdat ze gewoon ingeinspireerd voelden.
 Een GUI scaling fix, het probleem dat spelen op TV's of beamers de resolutie verkleind en het spel claustrofobisch maakt zou nu gefixt moeten zijn. Spelen op TV/beamer moet nu vergelijkbaar zijn met een normaal beeldscherm.
-
+Performance improvements van Niels toegevoegd.
+Enemy scaling en movement speed scaling iets teruggebracht, zou voornamelijk merkbaar moeten zijn des te meer spelers er zijn, minder merkbaar voor single player.
 
 
 General:
@@ -81,6 +82,8 @@ Enemies:
     - Minerals per kill increased by 10%
 - Mirage (Mini Boss)
     - Spawns 1 clone less
+- Laserbeam Station (Mini Boss)
+    - Now correctly starts firing lasers when he reaches the middle of the screen.
 - Enemies that spawn from above or below now correctly spawn fully off-screen
 
 Bosses:

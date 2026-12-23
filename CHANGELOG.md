@@ -4,7 +4,32 @@ All notable changes on the `Nelis` branch.
 
 ## 2026-12-23
 
+### Added
+- Internal: `RotateWhileDrawing` and `RotationGeometry` draw a sprite rotated from its unrotated picture, with the same size, position and hit pixels a rotated copy would have, without building that copy. The dev switch `verifyRotateWhileDrawing` compares each rotation with the real copy.
+- Internal: the image cache log names the sprite each cached copy came from, and at every level end lists how many images were built during the level, the sprites with the most build time and the most rotated and resized memory, and the slowest rebuild.
+- Internal: `docs/reviews/memory-reduction.md` explains every memory change for review: what changed in the code, why, and the memory before and after.
+
+### Changed
+- Brought over from the Nelis branch: the engine work on music size, boss preloading and memory use (commits d989ea87, b05e8745, becb25a9, a33e8398 and 9cd3dc12), without the autoplay bot and its scenarios.
+- All music is now MP3 instead of WAV, so the game download shrinks from about 2 GB to about 560 MB. Sound effects are unchanged. The final boss tracks were converted from their current versions.
+- Bosses and mini bosses are prepared just before their level, so they stutter much less when they spawn. The game also starts faster, because it no longer prepares enemies at startup.
+- The laser beams and the cash carrier (also as Overlord) are built once while the game starts and are never rebuilt during play.
+- Entering a level with a mini boss no longer freezes the game for about 5 seconds: the frames of its animations are now resized on all processor cores at once. Nothing looks different.
+- The game runs with a 3 GB Java memory limit instead of 8 GB (`-Xms2g -Xmx3g`), so it fits on PCs with 16 GB of RAM. A launch setting that did nothing (`-Dsun.java2d.accthresh=0`) is removed. CLAUDE.md gives the new run command.
+- Every rotating sprite except laser beams is drawn rotated instead of stored as rotated copies, and its hit test reads a cached hit mask. They look and hit the same; a fully grown Captain build needs about 0.9 GB less heap.
+- Rotated pictures are stored at their visible size instead of on the whole square they were rotated on, so the image cache fits more pictures and rebuilds them less often.
+- The image cache also counts the copy the graphics card keeps of each image, and is limited to 1,024 MB, so it always fits the 3 GB limit.
+- At the end of every level the graphics card copies of the game's pictures are freed and made again when drawn, so the graphics driver's memory stops growing during a long run (about 0.8 GB less late in a run).
+- All five mini bosses now die in four explosions spread over their body instead of one blurry enlarged explosion, which saves about 0.5 GB of memory on mini-boss levels.
+- Internal: the level-up animation (48 MB) is no longer loaded at startup, because leveling is switched off; its code stays.
+- Internal: every boss and mini boss spawn class sets its own scale and directions (the `EnemyEnums` defaults, overridden per class). The level preload builds only the level's boss or mini bosses.
+- Internal: classes and methods that only log, measure or verify are prefixed with `LOG_` (`LOG_ImageNames`, `LOG_GameLoadLogger`, the cache statistics, the rotation checks and the level and startup log lines), so analysis code reads apart from gameplay code.
+- Internal: every song is now a `MusicTrack` value (file, title, artist, where it plays, its boss); `tracks.txt` and the music values in `AudioEnums` are gone. The game plays the same songs, and a level song never repeats one of the last 10.
+
 ### Fixed
+- A regular level can no longer get stuck when its song fails to load or never reports that it has ended.
+- The game no longer crashes when an attack hits an enemy that was already removed earlier in the same attack (seen with Guillotine and with very strong builds).
+- The game no longer crashes when a boss is left with a sliver of health: its health bar stays at least 1 pixel wide.
 - The game now always runs at the dev laptop's window size (1728x1077) and scales the picture to the screen it is shown on, with black bars where the screen has a different shape. On screens where Windows display scaling made the window smaller (a TV or beamer at 150%), the playfield used to shrink while enemies and attacks kept their size, so boss attacks left far less room and the menus were cramped. The startup log now also records the window size and the screen scale.
 
 ## 2026-12-21

@@ -9,6 +9,7 @@ import net.riezebos.bruus.tbd.game.level.LevelManager;
 import net.riezebos.bruus.tbd.game.level.enums.LevelTypes;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.AudioEnums;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.MusicMediaPlayer;
+import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.MusicTrack;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.osmediaplayers.MacOSMediaPlayer;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.osmediaplayers.MediaPlayerConnectionResult;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.osmediaplayers.WindowsMediaPlayer;
@@ -21,7 +22,7 @@ public class AudioManager {
     private static AudioManager instance = new AudioManager();
     private CustomAudioClip backGroundMusic = null;
     private AudioDatabase audioDatabase = AudioDatabase.getInstance();
-    private AudioEnums currentSong;
+    private MusicTrack currentSong;
     private Map<AudioEnums, Long> lastPlayTimeMap = new HashMap<>();
 //    private MusicMediaPlayer musicMediaPlayer = MusicMediaPlayer.iTunesMacOS;
     private MusicMediaPlayer musicMediaPlayer = DevTestSettings.useItunes ? MusicMediaPlayer.iTunesMacOS
@@ -31,6 +32,9 @@ public class AudioManager {
     private double predictedEndGameSeconds = -1; // Predicted game seconds when the song will end
     private double lastSyncGameSeconds = -1; // Initialize to a value ensuring immediate sync on the first check
     private AlarakBarker alarakBarker = new AlarakBarker();
+    private double musicStartGameSeconds = -1; // Game seconds when the current level's song was started
+    private static final double MUSIC_END_GRACE_SECONDS = 5; // How long past the predicted song end a level waits for the end-of-song signal
+    private static final double FALLBACK_LEVEL_SECONDS = 240; // Level length when the song failed to load
 
     private AudioManager() {
         if (musicMediaPlayer == MusicMediaPlayer.SpotifyWindows) {
@@ -43,14 +47,14 @@ public class AudioManager {
         releaseBackgroundMusic();
         predictedEndGameSeconds = -1;
         lastSyncGameSeconds = -1;
+        musicStartGameSeconds = -1;
         audioDatabase.resetAudio();
         lastPlayTimeMap.clear();
     }
 
-    //Stops the current background music, disposes it (a no-op for database clips) and clears the field
+    //Stops the current background music, disposes it (a no-op for pooled clips) and clears the field
     private void releaseBackgroundMusic() {
         if (backGroundMusic != null) {
-            backGroundMusic.setMusic(false); //Database clips are reused as effects
             backGroundMusic.setLoop(false);
             backGroundMusic.setPlaybackPosition(0);
             backGroundMusic.stopClip();
@@ -107,19 +111,18 @@ public class AudioManager {
     }
 
     // Plays the background music directly, overwriting existing music
-    public void playDefaultBackgroundMusicForALevel(AudioEnums audioType, boolean loop) {
+    public void playDefaultBackgroundMusicForALevel(MusicTrack track, boolean loop) {
         releaseBackgroundMusic();
 
-        backGroundMusic = audioDatabase.getAudioClip(audioType);
+        backGroundMusic = audioDatabase.getMusicClip(track);
         if (backGroundMusic != null) {
             if (DevTestSettings.devTestMuteMode) {
                 System.out.println("Played audio through AudioManager but MuteMode was ON");
                 backGroundMusic.muteAudioClip();
             }
             backGroundMusic.setLoop(loop);
-            backGroundMusic.setMusic(true);
             backGroundMusic.startClip();
-            this.currentSong = backGroundMusic.getAudioType();
+            this.currentSong = track;
         }
     }
 
@@ -149,11 +152,11 @@ public class AudioManager {
         }
     }
 
-    public AudioEnums getCurrentSong() {
+    public MusicTrack getCurrentSong() {
         return currentSong;
     }
 
-    public void setCurrentSong(AudioEnums currentSong) {
+    public void setCurrentSong(MusicTrack currentSong) {
         this.currentSong = currentSong;
     }
 
@@ -186,14 +189,13 @@ public class AudioManager {
 
     public void tryToDisposeBackgroundMusic() {
         if (backGroundMusic != null) {
-            backGroundMusic.setMusic(false);
             backGroundMusic.dispose();
             backGroundMusic = null;
         }
     }
 
     //True once the given song is the current background music and has played to its end
-    public boolean isBackgroundMusicFinished(AudioEnums song) {
+    public boolean isBackgroundMusicFinished(MusicTrack song) {
         return backGroundMusic != null && song.equals(currentSong) && backGroundMusic.isFinished();
     }
 
@@ -209,7 +211,10 @@ public class AudioManager {
                     synchronizePrediction();
                     lastSyncGameSeconds = GameState.getInstance().getGameSeconds();
                 }
-                return backGroundMusic.isFinished();
+                if (backGroundMusic.isFinished()) {
+                    return true;
+                }
+                return !backGroundMusic.isLoop() && isLevelMusicOverdue();
             } else {
                 return false; //might never be reached but safetynet should music fail to play
             }
@@ -234,6 +239,28 @@ public class AudioManager {
         }
 
         return false; // If none of the conditions are met, the track hasn't finished
+    }
+
+    //Safety net so a regular level can't hang when its song never reports its end or fails to load
+    private boolean isLevelMusicOverdue() {
+        double gameSeconds = GameState.getInstance().getGameSeconds();
+        if (predictedEndGameSeconds > 0 && gameSeconds > predictedEndGameSeconds + MUSIC_END_GRACE_SECONDS) {
+            LOG_printMusicOverdue(false);
+            return true;
+        }
+        if (backGroundMusic.hasFailedToLoad() && musicStartGameSeconds >= 0 && gameSeconds > musicStartGameSeconds + FALLBACK_LEVEL_SECONDS) {
+            LOG_printMusicOverdue(true);
+            return true;
+        }
+        return false;
+    }
+
+    private void LOG_printMusicOverdue(boolean failedToLoad) {
+        if (failedToLoad) {
+            System.out.println("Level music failed to load, ending the level after the fallback length");
+        } else {
+            System.out.println("Level music did not report its end, ending the level after its predicted end");
+        }
     }
 
     // Abstracted methods to handle the media players
@@ -330,10 +357,12 @@ public class AudioManager {
         if (this.musicMediaPlayer == MusicMediaPlayer.LocalFiles) {
             releaseBackgroundMusic();
 
-            CustomAudioClip clip = new CustomAudioClip(AudioEnums.CustomMusicFile); //create a new customaudioclip as the database does NOT preload these, loop defaults to false
-            clip.setMusic(true);
+            MusicTrack track = MusicTrack.getRandomLevelTrack();
+            CustomAudioClip clip = new CustomAudioClip(track, true); //create a new customaudioclip as the database does NOT preload these, loop defaults to false
+            backGroundMusic = clip; //set before starting, so a clip that failed to load is still tracked by the level-end safety net
+            currentSong = track;
+            musicStartGameSeconds = GameState.getInstance().getGameSeconds();
             clip.startClip(); //fire & forget
-            backGroundMusic = clip;
 
             lastSyncGameSeconds = GameState.getInstance().getGameSeconds() - 9; //manually force a resync after 1 sec through the isLevelMusicFinished() method
         } else if (this.musicMediaPlayer == MusicMediaPlayer.iTunesMacOS) {
@@ -431,7 +460,7 @@ public class AudioManager {
 
     public boolean bossIsBarking(FinalBossBarker bossBarker) {
         return audioDatabase.getAllActiveClips().stream()
-                .anyMatch(clip -> bossBarker.getAllBarkEnums().contains(clip.getAudioType()));
+                .anyMatch(clip -> clip.getAudioType() != null && bossBarker.getAllBarkEnums().contains(clip.getAudioType()));
     }
 
     public AlarakBarker getAlarakBarker() {

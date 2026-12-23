@@ -33,7 +33,7 @@ public class Guardian extends Enemy {
         this.attackSpeed = 3;
         this.detonateOnCollision = false;
         this.knockbackStrength = 8;
-        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.2f);
+        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.15f);
 
         this.chargingUpAttackAnimation.changeImagetype(ImageEnums.GuardianChargingAnimation);
         this.chargingUpAttackAnimation.cropAnimation();

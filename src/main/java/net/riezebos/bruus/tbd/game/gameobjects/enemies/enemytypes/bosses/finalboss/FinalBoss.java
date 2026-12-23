@@ -39,6 +39,7 @@ import net.riezebos.bruus.tbd.game.util.WithinVisualBoundariesCalculator;
 import net.riezebos.bruus.tbd.visualsandaudio.data.DataClass;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.AudioManager;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.AudioEnums;
+import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.MusicTrack;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.AnimationManager;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteAnimation;
@@ -68,9 +69,9 @@ public class FinalBoss extends Enemy {
     private float totalHitpointsMultiplier = 3f;
 
 
-    private AudioEnums firstPhaseAudioEnum = AudioEnums.FinalBossPhase1;
-    private AudioEnums secondPhaseAudioEnum = AudioEnums.FinalBossPhase2;
-    private AudioEnums thirdPhaseAudioEnum = AudioEnums.FinalBossPhase3;
+    private MusicTrack firstPhaseAudioEnum = MusicTrack.getFinalBossPhase(1);
+    private MusicTrack secondPhaseAudioEnum = MusicTrack.getFinalBossPhase(2);
+    private MusicTrack thirdPhaseAudioEnum = MusicTrack.getFinalBossPhase(3);
     private static FinalBossBarker bossBarker = new FinalBossBarker(); //static so attemptMockingBark can be called without a boss instance
     private FinalBossPeriodicMissileBarrage finalBossPeriodicMissileBarrage = new FinalBossPeriodicMissileBarrage();
     private FinalBossSpawnMine phase1FinalBossSpawnMine = new FinalBossSpawnMine();

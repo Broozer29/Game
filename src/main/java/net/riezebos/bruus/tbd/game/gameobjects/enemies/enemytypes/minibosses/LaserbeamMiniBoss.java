@@ -35,10 +35,10 @@ public class LaserbeamMiniBoss extends Enemy {
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 0, false);
         destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
-        this.destructionAnimation.setAnimationScale(3);
+        initBossDeathExplosions(destroyedExplosionfiguration);
         this.detonateOnCollision = false;
         this.knockbackStrength = 10;
-        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.5f);
+        this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.25f);
         this.attackSpeed = 0.025f;
 
         SpawnCoinsOnDeath goldOnDeathEffect = new SpawnCoinsOnDeath(25, 3,1.0f);
@@ -51,8 +51,6 @@ public class LaserbeamMiniBoss extends Enemy {
         if (this.movementConfiguration.getPathFinder() instanceof DestinationPathFinder) {
             allowedToFire = this.movementConfiguration.getCurrentPath().getWaypoints().isEmpty();
         }
-
-        allowedToFire = true;
 
         if(!isFiring && WithinVisualBoundariesCalculator.isWithinBoundaries(this) && allowedToFire){
             //init the laserbeams and fire
