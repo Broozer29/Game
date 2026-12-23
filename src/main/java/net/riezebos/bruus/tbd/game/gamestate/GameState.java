@@ -70,7 +70,7 @@ public class GameState {
     private int testingVariableBonus = 0;
 
     public void updateDifficultyCoefficient() {
-        float playerFactor = 1 + (PlayerManager.getInstance().getPlayerCount() - 1) * 0.15f; //15% extra for each player
+        float playerFactor = 1 + (PlayerManager.getInstance().getPlayerCount() - 1) * 0.05f; //5% extra for each player
         float baseTimeFactor = 0.0826f; // Base factor for time, at LevelManager difficulty 2
         float maxTimeFactor = 0.1375f;   // Maximum time factor for LevelManager difficulty 6
         float stageFactor = (float) Math.pow(1.08, stagesCompleted); // Exponential growth for each stage completed
