@@ -36,7 +36,7 @@ Items, boons, the shop, rerolls and prices.
   - Electro Shredding does not boost the drones' Electroshred
   - Firefighter's class settings reset the new 2.35 ignite duration to 1.75
   - Barrier Backfire gives 30% on the first copy instead of 25%; "(+400%)" leaves the text
-  - Blizzard Barrier's 1% check must use max shield × the overload modifier, in both places
+  - Plasma Barrier (was Blizzard Barrier): its 1% check must use max shield × the overload modifier, in both places
   - Shop freeze frosts and thaws locked and bought slots
   - Texts: Recycler shows 8% for 7.5%, Bombastic Barrier reads Electric Destabilizer's stun time, Barrier Booster says "Inceases"
   - Bruus answered every question (2026-10-14); Plan unit `game-release-bug-sweep`

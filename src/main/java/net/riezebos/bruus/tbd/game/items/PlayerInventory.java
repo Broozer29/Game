@@ -147,8 +147,8 @@ public class PlayerInventory {
                 return new WisdomBall();
             case LeechingLasers:
                 return new LeechingLasers();
-            case BlizzardBarrier:
-                return new BlizzardBarrier();
+            case PlasmaBarrier:
+                return new PlasmaBarrier();
             case Placeholder:
                 return new Placeholder();
             case CashInfusion:

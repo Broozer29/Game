@@ -1,24 +1,26 @@
 package net.riezebos.bruus.tbd.game.items.items;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttack;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.PlasmaShot;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
-public class BlizzardBarrier extends Item {
-    private static float targetDamagePercentage = 400;
+public class PlasmaBarrier extends Item {
     public static float hitPointRequirement = 0.01f;
-    public static float damageModifier = (float) (
-            (targetDamagePercentage / 100f)
-                    * SpecialAttack.defaultInternalTickCooldown
-    );
+    public static float stormDamageMultiplier = 0f; // set to 0 since the plasmaDamageIncrease is added on top of it, so 1 stack deals 400% dmg
+    public static float plasmaDamageIncrease = 4f; //All Plasma damage per stack, see PlasmaShot.getPlasmaDamageBonus()
 
-    public BlizzardBarrier() {
-        super(ItemEnums.BlizzardBarrier, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
+    public PlasmaBarrier() {
+        super(ItemEnums.PlasmaBarrier, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Captain, PlayerClass.Carrier);
     }
 
+
+    //What the storm deals per second at full shields, as a multiple of the base damage: its base (100%) plus the Plasma damage bonus
+    public static float getStormDamageMultiplier() {
+        return stormDamageMultiplier + PlasmaShot.getPlasmaDamageBonus();
+    }
 
     @Override
     public void increaseQuantityOfItem(int amount) {

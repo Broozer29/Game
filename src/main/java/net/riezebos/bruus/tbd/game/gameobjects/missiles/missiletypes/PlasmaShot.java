@@ -9,6 +9,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
+import net.riezebos.bruus.tbd.game.items.items.PlasmaBarrier;
 import net.riezebos.bruus.tbd.game.items.items.captain.PlasmaCoatedBullets;
 import net.riezebos.bruus.tbd.game.items.items.captain.PlasmaLauncher;
 import net.riezebos.bruus.tbd.game.items.items.captain.UpgradeOverload;
@@ -26,12 +27,13 @@ public class PlasmaShot extends GenericMissile {
         super(spriteConfiguration, missileConfiguration, movementConfiguration);
     }
 
-    //All Plasma damage (Plasma Shots and the Plasma Coated Bullets burn) gains this on top of its base damage:
-    //every stack of PlasmaLauncher, UpgradeOverload and PlasmaCoatedBullets adds its plasmaDamageIncrease (100%)
+    //All Plasma damage (Plasma Shots, the Plasma Coated Bullets burn and the Plasma Barrier storm) gains this on top of its base damage:
+    //every stack of PlasmaLauncher, UpgradeOverload, PlasmaCoatedBullets and PlasmaBarrier adds its plasmaDamageIncrease
     public static float getPlasmaDamageBonus() {
         return PlasmaLauncher.plasmaDamageIncrease * getQuantity(ItemEnums.PlasmaLauncher)
                 + UpgradeOverload.plasmaDamageIncrease * getQuantity(ItemEnums.UpgradeOverload)
-                + PlasmaCoatedBullets.plasmaDamageIncrease * getQuantity(ItemEnums.PlasmaCoatedBullets);
+                + PlasmaCoatedBullets.plasmaDamageIncrease * getQuantity(ItemEnums.PlasmaCoatedBullets)
+                + PlasmaBarrier.plasmaDamageIncrease * getQuantity(ItemEnums.PlasmaBarrier);
     }
 
     //What a Plasma Shot deals as a multiple of the base damage of whoever fires it: its base (100%) plus the Plasma damage bonus
@@ -44,6 +46,7 @@ public class PlasmaShot extends GenericMissile {
         return item != null ? item.getQuantity() : 0;
     }
 
+    //todo baseDamage moet vervangen worden met spaceship.getDamage(), scaling is nu nog niet consistent
     //Fires a Plasma Shot from the origin (the spaceship or a drone) towards the target, dealing baseDamage * getDamageMultiplier()
     public static PlasmaShot createPlasmaShot(GameObject origin, GameObject target, float baseDamage) {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();

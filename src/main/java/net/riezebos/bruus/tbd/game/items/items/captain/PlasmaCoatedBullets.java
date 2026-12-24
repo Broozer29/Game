@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items.items.captain;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.PlasmaShot;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
@@ -37,25 +36,34 @@ public class PlasmaCoatedBullets extends Item {
             return; //target is already dead
         }
 
-        if(applier.getOwnerOrCreator() != null && applier.getOwnerOrCreator() instanceof SpaceShip) {
-            SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-            spriteConfiguration.setxCoordinate(target.getXCoordinate());
-            spriteConfiguration.setyCoordinate(target.getYCoordinate());
-            spriteConfiguration.setScale(1);
-            spriteConfiguration.setImageType(ImageEnums.PlasmaCoatedDebuff);
-
-            SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, true);
-            SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
-
-            //DamageOverTime deals its damage once per game tick, so the total is spread over the ticks in the burn
-            float totalDamage = PlayerStats.getInstance().getBaseDamage() * (burnDamage + PlasmaShot.getPlasmaDamageBonus());
-            double ticksInBurn = duration * 1000 / GameState.getInstance().getDELAY();
-            DamageOverTime burningEffect = new DamageOverTime((float) (totalDamage / ticksInBurn), duration, spriteAnimation, EffectIdentifiers.PlasmaCoatedBulletsBurning);
-            if (burningEffect.getAnimations().get(0) != null) {
-                burningEffect.getAnimations().get(0).setCenterCoordinates(target.getCenterXCoordinate(), target.getCenterYCoordinate());
-            }
-            target.addEffect(burningEffect);
+        if(applier.getOwnerOrCreator() != null && applier.getOwnerOrCreator() instanceof SpaceShip spaceship) {
+            applyPlasmaBurn(spaceship, target);
         }
+    }
+
+    //The Plasma burn, shared with Plasma Barrier. Both use the same identifier, so they refresh the same burn instead of stacking
+    public static void applyPlasmaBurn(SpaceShip spaceship, GameObject target) {
+        if(!target.isVisible() || target.getCurrentHitpoints() <= 0){
+            return; //target is already dead
+        }
+
+        SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
+        spriteConfiguration.setxCoordinate(target.getXCoordinate());
+        spriteConfiguration.setyCoordinate(target.getYCoordinate());
+        spriteConfiguration.setScale(1);
+        spriteConfiguration.setImageType(ImageEnums.PlasmaCoatedDebuff);
+
+        SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, true);
+        SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
+
+        //DamageOverTime deals its damage once per game tick, so the total is spread over the ticks in the burn
+        float totalDamage = spaceship.getDamage() * (burnDamage + PlasmaShot.getPlasmaDamageBonus());
+        double ticksInBurn = duration * 1000 / GameState.getInstance().getDELAY();
+        DamageOverTime burningEffect = new DamageOverTime((float) (totalDamage / ticksInBurn), duration, spriteAnimation, EffectIdentifiers.PlasmaCoatedBulletsBurning);
+        if (burningEffect.getAnimations().get(0) != null) {
+            burningEffect.getAnimations().get(0).setCenterCoordinates(target.getCenterXCoordinate(), target.getCenterYCoordinate());
+        }
+        target.addEffect(burningEffect);
     }
 
 

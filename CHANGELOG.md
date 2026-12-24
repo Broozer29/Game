@@ -5,6 +5,8 @@ All notable changes on the `Nelis` branch.
 ## 2026-12-24
 
 ### Changed
+- Blizzard Barrier (legendary) is renamed to Plasma Barrier. Its storm now also applies the Plasma Coated Bullets burn to every enemy it damages, with the same damage and the same effect identifier, so the two refresh one burn instead of stacking. Saves that still name Blizzard Barrier load it as Plasma Barrier.
+- Plasma Barrier's storm now deals Plasma damage like the other Plasma items: base damage × (100% + the Plasma damage bonus) per second at full shields, still scaled by how full the shields are. Each Plasma Barrier stack increases all Plasma damage by 400%, instead of adding 400% storm damage per stack.
 - Placeholder (relic) is reworked and now Captain-only. Using Electroshred places a stationary drone at the ship (at most 4, each lasting 12.5 seconds); a drone that is full does not block Electroshred. Drones no longer shoot: each one locks on to the nearest enemy in range, and every time the Captain fires, the ship fires an extra regular missile at each locked-on enemy. These missiles use the player's damage and item effects, skip the attack cooldown and do not trigger Side Cannons. Drones no longer spawn on kills. The lock-on marker is a placeholder (`Explosion5`).
 
 ## 2026-12-23

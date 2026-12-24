@@ -3,7 +3,6 @@ package net.riezebos.bruus.tbd.game.items;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossArbiter;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossScout;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossShuttle;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttack;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.interactable.BioMassOrb;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
@@ -122,15 +121,14 @@ Legendary: Violent Restitution
             case ExplosiveGreed -> {
                 return "Coins now explode on pickup for " + Math.round(ExplosiveGreed.baseDamageModifier * 100) + "% damage. Damage is increased by " + Math.round(ExplosiveGreed.damageModifierPerCoinPickup * 100) + "% (+" + Math.round(ExplosiveGreed.damageModifierPerCoinPickup * 100) + "%) for every coin you have picked up since acquiring this item.";
             } //legendary
-            case BlizzardBarrier -> {
-                double value = BlizzardBarrier.damageModifier
-                        * (1.0 / SpecialAttack.defaultInternalTickCooldown)
-                        * 100.0;
+            case PlasmaBarrier -> {
                 return "Whilst your shields are above "
-                        + Math.round(BlizzardBarrier.hitPointRequirement * 100)
-                        + "% health, they generate a storm of ice dealing up to "
-                        + Math.round(value) + "% (+" + Math.round(value)
-                        + "%) damage per second based on the current hitpoints of your shield.";
+                        + Math.round(PlasmaBarrier.hitPointRequirement * 100)
+                        + "% health, they generate a plasma storm dealing up to "
+                        + Math.round(PlasmaBarrier.plasmaDamageIncrease * 100)
+                        + "% Plasma damage per second based on the current hitpoints of your shield and applying a coat of Plasma dealing "
+                        + Math.round(PlasmaCoatedBullets.burnDamage * 100) + "% Plasma damage over " + PlasmaCoatedBullets.duration + " seconds. Increases all Plasma damage by "
+                        + Math.round(PlasmaBarrier.plasmaDamageIncrease * 100) + "% (+" + Math.round(PlasmaBarrier.plasmaDamageIncrease * 100) + "%).";
             } //legendary
 
             //4
@@ -217,7 +215,7 @@ Legendary: Violent Restitution
             case ElectricSupercharger -> {
                 return "Your Electro Shred area of effect is improved and deals +" +
                         Math.round(ElectricSupercharger.buffAmount * 100) +
-                        "% damage. Your Electro Shred gains " + Math.round(ElectricSupercharger.bonusSizeMultiplier * 100) + "% size.";
+                        "% (+" + Math.round(ElectricSupercharger.buffAmount * 100) + "%) damage. Your Electro Shred is " + Math.round(ElectricSupercharger.bonusSizeMultiplier * 100) + "% (+" + Math.round(ElectricSupercharger.bonusSizeMultiplier * 100) + "%) larger in size.";
             } //legendary
             case ExplosiveLaserbeams -> {
                 return "Your missiles cause an explosion when striking enemies dealing " + Math.round(ExplosiveLaserbeams.damageModifier * 100) + "% additional damage.";

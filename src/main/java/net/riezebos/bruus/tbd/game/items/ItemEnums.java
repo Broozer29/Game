@@ -1,5 +1,6 @@
 package net.riezebos.bruus.tbd.game.items;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import net.riezebos.bruus.tbd.game.items.enums.ItemCategoryEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemRarityEnums;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
@@ -30,8 +31,8 @@ public enum ItemEnums {
     BombasticBarrier(ItemRarityEnums.Rare, ImageEnums.BombasticBarrier, "Bombastic Barrier", false, ItemCategoryEnums.Defensive),
     BarrierBooster(ItemRarityEnums.Common, ImageEnums.Starcraft2_BatteryUpgrade, "Barrier Booster", true, ItemCategoryEnums.Defensive),
     BarrierBackfire(ItemRarityEnums.Legendary, ImageEnums.BarrierBackfire, "Barrier Backfire", true, ItemCategoryEnums.Defensive),
-    //todo refactor: PlasmaBarrier: hergebruik de storm, maar apply nu ook PlasmaCoatedBullets plasma DoT effect effect on-hit
-    BlizzardBarrier(ItemRarityEnums.Legendary, ImageEnums.CalmInChaos, "Blizzard Barrier", true, ItemCategoryEnums.Offensive),
+    @JsonAlias("BlizzardBarrier") //Its old name, so saves from before the rename still load
+    PlasmaBarrier(ItemRarityEnums.Legendary, ImageEnums.CalmInChaos, "Plasma Barrier", true, ItemCategoryEnums.Offensive),
 
     //Relics 2.0
     //generic relics

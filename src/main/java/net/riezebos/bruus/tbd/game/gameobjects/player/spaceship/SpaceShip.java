@@ -9,7 +9,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.DroneTypes;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossUtils;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.MissileManager;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.CalmInChaosStorm;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.PlasmaBarrierStorm;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttack;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
@@ -32,8 +32,8 @@ import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageOverTime;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.PassiveHealthRegeneration;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
-import net.riezebos.bruus.tbd.game.items.items.BlizzardBarrier;
 import net.riezebos.bruus.tbd.game.items.items.BombasticBarrier;
+import net.riezebos.bruus.tbd.game.items.items.PlasmaBarrier;
 import net.riezebos.bruus.tbd.game.items.items.carrier.KineticDynamo;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.Consume;
 import net.riezebos.bruus.tbd.game.level.LevelManager;
@@ -446,11 +446,11 @@ public class SpaceShip extends GameObject {
     }
 
     private void updateItemEffects() {
-        BlizzardBarrier blizzardBarrier = (BlizzardBarrier) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.BlizzardBarrier);
-        if (blizzardBarrier != null) {
-            if (currentShieldPoints >= (getTotalMaxShieldPoints() * BlizzardBarrier.hitPointRequirement) && !MissileManager.getInstance().getSpecialAttacks().contains(calmInChaosStorm)) {
+        PlasmaBarrier plasmaBarrier = (PlasmaBarrier) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.PlasmaBarrier);
+        if (plasmaBarrier != null) {
+            if (currentShieldPoints >= (getTotalMaxShieldPoints() * PlasmaBarrier.hitPointRequirement) && !MissileManager.getInstance().getSpecialAttacks().contains(calmInChaosStorm)) {
                 if (calmInChaosStorm == null) {
-                    calmInChaosStorm = CalmInChaosStorm.createEffect(this);
+                    calmInChaosStorm = PlasmaBarrierStorm.createEffect(this);
                 }
                 this.objectsFollowingThis.add(calmInChaosStorm);
                 this.playerFollowingSpecialAttacks.add(calmInChaosStorm);
