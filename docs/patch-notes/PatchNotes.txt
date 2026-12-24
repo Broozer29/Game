@@ -10,7 +10,7 @@ Een aantal items (inclusief relics) hebben een rework gekregen, dit waren items 
 Een GUI scaling fix, het probleem dat spelen op TV's of beamers de resolutie verkleind en het spel claustrofobisch maakt zou nu gefixt moeten zijn. Spelen op TV/beamer moet nu vergelijkbaar zijn met een normaal beeldscherm.
 Performance improvements van Niels toegevoegd.
 Enemy scaling en movement speed scaling iets teruggebracht, zou voornamelijk merkbaar moeten zijn des te meer spelers er zijn, minder merkbaar voor single player.
-Een lading aan item changes (buffs/nerfs/reworks)
+Een lading aan item changes (buffs/nerfs/reworks) en wat willekeurige bug fixes
 
 General:
 - Spotify integration:
@@ -75,13 +75,19 @@ Items:
               (NEW): Electroshred now stuns non-boss enemies for 2 seconds. Preventing them from moving and attacking. Enemies that die whilst frozen create a Frost Explosion dealing 100% damage that again freezes enemies for 2 seconds.
 - Plasma Launcher (Captain Rare):
     - Reworked: (OLD) Your missiles have a 10% chance to fire a piercing Plasma Missile dealing 250% (+250%) damage.
-                (NEW) Your missiles have a 10% chance to fire a piercing Plasma Shot dealing 100% damage. Increases all Plasma damage by 100% (+100%)
+                (NEW) Your missiles have a 10% chance to fire a piercing Plasma Shot dealing 100% Plasma damage. Increases all Plasma damage by 250% (+250%)
 - Upgrade Overload (Captain Rare):
     - Reworked: (OLD) Your drones deal 15% (+15%) increased damage.
-                (NEW) After your drones hit an enemy, they have a 10% chance to fire a piercing Plasma Shot dealing 100% damage. Increases all Plasma damage by 100% (+100%)
+                (NEW) After your drones hit an enemy, they have a 10% chance to fire a piercing Plasma Shot dealing 100% Plasma damage. Increases all Plasma damage by 250% (+250%)
 - Plasma Bullets (Captain/Carrier Rare):
     - Reworked: (OLD) Your attacks apply damage over time. Enemies take 400% (+400%) damage over 2.0 seconds.
-                (NEW) Your attacks apply a coat of Plasma dealing 100% Plasma damage over 2 seconds. Increases all Plasma damage by 100% (+100%)
+                (NEW) Your attacks apply a burning coat of Plasma dealing 100% Plasma damage over 2 seconds. Increases all Plasma damage by 100% (+100%)
+- Barrier Booster:
+    - Reworked: (OLD) Increases your maximum shield hitpoints by 20%.
+                (NEW) Increases your maximum shield hitpoints by 10% and shield regeneration rate by 25%.
+- Placeholder (Captain Relic):
+    - Reworked: (OLD) Killing an enemy spawns a temporary stationary drone dealing 4.0 damage per second. Drone upgrades are twice as effective on Placeholder drones. Maximum of 8 drones can be spawned at once.
+                (NEW) Using Electroshred places a stationary drone that locks on to the nearest enemy. Every time you fire, you fire an additional missile at each locked-on enemy. Drones last 12,5 seconds. Maximum of 4 drones at once.
 - Upgrade: Overload, Upgrade: Precision, Upgrade: Speed (Captain):
     - Now only appear in the shop once you own Guardian Drone
 - Upgrade: Speed (Captain rare):
@@ -111,10 +117,3 @@ Bosses:
 
 Soundtracks:
 - New death music
-
-Bug fixes:
-- Maximum health and shield items:
-    - Now apply correctly at the start of a level. Healing no longer stops at your base maximum health when you have bonus maximum health
-- Damage reduction:
-    - Effects that reduce the damage you take now actually reduce it (oops lmao)
-

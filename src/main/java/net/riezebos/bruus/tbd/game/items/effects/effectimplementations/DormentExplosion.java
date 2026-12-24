@@ -49,7 +49,7 @@ public class DormentExplosion implements EffectInterface {
 
     private List<EffectInterface> additionalEffects = new ArrayList<>();
 
-    public DormentExplosion (float damage, ImageEnums explosionType, DormentExplosionActivationMethods activationMethod, boolean boxCollision
+    public DormentExplosion(float damage, ImageEnums explosionType, DormentExplosionActivationMethods activationMethod, boolean boxCollision
             , EffectIdentifiers effectIdentifier, float delayBeforeExplosion, EffectActivationTypes activationType, boolean allowedToApplyOnHitEffects, GameObject ownerOrCreator) {
         this.damage = damage;
         this.boxCollision = boxCollision;
@@ -64,14 +64,14 @@ public class DormentExplosion implements EffectInterface {
         this.ownerOrCreator = ownerOrCreator;
     }
 
-    public void addAdditionalEffects (EffectInterface effect) {
+    public void addAdditionalEffects(EffectInterface effect) {
         if (!additionalEffects.contains(effect)) {
             additionalEffects.add(effect);
         }
     }
 
     @Override
-    public void activateEffect (GameObject gameObject) {
+    public void activateEffect(GameObject gameObject) {
         if (!activated) {
             switch (activationMethod) {
                 case OnDeath -> {
@@ -90,12 +90,12 @@ public class DormentExplosion implements EffectInterface {
         }
     }
 
-    private boolean hasRequiredEffect (GameObject gameObject) {
+    private boolean hasRequiredEffect(GameObject gameObject) {
         return requiredEffectIdentifier == null || gameObject.hasEffect(requiredEffectIdentifier);
     }
 
-    private void activateDormantExplosion (GameObject gameObject) {
-        if(this.isSpecialAttack()){
+    private void activateDormantExplosion(GameObject gameObject) {
+        if (this.isSpecialAttack()) {
             createSpecialAttack(gameObject);
             return; //We dont want an explosion but a special attack
         }
@@ -107,7 +107,7 @@ public class DormentExplosion implements EffectInterface {
         spriteConfiguration.setScale(1);
         spriteConfiguration.setImageType(imageType);
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, getFrameDelayByExplosionType(), false);
-        ExplosionConfiguration explosionConfiguration = new ExplosionConfiguration(true, damage,  allowedToApplyOnHitEffects);
+        ExplosionConfiguration explosionConfiguration = new ExplosionConfiguration(true, damage, allowedToApplyOnHitEffects);
 
         Explosion explosion = new Explosion(spriteAnimationConfiguration, explosionConfiguration);
         handleSpecialAttack(explosion);
@@ -147,11 +147,11 @@ public class DormentExplosion implements EffectInterface {
 
     }
 
-    private boolean isSpecialAttack(){
+    private boolean isSpecialAttack() {
         return this.effectIdentifier.equals(EffectIdentifiers.FlameDetonationDormentExplosion);
     }
 
-    private void createSpecialAttack(GameObject gameObject){
+    private void createSpecialAttack(GameObject gameObject) {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
         spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
@@ -168,14 +168,16 @@ public class DormentExplosion implements EffectInterface {
         MissileManager.getInstance().addSpecialAttack(lingeringFlame);
     }
 
-    private int getFrameDelayByExplosionType () {
+    private int getFrameDelayByExplosionType() {
         if (imageType.equals(ImageEnums.GasolineExplosion)) {
             return 0;
+        } else if (imageType.equals(ImageEnums.BlueExplosion)) {
+            return 1;
         } else return 2;
     }
 
-    private void handleSpecialAttack (GameObject specialAttackOrExplosion) {
-        switch(specialAttackOrExplosion.getImageEnum()){
+    private void handleSpecialAttack(GameObject specialAttackOrExplosion) {
+        switch (specialAttackOrExplosion.getImageEnum()) {
             case GasolineExplosion:
                 specialAttackOrExplosion.setScale(1.15f);
                 break;
@@ -188,7 +190,7 @@ public class DormentExplosion implements EffectInterface {
     }
 
     @Override
-    public boolean shouldBeRemoved (GameObject gameObject) {
+    public boolean shouldBeRemoved(GameObject gameObject) {
         return activated;
     }
 
@@ -198,22 +200,22 @@ public class DormentExplosion implements EffectInterface {
     }
 
     @Override
-    public EffectActivationTypes getEffectTypesEnums () {
+    public EffectActivationTypes getEffectTypesEnums() {
         return activationTypes;
     }
 
     @Override
-    public void resetDuration () {
+    public void resetDuration() {
         //Does nothing for dorment explosion
     }
 
     @Override
-    public void increaseEffectStrength (GameObject gameObject) {
+    public void increaseEffectStrength(GameObject gameObject) {
         //Does nothing for dorment explosion (but can be implemented later? Poggers)
     }
 
     @Override
-    public EffectInterface copy () {
+    public EffectInterface copy() {
         DormentExplosion copiedEffect = new DormentExplosion(damage, imageType, activationMethod, boxCollision, effectIdentifier, delayBeforeExplosion, activationTypes, allowedToApplyOnHitEffects, ownerOrCreator);
         copiedEffect.burningDamage = this.burningDamage;
         copiedEffect.burningDuration = this.burningDuration;
@@ -222,47 +224,47 @@ public class DormentExplosion implements EffectInterface {
         return copiedEffect;
     }
 
-    public float getDamage () {
+    public float getDamage() {
         return damage;
     }
 
-    public void setDamage (float damage) {
+    public void setDamage(float damage) {
         this.damage = damage;
     }
 
 
-    public void setBurningDamage (float burningDamage) {
+    public void setBurningDamage(float burningDamage) {
         this.burningDamage = burningDamage;
     }
 
-    public boolean isBoxCollision () {
+    public boolean isBoxCollision() {
         return boxCollision;
     }
 
-    public void setBoxCollision (boolean boxCollision) {
+    public void setBoxCollision(boolean boxCollision) {
         this.boxCollision = boxCollision;
     }
 
 
-    public void setBurningDuration (float burningDuration) {
+    public void setBurningDuration(float burningDuration) {
         this.burningDuration = burningDuration;
     }
 
     @Override
-    public EffectIdentifiers getEffectIdentifier () {
+    public EffectIdentifiers getEffectIdentifier() {
         return effectIdentifier;
     }
 
-    public void setRequiredEffectIdentifier (EffectIdentifiers requiredEffectIdentifier) {
+    public void setRequiredEffectIdentifier(EffectIdentifiers requiredEffectIdentifier) {
         this.requiredEffectIdentifier = requiredEffectIdentifier;
     }
 
-    public void setAudioEnums (AudioEnums audioEnums) {
+    public void setAudioEnums(AudioEnums audioEnums) {
         this.audioEnums = audioEnums;
     }
 
     @Override
-    public void removeEffect (GameObject gameObject) {
+    public void removeEffect(GameObject gameObject) {
 
     }
 }

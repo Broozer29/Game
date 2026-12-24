@@ -193,7 +193,7 @@ public class FriendlyCreator {
         spriteConfiguration.setScale(1);
         spriteConfiguration.setImageType(ImageEnums.SpaceStationAlly);
 
-        FriendlyObjectConfiguration friendlyObjectConfiguration = new FriendlyObjectConfiguration(FriendlyObjectEnums.SpaceStation, PlaceholderDrone.getStationAttackInterval(owner), false);
+        FriendlyObjectConfiguration friendlyObjectConfiguration = new FriendlyObjectConfiguration(FriendlyObjectEnums.SpaceStation, 0, false); //Placeholder drones don't attack themselves, see CaptainPrimaryGun
         MovementConfiguration movementConfiguration = new MovementConfiguration();
         movementConfiguration.setPathFinder(new RegularPathFinder());
         movementConfiguration.setMovementSpeed(0.1f);

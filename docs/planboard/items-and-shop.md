@@ -34,7 +34,6 @@ Items, boons, the shop, rerolls and prices.
   - Upgrade: Speed makes drones fire slower; the space station ignores drone speed entirely
   - Upgrade: Precision never runs; Upgrade: Overload adds 0.15 flat damage instead of +15%
   - Electro Shredding does not boost the drones' Electroshred
-  - Placeholder: upgrades should count double (1 + 2 × bonus) for damage and fire rate; its text says 10.0 DPS
   - Firefighter's class settings reset the new 2.35 ignite duration to 1.75
   - Barrier Backfire gives 30% on the first copy instead of 25%; "(+400%)" leaves the text
   - Blizzard Barrier's 1% check must use max shield × the overload modifier, in both places

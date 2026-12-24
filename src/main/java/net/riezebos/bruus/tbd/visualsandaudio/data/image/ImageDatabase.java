@@ -67,6 +67,7 @@ public class ImageDatabase {
     private List<BufferedImage> callForHelp = new ArrayList<>();
     private List<BufferedImage> rotatingBoxes = new ArrayList<>();
     private List<BufferedImage> explosion3 = new ArrayList<>();
+    private List<BufferedImage> lockedOn = new ArrayList<>();
     private List<BufferedImage> explosion5 = new ArrayList<>();
     private List<BufferedImage> blueExplosion = new ArrayList<>();
     private List<BufferedImage> mothershipdroneMissile = new ArrayList<>();
@@ -1920,6 +1921,8 @@ public class ImageDatabase {
                 return reverseHealing;
             case HealingOrb:
                 return healingOrb;
+            case LockedOn:
+                return this.lockedOn;
             case Explosion3:
                 return this.explosion3;
             case Explosion5:
@@ -2686,6 +2689,12 @@ public class ImageDatabase {
             String sourceString = String.format("/images/gif/PNGtoGIF/Explosion 3/%d.png", i);
             BufferedImage image = imgLoader.getSpritesheetImageFromStream(getClass().getResourceAsStream(sourceString));
             explosion3.add(image);
+        }
+
+        for (int i = 1; i < 13; i++) {
+            String sourceString = String.format("/images/gif/PNGtoGIF/LockedOn/%d.png", i);
+            BufferedImage image = imgLoader.getSpritesheetImageFromStream(getClass().getResourceAsStream(sourceString));
+            lockedOn.add(image);
         }
 
 

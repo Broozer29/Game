@@ -18,8 +18,6 @@ import java.util.Map;
 
 public class PlayerStats {
 
-    private static PlayerStats instance = new PlayerStats();
-
     private PlayerStats() {
         initDefaultSettings();
     }
@@ -120,6 +118,7 @@ public class PlayerStats {
     private int relicChanceModifier = 0;
     private float flatDamageReduction = 0;
 
+    private static PlayerStats instance = new PlayerStats();
     public void setPlayerClass(PlayerClass playerClass) {
         this.playerClass = playerClass;
         if (playerClass.equals(PlayerClass.Captain)) {

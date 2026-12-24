@@ -8,7 +8,8 @@ import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
 public class BarrierBooster extends Item {
-    public static float modifierBonus = 0.2f;
+    public static float shieldHitpointsModifier = 0.1f;
+    public static float shieldRegenModifier = 0.25f;
 
     public BarrierBooster() {
         super(ItemEnums.BarrierBooster, 1, ItemApplicationEnum.ApplyOnSpaceShipCreation, PlayerClass.Captain, PlayerClass.FireFighter, PlayerClass.Carrier);
@@ -17,7 +18,8 @@ public class BarrierBooster extends Item {
     @Override
     public void applyEffectToObject(GameObject gameObject) {
         if (gameObject instanceof SpaceShip spaceShip) {
-            spaceShip.setMaxShieldPoints(spaceShip.getMaxShieldPoints() * (1 + modifierBonus * quantity * GlassCannon.getGlassCannonModifier()));
+            spaceShip.setMaxShieldPoints(spaceShip.getMaxShieldPoints() * (1 + shieldHitpointsModifier * quantity * GlassCannon.getGlassCannonModifier()));
+            spaceShip.modifyShieldRegenModifier(shieldRegenModifier * quantity);
         }
     }
 

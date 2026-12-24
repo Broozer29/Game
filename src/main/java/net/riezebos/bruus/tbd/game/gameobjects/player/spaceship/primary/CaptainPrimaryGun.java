@@ -1,5 +1,8 @@
 package net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.primary;
 
+import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
+import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
+import net.riezebos.bruus.tbd.game.gameobjects.friendlies.PlaceholderDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.MissileConfiguration;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.MissileCreator;
@@ -38,6 +41,39 @@ public class CaptainPrimaryGun extends PrimaryPlayerGun {
         if (attackOffCooldown(owner)) {
             fireGenericBehaviour(owner);
             handleRegularMissile(xCoordinate, yCoordinate, playerAttackType, owner);
+            firePlaceholderDroneMissiles(playerAttackType, owner);
+        }
+    }
+
+    //Every Placeholder drone with a target makes the spaceship fire one extra regular missile at that target.
+    //These shots don't use the attack cooldown and don't trigger SideCannons, those are only for the player's own shot.
+    private void firePlaceholderDroneMissiles(PlayerPrimaryAttackTypes playerAttackType, SpaceShip owner) {
+        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.Placeholder) == null) {
+            return;
+        }
+
+        for (PlaceholderDrone drone : FriendlyManager.getInstance().getFriendlyStations()) {
+            if (!drone.isVisible() || drone.getOwnerOrCreator() != owner) {
+                continue;
+            }
+
+            GameObject target = drone.getTarget();
+            if (target == null) {
+                continue;
+            }
+
+            Missile missile = createBaseMissile(owner.getCenterXCoordinate(), owner.getCenterYCoordinate(), playerStats.getPlayerMissileImage(), 1,
+                    new StraightLinePathFinder(), playerAttackType.getCorrespondingMissileEnum(), owner);
+            missile.getMovementConfiguration().setMovementSpeed(12f);
+            missile.setOwnerOrCreator(owner);
+            missile.setCenterCoordinates(owner.getCenterXCoordinate(), owner.getCenterYCoordinate());
+            missile.resetMovementPath();
+            Point destination = new Point(target.getCenterXCoordinate() - missile.getWidth() / 2, target.getCenterYCoordinate() - missile.getHeight() / 2);
+            missile.getMovementConfiguration().setDestination(destination);
+            missile.rotateObjectTowardsDestination(true);
+            missile.setAllowedVisualsToRotate(false); //Prevent it from being rotated again by the SpriteMover
+            missile.setCanBounce(true);
+            this.missileManager.addExistingMissile(missile);
         }
     }
 

@@ -24,7 +24,7 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.Sprit
 public class ElectricDestabilizer extends Item {
     public static float duration = 2;
     public static float explosionDamageMultiplier = 1f; //Multiplier of the players base damage
-    public static float explosionScale = 1f;
+    public static float explosionScale = 0.65f;
 
     public ElectricDestabilizer () {
         super(ItemEnums.ElectricDestabilizer, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Captain);

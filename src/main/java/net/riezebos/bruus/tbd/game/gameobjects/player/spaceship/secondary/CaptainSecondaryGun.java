@@ -9,6 +9,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SecondaryPlayerG
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
+import net.riezebos.bruus.tbd.game.items.items.Placeholder;
 import net.riezebos.bruus.tbd.game.items.items.captain.AnionInverter;
 import net.riezebos.bruus.tbd.game.items.items.captain.ElectricSupercharger;
 import net.riezebos.bruus.tbd.game.items.items.captain.ElectroShredding;
@@ -26,6 +27,11 @@ public class CaptainSecondaryGun extends SecondaryPlayerGun {
         if (attackOffCooldown(owner)) {
             fireElectroShred(xCoordinate, yCoordinate, owner);
             spendCharge(owner);
+
+            Placeholder placeholder = (Placeholder) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.Placeholder);
+            if (placeholder != null) {
+                placeholder.deployDrone(owner);
+            }
         }
 
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ElectricSupercharger) != null) {

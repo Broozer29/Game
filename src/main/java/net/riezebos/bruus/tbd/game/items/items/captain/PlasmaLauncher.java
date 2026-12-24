@@ -15,7 +15,7 @@ public class PlasmaLauncher extends Item {
 
     public static float procChance = 0.1f;
     public static float damageMultiplier = 1f; //Base damage of a Plasma Shot, see PlasmaShot.getDamageMultiplier()
-    public static float plasmaDamageIncrease = 1f; //All Plasma damage per stack, see PlasmaShot.getPlasmaDamageBonus()
+    public static float plasmaDamageIncrease = 2.5f; //All Plasma damage per stack, see PlasmaShot.getPlasmaDamageBonus()
     private Random rand;
 
     public PlasmaLauncher() {

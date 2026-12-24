@@ -3,8 +3,6 @@ package net.riezebos.bruus.tbd.game.gameobjects.enemies;
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enums.EnemyCategory;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enums.EnemyEnums;
-import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyCreator;
-import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.MissileManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
@@ -12,11 +10,8 @@ import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameMode;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.gamestate.GameStatsTracker;
-import net.riezebos.bruus.tbd.game.items.ItemEnums;
-import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
-import net.riezebos.bruus.tbd.game.items.items.Placeholder;
 import net.riezebos.bruus.tbd.game.level.LevelManager;
 import net.riezebos.bruus.tbd.game.level.directors.DirectorManager;
 import net.riezebos.bruus.tbd.game.level.directors.GodRunDetector;
@@ -236,12 +231,6 @@ public class Enemy extends GameObject {
             GameState.getInstance().increaseBossDefeated();
         } else if(this.enemyType.getEnemyCategory().equals(EnemyCategory.MiniBoss)){
             GameState.getInstance().addMiniBossKilledThisLevel();
-        }
-
-
-        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.Placeholder) != null &&
-                FriendlyManager.getInstance().getFriendlyStations().size() < PlayerManager.getInstance().getPlayerCount() * Placeholder.maxStations) {
-            FriendlyManager.getInstance().addFriendlyStation(FriendlyCreator.createFriendlyStation(PlayerManager.getInstance().getClosestSpaceShip(this), this.getCurrentCenterLocation()));
         }
     }
 

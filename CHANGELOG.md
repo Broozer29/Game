@@ -2,6 +2,11 @@
 
 All notable changes on the `Nelis` branch.
 
+## 2026-12-24
+
+### Changed
+- Placeholder (relic) is reworked and now Captain-only. Using Electroshred places a stationary drone at the ship (at most 4, each lasting 12.5 seconds); a drone that is full does not block Electroshred. Drones no longer shoot: each one locks on to the nearest enemy in range, and every time the Captain fires, the ship fires an extra regular missile at each locked-on enemy. These missiles use the player's damage and item effects, skip the attack cooldown and do not trigger Side Cannons. Drones no longer spawn on kills. The lock-on marker is a placeholder (`Explosion5`).
+
 ## 2026-12-23
 
 ### Added

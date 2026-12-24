@@ -48,9 +48,7 @@ public class PlayerInventory {
 
         if (DevTestSettings.infiniteMoney) {
             cashMoney = 999999999999f;
-            addItem(ItemEnums.VileInfestation);
-            addItem(ItemEnums.VileInfestation);
-            addItem(ItemEnums.VileInfestation);
+            addItem(ItemEnums.Placeholder);
         } else {
             cashMoney = 0;
         }

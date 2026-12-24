@@ -1,14 +1,11 @@
 package net.riezebos.bruus.tbd.game.items;
 
-import net.riezebos.bruus.tbd.game.gameobjects.friendlies.PlaceholderDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossArbiter;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossScout;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes.protoss.ProtossShuttle;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.specialAttacks.SpecialAttack;
 import net.riezebos.bruus.tbd.game.gameobjects.neutral.interactable.BioMassOrb;
-import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
-import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageOverTime;
 import net.riezebos.bruus.tbd.game.items.items.*;
@@ -105,10 +102,7 @@ Legendary: Violent Restitution
                 return "Cash carriers no longer spawn. Critical Strikes have a " + Math.round(CashInfusion.spawnChance * 100) + "% chance to drop a coin worth " + CashInfusion.mineralsPerPickup + " minerals.";
             } //relic
             case Placeholder -> {
-                SpaceShip spaceShip = PlayerManager.getInstance().getSpaceship();
-                double value = PlaceholderDrone.getStationDamage(spaceShip) / PlaceholderDrone.getStationAttackInterval(spaceShip);
-                value = 4f; //todo currently this translates to 400% dmg/sec but this item needs a rework so only a description update for now
-                return "Killing an enemy spawns a temporary stationary drone dealing " + String.format("%.1f", value) + " damage per second. Drone upgrades are twice as effective on Placeholder drones. Maximum of " + Placeholder.maxStations + " drones can be spawned at once.";
+                return "Using Electroshred places a stationary drone that locks on to the nearest enemy. Every time you fire, you fire an additional missile at each locked-on enemy. Drones last " + Placeholder.droneLifetimeSeconds + " seconds. Maximum of " + Placeholder.maxStations + " drones at once.";
             } //relic
             case WisdomBall -> {
                 return "Refreshes in the shop have a chance to be wondrous.";
@@ -496,7 +490,7 @@ Legendary: Violent Restitution
                 return "Killing an enemy has a 10% chance to grant 2 (+2) additional minerals";  //disabled
             }
             case BarrierBooster -> {
-                return "Increases maximum shield by " + Math.round(BarrierBooster.modifierBonus * 100) + "%";
+                return "Increases maximum shield by " + Math.round(BarrierBooster.shieldHitpointsModifier * 100) + "% and increases shield regeneration rate by " + Math.round(BarrierBooster.shieldRegenModifier * 100) + "%";
             }
             case PuncturingPierce -> { //different formula of *10 factor intead of 100, mathmatically no difference but this math perspective suits the user better
                 return "Your missiles now deal an additional " + Math.round(PuncturingPierce.damageIncreasePerMoveSpeedIncreaseModifier * 10) + "% additional damage for every 10% increased move speed.";

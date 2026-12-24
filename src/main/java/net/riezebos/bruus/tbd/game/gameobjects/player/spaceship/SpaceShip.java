@@ -1261,5 +1261,4 @@ public class SpaceShip extends GameObject {
     public void modifyBileBitTravelRangeModifier(float modifier){
         this.bileBitTravelRangeModifier += modifier;
     }
-
 }

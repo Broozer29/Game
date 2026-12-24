@@ -30,6 +30,7 @@ public enum ItemEnums {
     BombasticBarrier(ItemRarityEnums.Rare, ImageEnums.BombasticBarrier, "Bombastic Barrier", false, ItemCategoryEnums.Defensive),
     BarrierBooster(ItemRarityEnums.Common, ImageEnums.Starcraft2_BatteryUpgrade, "Barrier Booster", true, ItemCategoryEnums.Defensive),
     BarrierBackfire(ItemRarityEnums.Legendary, ImageEnums.BarrierBackfire, "Barrier Backfire", true, ItemCategoryEnums.Defensive),
+    //todo refactor: PlasmaBarrier: hergebruik de storm, maar apply nu ook PlasmaCoatedBullets plasma DoT effect effect on-hit
     BlizzardBarrier(ItemRarityEnums.Legendary, ImageEnums.CalmInChaos, "Blizzard Barrier", true, ItemCategoryEnums.Offensive),
 
     //Relics 2.0

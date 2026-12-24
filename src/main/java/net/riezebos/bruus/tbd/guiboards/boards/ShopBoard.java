@@ -765,11 +765,11 @@ public class ShopBoard extends JPanel implements TimerHolder {
             g2d.setFont(new Font(textFont, Font.BOLD, Math.round(22 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor))));  // Larger font for the title
             drawDescriptionText(g2d, descriptionInfo.title, descriptionX, descriptionY, maxTextWidth, descriptionInfo.rarityColor);
             FontMetrics titleMetrics = g2d.getFontMetrics();
-            descriptionY += titleMetrics.getHeight() + Math.round(10 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor));  // Spacing after the title
+            descriptionY += titleMetrics.getHeight() + Math.round(5 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor));  // Spacing after the title
         }
 
         if (descriptionInfo.category != null) {
-            g2d.setFont(new Font(textFont, Font.ITALIC, Math.round(16 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor))));  // Small italic line under the title
+            g2d.setFont(new Font(textFont, Font.ITALIC, Math.round(10 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor))));  // Small italic line under the title
             drawDescriptionText(g2d, descriptionInfo.category, descriptionX, descriptionY, maxTextWidth, Color.LIGHT_GRAY);
             descriptionY += g2d.getFontMetrics().getHeight() + Math.round(10 * Math.min(DataClass.getInstance().getResolutionFactor(), DataClass.maxResolutionFactor));  // Spacing after the category
         }
