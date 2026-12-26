@@ -6,6 +6,7 @@ All notable changes on the `Nelis` branch.
 
 ### Changed
 - Internal: the Claude skill roster (`.claude/bindings/skill-roster.md`) drops its git and gate reviewer rows, because the shared skill hook now checks git itself and no longer reads subagent dispatches. Nothing changes for players.
+- Internal: the Claude skill roster drops its three rows for the `docs-authoring` skill, which no longer exists. Nothing changes for players.
 
 ## 2026-11-21
 

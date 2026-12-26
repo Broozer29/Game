@@ -6,7 +6,6 @@
 | --- | --- |
 | any Java code (always) | none: there is no Java standards skill; follow the working rules in CLAUDE.md |
 | design of a non-trivial change | `design-session`, `design-review` |
-| docs under `docs/**` | `docs-authoring` |
 | running the autoplay bot, or adding or editing a bot scenario | `bot-run` |
 | merging a branch whose merge conflicts in the developers' changelog | `changelog` |
 
@@ -18,8 +17,6 @@ whose work type ends in `(always)`; it is listed first and applies to every task
 
 | glob | skills |
 | --- | --- |
-| `docs/**/*.md` | `docs-authoring` |
-| `README.md` | `docs-authoring` |
 | `tools/bot/**` | `bot-run` |
 | `docs/patch-notes/**` | `patch-notes` |
 | `docs/releases.md` | `patch-notes` |
