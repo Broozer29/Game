@@ -229,7 +229,7 @@ Legendary: Violent Restitution
                 return "Your missiles gain " + (Math.round(HighVelocityLasers.moveSpeedModifier * 100) + "% movement speed.");
             } //rare
             case PlasmaLauncher -> {
-                return "Your attacks gain a " + Math.round(PlasmaLauncher.procChance * 100) + "% chance on hitting an enemy to fire a piercing Plasma Shot for " + Math.round(PlasmaLauncher.damageMultiplier * 100) + "% damage. Increases all Plasma damage by " + Math.round(PlasmaLauncher.plasmaDamageIncrease * 100) + "% (+" + Math.round(PlasmaLauncher.plasmaDamageIncrease * 100) + "%).";
+                return "Your attacks gain a " + Math.round(PlasmaLauncher.procChance * 100) + "% chance on hitting an enemy to fire a piercing Plasma Shot for " + Math.round(PlasmaLauncher.damageMultiplier * 100) + "% Plasma damage. Increases all Plasma damage by " + Math.round(PlasmaLauncher.plasmaDamageIncrease * 100) + "% (+" + Math.round(PlasmaLauncher.plasmaDamageIncrease * 100) + "%).";
             } //rare
 
             //3

@@ -9,6 +9,7 @@ import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.DormentExplosionActivationMethods;
 import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DormentExplosion;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.AudioEnums;
@@ -30,6 +31,13 @@ public class CannisterOfGasoline extends Item {
     @Override
     public void applyEffectToObject(GameObject origin, GameObject gameObject) {
         if (gameObject instanceof AlienBomb) { //AlienBombs should be immune to this
+            return;
+        }
+
+        //If the target already has this effect, refresh it instead of building a new one that addEffect would throw away
+        EffectInterface existingExplosion = gameObject.getEffectIfExists(EffectIdentifiers.GasolineDormantExplosion);
+        if (existingExplosion != null) {
+            gameObject.addEffect(existingExplosion);
             return;
         }
 

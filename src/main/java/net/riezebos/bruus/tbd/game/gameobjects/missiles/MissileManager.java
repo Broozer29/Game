@@ -50,6 +50,7 @@ public class MissileManager {
     private CopyOnWriteArrayList<SpecialAttack> specialAttacks = new CopyOnWriteArrayList<SpecialAttack>();
     private CopyOnWriteArrayList<Laserbeam> laserbeams = new CopyOnWriteArrayList<>();
     private List<LaserbeamIndicator> laserbeamIndicators = new ArrayList<>();
+    private MissileSpatialGrid missileGrid = new MissileSpatialGrid();
     private PerformanceLogger performanceLogger = null;
     private static float laserBeamCooldownBetweenHits = 0.045f;
 
@@ -85,6 +86,7 @@ public class MissileManager {
         missiles.clear();
         specialAttacks.clear();
         laserbeams.clear();
+        missileGrid.clear();
         performanceLogger.reset();
     }
 
@@ -183,6 +185,9 @@ public class MissileManager {
     }
 
     private void checkMissileCollisions() {
+        // Missiles only test the missiles near them, see checkMissileCollisionWithMissiles
+        missileGrid.rebuild(missiles);
+
         for (Missile missile : missiles) {
             if (missile.isVisible()) {
                 if (missile.isNeutral()) { //
@@ -355,9 +360,11 @@ public class MissileManager {
 
     private void checkMissileCollisionWithMissiles(Missile missile) {
         if (checksOtherMissiles(missile)) {
+            // Only the missiles in the same grid cells can touch this missile, so the rest of the list is skipped
+            List<Missile> nearbyMissiles = missileGrid.getNearbyMissiles(missile);
             if (missile.isFriendly()) {
-                //Check for all non-friendly missiles in the missile list, this is used by friendly missiles
-                for (Missile enemyMissile : missiles) {
+                //Check for all nearby non-friendly missiles, this is used by friendly missiles
+                for (Missile enemyMissile : nearbyMissiles) {
                     if (!enemyMissile.isFriendly()) {
                         CollisionInfo collisionInfo = collisionDetector.detectCollision(missile, enemyMissile);
                         if (collisionInfo != null) {
@@ -377,9 +384,9 @@ public class MissileManager {
 
                 }
 
-                // Also check same-team missiles if this missile has been reflected, out of performance reasons make this reflection check. This is NOT scalable
+                // Also check same-team missiles if this missile has been reflected
                 if (missile.getTimesReflected() > 0) {
-                    for (Missile friendlyMissile : missiles) {
+                    for (Missile friendlyMissile : nearbyMissiles) {
                         if (friendlyMissile.isFriendly() && friendlyMissile instanceof ReflectiveBlocks reflectiveBlocks) {
                             CollisionInfo collisionInfo = collisionDetector.detectCollision(missile, friendlyMissile);
                             if (collisionInfo != null) {
@@ -389,8 +396,8 @@ public class MissileManager {
                     }
                 }
             } else {
-                //Check for all friendly missiles in the missile list, this is used by enemy missiles
-                for (Missile friendlyMissile : missiles) {
+                //Check for all nearby friendly missiles, this is used by enemy missiles
+                for (Missile friendlyMissile : nearbyMissiles) {
                     if (friendlyMissile.isFriendly()) {
                         CollisionInfo collisionInfo = collisionDetector.detectCollision(missile, friendlyMissile);
                         if (collisionInfo != null) {
@@ -411,7 +418,7 @@ public class MissileManager {
 
                 // Also check same-team missiles if this missile has been reflected
                 if (missile.getTimesReflected() > 0) {
-                    for (Missile enemyMissile : missiles) {
+                    for (Missile enemyMissile : nearbyMissiles) {
                         if (!enemyMissile.isFriendly() && enemyMissile instanceof ReflectiveBlocks reflectiveBlocks) {
                             CollisionInfo collisionInfo = collisionDetector.detectCollision(missile, enemyMissile);
                             if (collisionInfo != null) {

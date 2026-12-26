@@ -17,7 +17,7 @@ import java.util.Random;
 //When a drone strikes a target it may fire a Plasma Shot at it. Every stack also raises all Plasma damage, see PlasmaShot.getPlasmaDamageBonus()
 public class UpgradeOverload extends Item {
     public static float procChance = 0.1f;
-    public static float plasmaDamageIncrease = 1f; //All Plasma damage per stack, see PlasmaShot.getPlasmaDamageBonus()
+    public static float plasmaDamageIncrease = 2.5f; //All Plasma damage per stack, see PlasmaShot.getPlasmaDamageBonus()
     private Random rand;
 
     public UpgradeOverload() {

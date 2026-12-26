@@ -233,10 +233,7 @@ public class GameObject extends Sprite {
     }
 
     private EffectInterface getExistingEffect(EffectInterface effect) {
-        return effects.stream()
-                .filter(e -> e.getEffectIdentifier().equals(effect.getEffectIdentifier()))
-                .findFirst()
-                .orElse(null);
+        return getEffectIfExists(effect.getEffectIdentifier());
     }
 
     protected void activateOnDeathEffects() {
@@ -1293,11 +1290,14 @@ public class GameObject extends Sprite {
         return this.effects.stream().anyMatch(effect -> effect.getEffectIdentifier().equals(effectIdentifiers));
     }
 
+    // A plain loop instead of a stream: this runs on every hit, and a loop creates no objects and stops at the first match
     public EffectInterface getEffectIfExists(EffectIdentifiers effectIdentifiers) {
-        return this.effects.stream()
-                .filter(effect -> effect.getEffectIdentifier().equals(effectIdentifiers))
-                .findFirst()
-                .orElse(null);
+        for (EffectInterface effect : this.effects) {
+            if (effect.getEffectIdentifier().equals(effectIdentifiers)) {
+                return effect;
+            }
+        }
+        return null;
     }
 
     public boolean isNeutral() {

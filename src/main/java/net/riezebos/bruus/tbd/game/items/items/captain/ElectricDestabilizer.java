@@ -13,6 +13,7 @@ import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.effects.DormentExplosionActivationMethods;
 import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DormentExplosion;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.FreezeEffect;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
@@ -42,8 +43,12 @@ public class ElectricDestabilizer extends Item {
 
 
         if (applier instanceof ElectroShred) {
-            target.addEffect(createFreezeEffect(target.getXCoordinate(), target.getYCoordinate()));
-            target.addEffect(createDormentExplosion(applier.getOwnerOrCreator()));
+            //If the target already has an effect, refresh it instead of building a new one that addEffect would throw away
+            EffectInterface existingFreeze = target.getEffectIfExists(EffectIdentifiers.ElectricDestabilizerFreeze);
+            target.addEffect(existingFreeze != null ? existingFreeze : createFreezeEffect(target.getXCoordinate(), target.getYCoordinate()));
+
+            EffectInterface existingExplosion = target.getEffectIfExists(EffectIdentifiers.ElectricDestabilizerDormentExplosion);
+            target.addEffect(existingExplosion != null ? existingExplosion : createDormentExplosion(applier.getOwnerOrCreator()));
         }
     }
 

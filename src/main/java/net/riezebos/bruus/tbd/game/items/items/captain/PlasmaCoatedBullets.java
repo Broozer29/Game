@@ -8,6 +8,7 @@ import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageOverTime;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
@@ -45,6 +46,13 @@ public class PlasmaCoatedBullets extends Item {
     public static void applyPlasmaBurn(SpaceShip spaceship, GameObject target) {
         if(!target.isVisible() || target.getCurrentHitpoints() <= 0){
             return; //target is already dead
+        }
+
+        //If the target already has this effect, refresh it instead of building a new one that addEffect would throw away
+        EffectInterface existingBurn = target.getEffectIfExists(EffectIdentifiers.PlasmaCoatedBulletsBurning);
+        if (existingBurn != null) {
+            target.addEffect(existingBurn);
+            return;
         }
 
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();

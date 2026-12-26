@@ -5,7 +5,6 @@ import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
-import net.riezebos.bruus.tbd.game.items.items.captain.ElectroShredding;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteAnimation;
 
 import java.util.ArrayList;
@@ -99,13 +98,15 @@ public class  ArmorModifierEffect implements EffectInterface {
     public void increaseEffectStrength(GameObject gameObject) {
 
 
-        //For electroshedding, remove the effect and re-apply it after increasing its strength
-        if(this.effectIdentifier.equals(EffectIdentifiers.ElectroShedding)){
-            removeEffectsBeforeRemovingEffect(gameObject);
-            armorBonus -= ElectroShredding.bonusDamage;
-            appliedToObject = false;
-            activateEffect(gameObject);
-        }
+        //Old ElectroShredding implementation that lowered armor on every refresh. ElectroShredding no longer removes armor,
+        //kept commented out in case it gets reintroduced
+//        //For electroshedding, remove the effect and re-apply it after increasing its strength
+//        if(this.effectIdentifier.equals(EffectIdentifiers.ElectroShedding)){
+//            removeEffectsBeforeRemovingEffect(gameObject);
+//            armorBonus -= ElectroShredding.bonusDamage;
+//            appliedToObject = false;
+//            activateEffect(gameObject);
+//        }
     }
 
     @Override

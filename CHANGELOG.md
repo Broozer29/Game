@@ -2,6 +2,11 @@
 
 All notable changes on the `Nelis` branch.
 
+## 2026-12-26
+
+### Fixed
+- Internal: Discord Rich Presence no longer leaves the game stuck on "Loading..." on Windows. Every Discord call now runs on its own background thread instead of the Swing thread, and the jDRPC library is replaced by MeteorDevelopment's `discord-ipc` (1.1), which does not block its own writes on Windows. Rich Presence stays switched off until the calls in `Game.java` are uncommented.
+
 ## 2026-12-24
 
 ### Changed

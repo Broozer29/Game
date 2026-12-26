@@ -5,6 +5,7 @@ import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.effects.EffectActivationTypes;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.HealPlayerOnDeath;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
@@ -24,6 +25,13 @@ public class EnergySyphon extends Item {
     @Override
     public void applyEffectToObject(GameObject gameObject) {
         //Heals the player on the death of the object
+        //If the target already has this effect, refresh it instead of building a new one that addEffect would throw away
+        EffectInterface existingHeal = gameObject.getEffectIfExists(EffectIdentifiers.EnergySyphonHealPlayerOnDeath);
+        if (existingHeal != null) {
+            gameObject.addEffect(existingHeal);
+            return;
+        }
+
         HealPlayerOnDeath healPlayerOnDeath = new HealPlayerOnDeath(true, barrierAmount * quantity, EffectActivationTypes.OnObjectDeath, EffectIdentifiers.EnergySyphonHealPlayerOnDeath);
         gameObject.addEffect(healPlayerOnDeath);
     }

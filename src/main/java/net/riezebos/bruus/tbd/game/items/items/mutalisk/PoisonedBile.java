@@ -8,6 +8,7 @@ import net.riezebos.bruus.tbd.game.items.Item;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
+import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
 import net.riezebos.bruus.tbd.game.items.effects.effectimplementations.DamageOverTime;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
@@ -39,6 +40,13 @@ public class PoisonedBile extends Item {
         }
 
         if(applier.getOwnerOrCreator() != null && applier.getOwnerOrCreator() instanceof SpaceShip) {
+            //If the target already has this effect, refresh it instead of building a new one that addEffect would throw away
+            EffectInterface existingPoison = target.getEffectIfExists(EffectIdentifiers.PoisonedBileDoT);
+            if (existingPoison != null) {
+                target.addEffect(existingPoison);
+                return;
+            }
+
             SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
             spriteConfiguration.setxCoordinate(target.getXCoordinate());
             spriteConfiguration.setyCoordinate(target.getYCoordinate());
