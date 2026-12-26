@@ -34,10 +34,8 @@ before that file is first written. A file matching no row is unguarded.
 | --- | --- |
 | `bot-run\.sh\|check-jvm-options\.sh` | `bot-run` |
 | `(^\|[;&\|]\s*)(git\s+)?mv\s` | `refactor` |
-| `(^\|[;&\|]\s*)git\s+(commit\|merge\|pull\|push\|worktree)\b` | `git` |
-| `^(design-reviewer\|frontend-reviewer)\b\|^gate:` | `plan-delivery` |
 
-A pattern is an extended regular expression written in backticks, with every `|` inside it written `\|`. It is matched against the Bash command (heredoc bodies removed), the Agent call's `subagent_type` and `description`, or the WebFetch `url`. Every row whose pattern matches applies, and the skills of all matching rows must be invoked before the call runs. A skills cell of `refuse: <reason>` denies the call with that reason and no skill lifts it.
+A pattern is an extended regular expression written in backticks, with every `|` inside it written `\|`. It is matched against the Bash command only (heredoc bodies removed, quoted strings blanked so a quoted pattern or message never matches). Every row whose pattern matches applies, and the skills of all matching rows must be invoked before the call runs.
 
 ## Content
 
@@ -45,4 +43,4 @@ A pattern is an extended regular expression written in backticks, with every `|`
 | --- | --- | --- |
 | `CHANGELOG.md` | `<{7}` | `changelog` |
 
-A glob is relative to the repo root as in Paths. A pattern is an extended regular expression, with `\|` standing for a `|` inside it, matched against the new text of an Edit or a Write to a file the glob matches. Every row where both match applies, and the skills of all matching rows must be invoked before the write. A skills cell of `refuse: <reason>` denies the write with that reason and no skill lifts it.
+A glob is relative to the repo root as in Paths. A pattern is an extended regular expression, with `\|` standing for a `|` inside it, matched against the new text of an Edit or a Write to a file the glob matches. Every row where both match applies, and the skills of all matching rows must be invoked before the write.
