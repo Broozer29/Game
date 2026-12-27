@@ -117,9 +117,9 @@ public class CarrierBossSpawnPulsingDrones implements BossActionable {
 
     private double getCurrentCooldown(){
         if(this.shouldUseAdditionalSpawnCooldown){
-            return spawnCooldown + additionalSpawnCooldown;
+            return spawnCooldown + spawnCooldown + additionalSpawnCooldown;
         } else {
-            return spawnCooldown;
+            return spawnCooldown + spawnCooldown;
         }
     }
 

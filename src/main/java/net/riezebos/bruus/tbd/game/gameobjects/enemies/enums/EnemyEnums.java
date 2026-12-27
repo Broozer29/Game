@@ -250,6 +250,13 @@ public enum EnemyEnums {
             50, 100, 1, 1.45f, 1, 250, 250,
             0),
 
+    CircularMiniBoss(1050, 10,
+            AudioEnums.Alien_Spaceship_Destroyed,
+            ImageEnums.DefenderMiniBoss,  //todo before release: replace this placeholder sprite with an actual new boss
+            ImageEnums.Explosion2, 0, EnemyCategory.MiniBoss, EnemyTribes.Generic, 35,
+            50, 100, 1, 1.55f, 1, 250, 250,
+            0),
+
     LaserOriginDrone(125, 10,
             AudioEnums.Alien_Spaceship_Destroyed,
             ImageEnums.Test_Image, ImageEnums.Explosion2, 0, EnemyCategory.Summon, EnemyTribes.Generic, 0,

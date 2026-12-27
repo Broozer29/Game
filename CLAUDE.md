@@ -47,13 +47,17 @@ Searching the whole codebase is expensive. Start from these files for a subject 
 | Explosions | `gameobjects/neutral/Explosion.java`, `gameobjects/missiles/MissileManager.java` |
 | Player | `gameobjects/player/spaceship/SpaceShip.java`, `PrimaryPlayerGun.java` and `SecondaryPlayerGun.java` (same folder), `gameobjects/player/PlayerManager.java` |
 
+Boss and mini-boss design (what each one is about, design rules, designs in progress) is in
+`docs/design/boss-design.md`. Read it before designing or changing a boss or mini-boss, and update it
+in the same session when a design decision is made.
+
 ## Working rules for this repo
 
 - Match the existing code style of the surrounding file. Do not restyle, rename, or refactor code
   outside the task at hand.
 - Bruus writes notes, code comments and commit messages in a mix of Dutch and English. Translate
   any of his text to English first, and reason only on the English version.
-- Work happens on the `Nelis` branch. Commit only there.
+- Work happens on the `Nelis` branch. Commit only there. If work is being done on production, commits will be done manually by users after review
 - Every change we commit gets a line in `CHANGELOG.md` under today's date (Added / Changed / Fixed),
   in the same commit.
 - Project bindings live in `.claude/bindings/`.

@@ -169,8 +169,8 @@ public class LevelManager {
         gameState.setGameState(GameStatusEnums.Playing);
 
         if (DevTestSettings.spawnTargetDummy) {
-            EnemyEnums enemyType = EnemyEnums.Bulldozer;
-            Enemy dummy = EnemyCreator.createEnemy(enemyType, 1600, 500, Direction.LEFT, enemyType.getDefaultScale()
+            EnemyEnums enemyType = EnemyEnums.CircularMiniBoss;
+            Enemy dummy = EnemyCreator.createEnemy(enemyType, 1000, 500, Direction.LEFT, enemyType.getDefaultScale()
                     , enemyType.getMovementSpeed());
 //            dummy.setXCoordinate(600);
             dummy.setMaxHitPoints(1000);
@@ -306,6 +306,7 @@ public class LevelManager {
         if (chosenBoss.equals(EnemyEnums.FinalBoss)) {
             FinalBoss.initBossAssets();
         }
+        loopBreaker = 0;
 
         return chosenBoss;
     }

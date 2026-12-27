@@ -1,12 +1,14 @@
 package net.riezebos.bruus.tbd.game.util;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
+import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.minibosses.CircularBoss;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.minibosses.MotherShipDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.protoss.EnemyProtossScout;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.protoss.EnemyProtossShuttle;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.royalguard.RoyalGuardBarricadeMinion;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.Missile;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.GenericMissile;
 import net.riezebos.bruus.tbd.game.movement.Direction;
 import net.riezebos.bruus.tbd.game.movement.pathfinders.OrbitPathFinder;
 import net.riezebos.bruus.tbd.visualsandaudio.data.DataClass;
@@ -19,7 +21,7 @@ public class OutOfBoundsCalculator {
     }
 
     public static boolean isOutOfBounds(GameObject gameObject) {
-        if (isExempt(gameObject)){
+        if (isExempt(gameObject)) {
             return false;
         }
         return calculateOutOfBounds(gameObject);
@@ -30,10 +32,14 @@ public class OutOfBoundsCalculator {
             return true;
         }
 
-        if(gameObject instanceof RoyalGuardBarricadeMinion minion) {
-            if(minion.isAttached()){ //as long as the minion is attached to a parent barricade enemy, he is exempt from out of bounds removal
+        if (gameObject instanceof RoyalGuardBarricadeMinion minion) {
+            if (minion.isAttached()) { //as long as the minion is attached to a parent barricade enemy, he is exempt from out of bounds removal
                 return true;
             }
+        }
+
+        if (gameObject instanceof GenericMissile missile && missile.getOwnerOrCreator() != null && missile.getOwnerOrCreator() instanceof CircularBoss) {
+            return true;
         }
 
 

@@ -252,6 +252,9 @@ public class EnemyCreator {
             case LaserbeamMiniBoss -> {
                 return new LaserbeamMiniBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
             }
+            case CircularMiniBoss -> {
+                return new CircularBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
+            }
             case StrikerBoss -> {
                 return new StrikerBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
             }
