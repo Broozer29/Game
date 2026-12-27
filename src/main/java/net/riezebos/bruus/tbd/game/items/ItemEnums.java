@@ -23,7 +23,6 @@ public enum ItemEnums {
     VengeanceProtocol(ItemRarityEnums.Rare, ImageEnums.VengeanceProtocolIcon, "Vengeance Protocol", false, null),
     PuncturingPierce(ItemRarityEnums.Legendary, ImageEnums.PuncturingPierces, "Puncturing Pierce", false, null), //disabled want saai
     Guillotine(ItemRarityEnums.Legendary, ImageEnums.Guillotine, "Guillotine", false, null), //disabled want fundamenteel niet eens met de spirit van deze item, saaie item en een nachtmerrie om omheen te designen
-    RocketLauncher(ItemRarityEnums.Rare, ImageEnums.Starcraft2_Dual_Rockets, "Rocket Launcher", false, null),
     ArmorPiercingRounds(ItemRarityEnums.Rare, ImageEnums.Starcraft2_Armor_Piercing, "Piercing Rounds", false, null),
     KineticDynamo(ItemRarityEnums.Legendary, ImageEnums.KineticDynamoIcon, "Kinetic Dynamo", false, null), //todo multiplayer update broke it and I never fixed it
     EnergySiphon(ItemRarityEnums.Rare, ImageEnums.Starcraft2_Energy_Siphon, "Energy Siphon", false, null),

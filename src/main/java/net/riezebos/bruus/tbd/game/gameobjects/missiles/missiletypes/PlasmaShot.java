@@ -64,11 +64,13 @@ public class PlasmaShot extends GenericMissile {
 
         boolean isFriendly = true;
 
-        movementConfiguration.setDestination(
-                new Point(
-                        target.getCenterXCoordinate(),
-                        target.getCenterYCoordinate()
-                ));
+        if (target != null) {
+            movementConfiguration.setDestination(
+                    new Point(
+                            target.getCenterXCoordinate(),
+                            target.getCenterYCoordinate()
+                    ));
+        }
 
         MissileConfiguration missileConfiguration = getMissileConfiguration(baseDamage, isFriendly);
 
@@ -77,11 +79,15 @@ public class PlasmaShot extends GenericMissile {
         missile.getAnimation().changeImagetype(ImageEnums.PlasmaLauncherMissile);
         missile.getAnimation().setAnimationScale(0.6f);
         missile.setCenterCoordinates(origin.getXCoordinate() + origin.getWidth(), origin.getCenterYCoordinate());
-        missile.getMovementConfiguration().setDestination(
-                new Point(
-                        target.getCenterXCoordinate() - (missile.getWidth() / 2),
-                        target.getCenterYCoordinate() - (missile.getHeight() / 2)
-                ));
+
+        if(target != null) {
+            missile.getMovementConfiguration().setDestination(
+                    new Point(
+                            target.getCenterXCoordinate() - (missile.getWidth() / 2),
+                            target.getCenterYCoordinate() - (missile.getHeight() / 2)
+                    ));
+        }
+
         missile.setPiercesThroughObjects(true);
         missile.setAmountOfPiercesLeft(99999);
         missile.setOwnerOrCreator(origin);

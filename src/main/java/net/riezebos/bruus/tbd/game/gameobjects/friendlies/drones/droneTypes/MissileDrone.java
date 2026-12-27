@@ -1,17 +1,17 @@
 package net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.droneTypes;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
-import net.riezebos.bruus.tbd.game.gameobjects.enemies.Enemy;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.EnemyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.FriendlyObjectConfiguration;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
 import net.riezebos.bruus.tbd.game.gameobjects.missiles.*;
+import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.PlasmaShot;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
 import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
-import net.riezebos.bruus.tbd.game.items.items.captain.RocketLauncher;
+import net.riezebos.bruus.tbd.game.items.items.captain.UpgradeOverload;
 import net.riezebos.bruus.tbd.game.movement.Direction;
 import net.riezebos.bruus.tbd.game.movement.MovementConfiguration;
 import net.riezebos.bruus.tbd.game.movement.Point;
@@ -23,12 +23,12 @@ import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.Sprit
 
 public class MissileDrone extends Drone {
 
-    public MissileDrone (SpriteAnimationConfiguration spriteAnimationConfiguration, FriendlyObjectConfiguration droneConfiguration, MovementConfiguration movementConfiguration) {
+    public MissileDrone(SpriteAnimationConfiguration spriteAnimationConfiguration, FriendlyObjectConfiguration droneConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteAnimationConfiguration, droneConfiguration, movementConfiguration);
     }
 
     @Override
-    public void activateObject () {
+    public void activateObject() {
         PlayerInventory playerInventory = PlayerInventory.getInstance();
         if (playerInventory.getItemFromInventoryIfExists(ItemEnums.ModuleSynergize) != null) {
             return;
@@ -42,80 +42,29 @@ public class MissileDrone extends Drone {
     }
 
     @Override
-    public void fireAction () {
-        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RocketLauncher) != null && Math.random() < RocketLauncher.rocketChance) {
-            fireRocket(null);
-            return;
-        }
-
-        MissileEnums missileType = MissileEnums.PlayerLaserbeam;
-        SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
-        missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
-        missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
-        missileSpriteConfiguration.setImageType(missileType.getImageType());
-        missileSpriteConfiguration.setScale(1f);
-
-        float movementSpeed = 7.5f;
-
-        SpaceShip spaceship = (SpaceShip) this.ownerOrCreator;
-        float damage = PlayerStats.getInstance().getBaseDroneDamage() * spaceship.getDroneDamageModifier();
-        Direction rotation = Direction.RIGHT;
-        PathFinder pathFinder = selectPathFinder();
-
-        MovementConfiguration movementConfiguration = MissileCreator.getInstance().createMissileMovementConfig(
-                movementSpeed, pathFinder, rotation
-        );
-        movementConfiguration.initDefaultSettingsForSpecializedPathFinders();
-
-        boolean isFriendly = true;
-
-        MissileConfiguration missileConfiguration = MissileCreator.getInstance().createMissileConfiguration(missileType
-                , damage, ImageEnums.Impact_Explosion_One, isFriendly,
-                false, true, false);
-
-        Missile missile = MissileCreator.getInstance().createMissile(missileSpriteConfiguration, missileConfiguration, movementConfiguration);
-
-        missile.setOwnerOrCreator(this);
-        missile.setObjectType("Drone Missile");
-
-        missile.resetMovementPath();
-        adjustStraightLinePathFinder(missile.getMovementConfiguration(), missile);
-        missile.setCenterCoordinates(this.getAnimation().getCenterXCoordinate(), this.getAnimation().getCenterYCoordinate());
-
-        missile.rotateObjectTowardsDestination(true);
-        missile.setAllowedVisualsToRotate(false); //Prevent it from being rotated again by the SpriteMover
-
-        missile.setOwnerOrCreator(this);
-
-        MissileManager.getInstance().addExistingMissile(missile);
+    public void fireAction() {
+        GameObject target = allowedToAimAtTarget() ? getClosestEnemyToOwner() : null;
+        fireAtTarget(target, 7.5f);
     }
-
-    private void adjustStraightLinePathFinder (MovementConfiguration movementConfiguration, GameObject missile) {
-        if (allowedToAimAtTarget()) {
-            GameObject spaceship = this.ownerOrCreator;
-            Enemy closestEnemy = EnemyManager.getInstance().getClosestEnemy(spaceship.getCenterXCoordinate(), spaceship.getCenterYCoordinate());
-            if (closestEnemy != null) {
-                Point point = new Point(closestEnemy.getCenterXCoordinate(), closestEnemy.getCenterYCoordinate());
-                point.setX(point.getX() - missile.getWidth() / 2);
-                point.setY(point.getY() - missile.getHeight() / 2);
-                movementConfiguration.setDestination(point);
-            }
-        }
-    }
-
-    private boolean allowedToAimAtTarget () {
-        return PlayerInventory.getInstance().getItems().containsKey(ItemEnums.ModuleAccuracy);
-    }
-
 
     //Used for FocusFire item specifically, as we need a specific target
     @Override
-    public void fireAction (GameObject target) {
-        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RocketLauncher) != null && Math.random() < RocketLauncher.rocketChance) {
-            fireRocket(target);
-            return;
+    public void fireAction(GameObject target) {
+        fireAtTarget(target, 10f); //10 instead of 7.5 to help with accuracy for the FocusFire item
+    }
+
+    //Shared by both fireAction entry points. A null target fires the missile straight ahead
+    private void fireAtTarget(GameObject target, float movementSpeed) {
+        UpgradeOverload overload = (UpgradeOverload) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.UpgradeOverload);
+        if (overload != null && Math.random() < UpgradeOverload.procChance * overload.getQuantity()) {
+            PlasmaShot.createPlasmaShot(this, target, getDroneDamage());
+            return; //don't fire a regular missile as we fired a plasma shot
         }
 
+        fireLaserbeam(target, movementSpeed);
+    }
+
+    private void fireLaserbeam(GameObject target, float movementSpeed) {
         MissileEnums missileType = MissileEnums.PlayerLaserbeam;
         SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
         missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
@@ -123,10 +72,6 @@ public class MissileDrone extends Drone {
         missileSpriteConfiguration.setImageType(missileType.getImageType());
         missileSpriteConfiguration.setScale(1f);
 
-        float movementSpeed = 10f; //10 ipv 7,5 om te helpen met de accuracy voor focusfire item
-
-        SpaceShip spaceship = (SpaceShip) this.ownerOrCreator;
-        float damage = PlayerStats.getInstance().getBaseDroneDamage() * spaceship.getDroneDamageModifier();
         Direction rotation = Direction.RIGHT;
         PathFinder pathFinder = selectPathFinder();
 
@@ -138,7 +83,7 @@ public class MissileDrone extends Drone {
         boolean isFriendly = true;
 
         MissileConfiguration missileConfiguration = MissileCreator.getInstance().createMissileConfiguration(missileType,
-                damage, ImageEnums.Impact_Explosion_One, isFriendly,
+                getDroneDamage(), ImageEnums.Impact_Explosion_One, isFriendly,
                 false, true, false);
 
         Missile missile = MissileCreator.getInstance().createMissile(missileSpriteConfiguration, missileConfiguration, movementConfiguration);
@@ -147,57 +92,6 @@ public class MissileDrone extends Drone {
         missile.setObjectType("Drone Missile");
 
         missile.resetMovementPath();
-        Point enemyPoint = new Point(target.getCenterXCoordinate(), target.getCenterYCoordinate());
-        enemyPoint.setX(enemyPoint.getX() - missile.getWidth() / 2);
-        enemyPoint.setY(enemyPoint.getY() - missile.getHeight() / 2);
-        movementConfiguration.setDestination(enemyPoint);
-        missile.setCenterCoordinates(this.getAnimation().getCenterXCoordinate(), this.getAnimation().getCenterYCoordinate());
-
-        missile.rotateObjectTowardsDestination(true);
-        missile.setAllowedVisualsToRotate(false); //Prevent it from being rotated again by the SpriteMover
-
-        missile.setOwnerOrCreator(this);
-
-        MissileManager.getInstance().addExistingMissile(missile);
-    }
-
-    //Used by the RocketLauncher item: an exploding missile that replaces the normal laser
-    private void fireRocket (GameObject target) {
-        MissileEnums missileType = MissileEnums.ProtossShuttleMissile;
-        SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
-        missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
-        missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
-        missileSpriteConfiguration.setImageType(missileType.getImageType());
-        missileSpriteConfiguration.setScale(0.15f);
-
-        float movementSpeed = 7.5f;
-
-        SpaceShip spaceship = (SpaceShip) this.ownerOrCreator;
-        int quantity = PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RocketLauncher).getQuantity();
-        float damage = (PlayerStats.getInstance().getBaseDroneDamage() * spaceship.getDroneDamageModifier()) * RocketLauncher.damagePerStack * quantity;
-        Direction rotation = Direction.RIGHT;
-        PathFinder pathFinder = selectPathFinder();
-
-        MovementConfiguration movementConfiguration = MissileCreator.getInstance().createMissileMovementConfig(
-                movementSpeed, pathFinder, rotation
-        );
-        movementConfiguration.initDefaultSettingsForSpecializedPathFinders();
-
-        boolean isFriendly = true;
-
-        MissileConfiguration missileConfiguration = MissileCreator.getInstance().createMissileConfiguration(missileType,
-                damage, missileType.getDeathOrExplosionImageEnum(), isFriendly,
-                true, true, false);
-
-        Missile missile = MissileCreator.getInstance().createMissile(missileSpriteConfiguration, missileConfiguration, movementConfiguration);
-
-        missile.setOwnerOrCreator(this);
-        missile.setObjectType("Drone Missile");
-
-        missile.resetMovementPath();
-        if (target == null) {
-            target = EnemyManager.getInstance().getClosestEnemy(spaceship.getCenterXCoordinate(), spaceship.getCenterYCoordinate());
-        }
         if (target != null) {
             Point point = new Point(target.getCenterXCoordinate(), target.getCenterYCoordinate());
             point.setX(point.getX() - missile.getWidth() / 2);
@@ -209,12 +103,28 @@ public class MissileDrone extends Drone {
         missile.rotateObjectTowardsDestination(true);
         missile.setAllowedVisualsToRotate(false); //Prevent it from being rotated again by the SpriteMover
 
-        missile.setOwnerOrCreator(this);
-
         MissileManager.getInstance().addExistingMissile(missile);
     }
 
-    private PathFinder selectPathFinder () {
+    private float getDroneDamage() {
+        float damage = PlayerStats.getInstance().getBaseDroneDamage();
+        if (this.ownerOrCreator instanceof SpaceShip spaceShip) {
+            damage *= spaceShip.getDroneDamageModifier();
+        }
+        return damage;
+    }
+
+    private GameObject getClosestEnemyToOwner() {
+        GameObject spaceship = this.ownerOrCreator;
+        return EnemyManager.getInstance().getClosestEnemy(spaceship.getCenterXCoordinate(), spaceship.getCenterYCoordinate());
+    }
+
+    private boolean allowedToAimAtTarget() {
+        return PlayerInventory.getInstance().getItems().containsKey(ItemEnums.ModuleAccuracy);
+    }
+
+
+    private PathFinder selectPathFinder() {
         return new StraightLinePathFinder();
     }
 

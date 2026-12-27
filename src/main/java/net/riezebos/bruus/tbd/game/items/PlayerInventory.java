@@ -261,8 +261,6 @@ public class PlayerInventory {
                 return new ModuleElectrify();
             case ModuleSynergize:
                 return new ModuleCommand();
-            case RocketLauncher:
-                return new RocketLauncher();
             case Contract:
                 return new Contract();
             case StickyOil:

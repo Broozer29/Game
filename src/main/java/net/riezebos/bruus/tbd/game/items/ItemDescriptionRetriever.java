@@ -147,7 +147,7 @@ Legendary: Violent Restitution
                 return "Reduces all damage taken by " + Math.round(PlatinumSponge.damageReduction) + ". Damage taken cannot be reduced below 1";
             } //rare
             case UpgradeOverload -> {
-                return "When a drone strikes a target, it has a " + Math.round(UpgradeOverload.procChance * 100) + "% chance to fire a Plasma Shot at the target. Increases all Plasma damage by " + Math.round(UpgradeOverload.plasmaDamageIncrease * 100) + "% (+" + Math.round(UpgradeOverload.plasmaDamageIncrease * 100) + "%).";
+                return "When a drone fires, it has a " + Math.round(UpgradeOverload.procChance * 100) + "% (+" + Math.round(UpgradeOverload.procChance * 100) + "%) chance to fire a Plasma Shot instead.";
             } //rare
             case UpgradeSpeed -> {
                 return "Drones gain " + Math.round(UpgradeSpeed.attackSpeedModifier * 100) + "% increased attack speed.";
@@ -195,9 +195,6 @@ Legendary: Violent Restitution
             case ModuleSynergize -> {
                 return "Your drones now fire when you fire. Maximum drone capacity is increased to " + ModuleCommand.maxDronesCapacity + ".";
             } //relic
-            case RocketLauncher -> {
-                return "Drone attacks have a " + Math.round(RocketLauncher.rocketChance * 100) + "% chance to fire an exploding rocket instead, dealing " + Math.round(RocketLauncher.damagePerStack * 100) + "% drone damage per stack.";
-            } //rare
             case AnionInverter -> {
                 return "Electroshred cooldown decreased by " + Math.abs(Math.round(AnionInverter.cooldownModifier * 100)) + "%. Electroshred damage increased by " + Math.round(AnionInverter.damageModifier * 100) + "%. Electroshred size increased by " + Math.round(AnionInverter.scaleBonus * 100) + "%. Electroshred NO LONGER destroys projectiles.";
             } //relic

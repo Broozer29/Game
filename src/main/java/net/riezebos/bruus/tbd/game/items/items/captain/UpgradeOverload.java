@@ -1,9 +1,7 @@
 package net.riezebos.bruus.tbd.game.items.items.captain;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
-import net.riezebos.bruus.tbd.game.gameobjects.friendlies.PlaceholderDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.friendlies.drones.Drone;
-import net.riezebos.bruus.tbd.game.gameobjects.missiles.missiletypes.PlasmaShot;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerClass;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
@@ -17,7 +15,7 @@ import java.util.Random;
 //When a drone strikes a target it may fire a Plasma Shot at it. Every stack also raises all Plasma damage, see PlasmaShot.getPlasmaDamageBonus()
 public class UpgradeOverload extends Item {
     public static float procChance = 0.1f;
-    public static float plasmaDamageIncrease = 2.5f; //All Plasma damage per stack, see PlasmaShot.getPlasmaDamageBonus()
+    public static float plasmaDamageIncrease = 0; //Plasma dmg increase per stack disabled for now (0)
     private Random rand;
 
     public UpgradeOverload() {
@@ -35,9 +33,10 @@ public class UpgradeOverload extends Item {
             return; //Only attacks made by a drone can proc this item
         }
 
-        if (rand.nextFloat() < (origin.getOwnerOrCreator() instanceof PlaceholderDrone ? procChance * 2 : procChance)) {
-            PlasmaShot.createPlasmaShot(drone, target, getDroneBaseDamage(drone));
-        }
+        //new rework, commented to disable it's old functionality
+//        if (rand.nextFloat() < (origin.getOwnerOrCreator() instanceof PlaceholderDrone ? (procChance * quantity) * 2 : (procChance * quantity))) {
+//            PlasmaShot.createPlasmaShot(drone, target, getDroneBaseDamage(drone));
+//        }
     }
 
     //The damage of a drone's own attack, the same base the RocketLauncher's rockets use
@@ -61,6 +60,10 @@ public class UpgradeOverload extends Item {
 
         if(PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.GuardianDrone) == null){
             return false;
+        }
+
+        if(this.quantity * procChance >= 1.0f){
+            return false; //already has a 100% proc chance
         }
 
         return isAllowedForCurrentClass();
