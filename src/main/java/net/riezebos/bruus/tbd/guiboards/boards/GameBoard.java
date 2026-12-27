@@ -467,7 +467,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
 
                 msgToDraw = "Total run score: " + gameStatsTracker.getRunScore() + " / " + GameStatsTracker.MAX_RUN_SCORE;
                 g.drawString(msgToDraw, escapedXCoordinate, excapedYCoordinate + 20); //todo 20 is temporary placeholder, should be calculated on fontsize
-                msgToDraw = "Speed: " + gameStatsTracker.getRunSpeedScore() + "   Kills: " + gameStatsTracker.getRunKillScore() + "   Risk: " + gameStatsTracker.getRunRiskScore();
+                msgToDraw = "Escape speed score: " + gameStatsTracker.getRunSpeedScore() + "   Kills per level score: " + gameStatsTracker.getRunKillScore() + "   Average level difficulty score: " + gameStatsTracker.getRunRiskScore();
                 g.drawString(msgToDraw, escapedXCoordinate, excapedYCoordinate + 40);
             } else {
                 grade.changeImage(gameStatsTracker.getGradeImageTypeByCurrentRoundScore());
@@ -1458,7 +1458,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
 
     // The relic screen, score card and game over act on what MenuInput reports
     private double sysMillisSinceScoreScreenShowed = 0;
-    private static double SCORE_SCREEN_DISPLAY_TIME = 2000;
+    private static double SCORE_SCREEN_DISPLAY_TIME = 4000;
 
     private void executeMenuScreenInput(GameStatusEnums screenState) {
         for (MenuAction action : MenuInput.getInstance().poll()) {
@@ -1486,6 +1486,10 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
             } else if(screenState == GameStatusEnums.Show_Level_Score_Card && System.currentTimeMillis() > sysMillisSinceScoreScreenShowed + SCORE_SCREEN_DISPLAY_TIME){
                 if (!GameState.getInstance().isFinalBossDefeated()) {
                     gameState.setGameState(GameStatusEnums.Transition_To_Next_Stage);
+                    return;
+                } else if(GameState.getInstance().isFinalBossDefeated()){
+                    BoardManager.getInstance().initMainMenu();
+                    resetGame();
                     return;
                 }
                 gameState.setGameState(GameStatusEnums.Level_Completed);

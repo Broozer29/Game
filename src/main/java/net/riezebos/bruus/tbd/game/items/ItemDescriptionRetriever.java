@@ -199,7 +199,7 @@ Legendary: Violent Restitution
                 return "Electroshred cooldown decreased by " + Math.abs(Math.round(AnionInverter.cooldownModifier * 100)) + "%. Electroshred damage increased by " + Math.round(AnionInverter.damageModifier * 100) + "%. Electroshred size increased by " + Math.round(AnionInverter.scaleBonus * 100) + "%. Electroshred NO LONGER destroys projectiles.";
             } //relic
             case UpgradeFocusFire -> {
-                return "After your laserbeam hits a target, all drones immediately fire 1 shot towards the target.";
+                return "After your laserbeam hits a target, all drones immediately fire once towards the target.";
             } //relic
             case OneShotOneKill -> {
                 return "Your missiles that strike enemies with " + Math.round(OneShotOneKill.hpRequirement * 100) + "% hp will always critically strike and have their damage increased by " + Math.round(OneShotOneKill.damageAmplificationModifier * 100) + "%.";
@@ -427,7 +427,7 @@ Legendary: Violent Restitution
                 double damagePerSecond = (PoisonedBile.hpDamageRatio / DamageOverTime.damageInterval) * 100;
                 return "Your Bile applies a permanent poison that deals damage over time. Enemies take " +
                         Math.round(damagePerSecond) +
-                        "% (+" + Math.round(damagePerSecond) + "%) of their maximum hitpoints per second. Reduced effectiveness against Bosses. Your Bile heals you for the damage it deals.";
+                        "% (+" + Math.round(damagePerSecond) + "%) of their maximum hitpoints per second. Reduced effectiveness against Bosses. You heal for the damage the poison deals.";
             }
             case RavenousRegeneration -> {
                 return "After Bile damages an enemy, increase your passive health regeneration by " + Math.round(RavenousRegeneration.healingModifier * 100) + "% (+ " + Math.round(RavenousRegeneration.healingModifier * 100) + "%) for " + RavenousRegeneration.duration + " seconds.";
