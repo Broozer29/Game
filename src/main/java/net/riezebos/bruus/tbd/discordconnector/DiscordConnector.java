@@ -90,6 +90,8 @@ public final class DiscordConnector implements AutoCloseable {
 
         try {
             DiscordIPC.setActivity(presence);
+            // Before Discord has answered the handshake, the library holds the status and sends it once Discord is ready
+            log("Discord status sent: " + presence.toJson() + (DiscordIPC.getUser() == null ? " (held until Discord answers the handshake)" : ""));
         } catch (Throwable e) {
             log("Discord status \"" + details + "\" could not be sent: " + e);
             connected = false;

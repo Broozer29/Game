@@ -16,12 +16,12 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         profile: [hw-accel, no-hw-accel]
         include:
-          - os: ubuntu-latest
-            artifact-name: Linux
+#          - os: ubuntu-latest
+#            artifact-name: Linux
           - os: windows-latest
             artifact-name: Windows
-          - os: macos-latest
-            artifact-name: macOS
+#          - os: macos-latest
+#            artifact-name: macOS
           - profile: hw-accel
             profile-name: Normale versie
           - profile: no-hw-accel
