@@ -1205,7 +1205,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
             if (gameLoadLogger.isEnabled()) {
                 gameLoadLogger.endTick(loadTickStart);
             }
-            repaint(0, 0, DataClass.getInstance().getWindowWidth(), DataClass.getInstance().getWindowHeight() + 5);
+            repaint(0, 0, DataClass.getInstance().getScreenWidth(), DataClass.getInstance().getScreenHeight() + 5);
         } catch (Exception ex) {
             try {
                 java.io.FileWriter fw = new java.io.FileWriter("error_log.txt", true);

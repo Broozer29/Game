@@ -204,6 +204,12 @@ Built on 2026-12-27; tuning continues.
 
 **Working concept: the gravity boss.**
 
+**Built so far** (2026-12-27, class `GravityBoss`, a working name): it warps into the centre and
+stays there, pulls every player towards itself at `pullStrengthFraction` (75%) of that player's own
+movement speed through `SpaceShip.applyGravityPull`, and knocks the player back with strength 10 on
+contact. No behaviours yet; it uses the Blue Boss image as a placeholder. Next: the pull on
+projectiles and enemies, then the behaviours one by one.
+
 - Sits in the centre and barely moves, like the Blue Boss.
 - Constantly pulls the player slowly towards itself. The player moves slightly faster than the pull,
   so they can always move away, but moving inwards makes them shoot forward. Because player

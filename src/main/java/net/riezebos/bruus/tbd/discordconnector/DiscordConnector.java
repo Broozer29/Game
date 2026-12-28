@@ -47,25 +47,23 @@ public final class DiscordConnector implements AutoCloseable {
         try {
             // Called from the library's read thread, for example when Discord rejects the application id
             DiscordIPC.setOnError((code, message) ->
-                    System.out.println("Discord Rich Presence error " + code + ": " + message)
+                    log("Discord Rich Presence error " + code + ": " + message)
             );
 
             // Opens Discord's pipe and sends the handshake. A status set before Discord answers is held
             // by the library and sent once Discord is ready.
             connected = DiscordIPC.start(APPLICATION_ID, () ->
-                    System.out.println("Connected to Discord Rich Presence.")
+                    log("Connected to Discord Rich Presence as " + DiscordIPC.getUser().username + ".")
             );
 
             if (!connected) {
-                System.out.println(
-                        "Discord unavailable; continuing without Rich Presence."
-                );
+                log("Discord unavailable (no Discord pipe found); continuing without Rich Presence.");
+            } else {
+                log("Discord pipe opened, waiting for Discord to answer the handshake...");
             }
 
         } catch (Throwable e) {
-            System.out.println(
-                    "Discord unavailable; continuing without Rich Presence."
-            );
+            log("Discord unavailable (" + e + "); continuing without Rich Presence.");
 
             connected = false;
         }
@@ -80,6 +78,7 @@ public final class DiscordConnector implements AutoCloseable {
 
     private void setStatusNow(String details, String state) {
         if (!isConnected()) {
+            log("Discord status \"" + details + "\" not sent: not connected to Discord.");
             return;
         }
 
@@ -92,7 +91,21 @@ public final class DiscordConnector implements AutoCloseable {
         try {
             DiscordIPC.setActivity(presence);
         } catch (Throwable e) {
+            log("Discord status \"" + details + "\" could not be sent: " + e);
             connected = false;
+        }
+    }
+
+    // Written to startup_log.txt as well, as the packaged game has no console to show what went wrong
+    private static void log(String message) {
+        System.out.println(message);
+        try {
+            java.io.FileWriter fw = new java.io.FileWriter("startup_log.txt", true);
+            java.io.PrintWriter pw = new java.io.PrintWriter(fw);
+            pw.println("[" + java.time.LocalDateTime.now() + "] " + message);
+            pw.close();
+        } catch (java.io.IOException e) {
+            // Silently fail if can't write to log
         }
     }
 

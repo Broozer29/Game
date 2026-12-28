@@ -68,7 +68,7 @@ public class MainMenuBoard extends JPanel implements TimerHolder {
         logDiagnostic("MainMenuBoard constructor: Calling initMenuTiles()...");
         initMenuTiles();
         logDiagnostic("MainMenuBoard constructor: Creating timer...");
-        timer = new Timer(GameState.getInstance().getDELAY(), e -> repaint(0, 0, DataClass.getInstance().getWindowWidth(), DataClass.getInstance().getWindowHeight() + 5));
+        timer = new Timer(GameState.getInstance().getDELAY(), e -> repaint(0, 0, DataClass.getInstance().getScreenWidth(), DataClass.getInstance().getScreenHeight() + 5));
         // Don't start timer in constructor - let it be started explicitly via getTimer().restart()
         logDiagnostic("MainMenuBoard constructor: Completed");
     }

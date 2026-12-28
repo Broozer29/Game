@@ -179,6 +179,14 @@ public enum EnemyEnums {
             ImageEnums.SpaceStationBoss, ImageEnums.BossExplosion, 0, EnemyCategory.Boss, EnemyTribes.Generic, 20,
             950, 500, 0, 1.75f, 1f, 850, 850,
             0),
+
+    // Placeholder image until it gets its own sprite
+    GravityBoss(4400, 9,
+            AudioEnums.Alien_Spaceship_Destroyed,
+            ImageEnums.BlueBoss, ImageEnums.BossExplosion, 0, EnemyCategory.Boss, EnemyTribes.Generic, 20,
+            950, 500, 0, 0.15f, 1, 337, 196,
+            0),
+
     CarrierBoss(4800, 10,
             AudioEnums.Alien_Spaceship_Destroyed,
             ImageEnums.CarrierBoss, ImageEnums.BossExplosion, 0, EnemyCategory.Boss, EnemyTribes.Generic, 20,

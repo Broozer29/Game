@@ -7,6 +7,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.bluebos
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.carrier.CarrierBoss;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.finalboss.FinalBoss;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.finalboss.behavior.FinalBossLaserbeamClone;
+import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.gravityboss.GravityBoss;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.redboss.RedBoss;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.spacestation.SpaceStationBoss;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.striker.StrikerBoss;
@@ -266,6 +267,9 @@ public class EnemyCreator {
             }
             case BlueBoss -> {
                 return new BlueBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
+            }
+            case GravityBoss -> {
+                return new GravityBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
             }
             case BlueBossFactory -> {
                 return new BlueBossFactory(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);

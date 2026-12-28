@@ -169,7 +169,7 @@ public class LevelManager {
         gameState.setGameState(GameStatusEnums.Playing);
 
         if (DevTestSettings.spawnTargetDummy) {
-            EnemyEnums enemyType = EnemyEnums.CircularMiniBoss;
+            EnemyEnums enemyType = EnemyEnums.GravityBoss;
             Enemy dummy = EnemyCreator.createEnemy(enemyType, 1000, 500, Direction.LEFT, enemyType.getDefaultScale()
                     , enemyType.getMovementSpeed());
 //            dummy.setXCoordinate(600);

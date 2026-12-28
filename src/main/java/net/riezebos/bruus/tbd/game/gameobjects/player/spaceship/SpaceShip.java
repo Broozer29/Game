@@ -498,6 +498,11 @@ public class SpaceShip extends GameObject {
     private float knockbackVelocityY = 0;
     private boolean knockbackActive = false;
 
+    // A pull that lasts only one update: whatever applies it (such as the gravity boss) must set it again every tick,
+    // so it stops by itself when its source is gone
+    private float gravityPullX = 0;
+    private float gravityPullY = 0;
+
     private float previousAccumulatedX;
     private float previousAccumulatedY;
     private int previousXCoordinate;
@@ -547,6 +552,11 @@ public class SpaceShip extends GameObject {
                 knockbackActive = false;
             }
         }
+
+        totalMovementX += gravityPullX;
+        totalMovementY += gravityPullY;
+        gravityPullX = 0;
+        gravityPullY = 0;
 
         // Store previous coordinates
         previousAccumulatedX = accumulatedXCoordinate;
@@ -1002,6 +1012,18 @@ public class SpaceShip extends GameObject {
 
     public float getMovementSpeedModifier() {
         return movementSpeedModifier;
+    }
+
+    // Pulls the spaceship towards the given point during its next update only. strength is in pixels per update
+    public void applyGravityPull(int xCoordinate, int yCoordinate, float strength) {
+        float directionX = xCoordinate - this.getCenterXCoordinate();
+        float directionY = yCoordinate - this.getCenterYCoordinate();
+        float distance = (float) Math.sqrt(directionX * directionX + directionY * directionY);
+        if (distance <= strength) {
+            return; // Already at the point, pulling would only make it jitter around it
+        }
+        gravityPullX = (directionX / distance) * strength;
+        gravityPullY = (directionY / distance) * strength;
     }
 
     //True when the player is steering this tick, knockback and other forced movement don't count

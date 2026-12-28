@@ -2,6 +2,20 @@
 
 All notable changes on the `Nelis` branch.
 
+## 2026-12-28
+
+### Changed
+- On screens with a different shape than the dev laptop's (1728 × 1077), the game no longer shows black bars. The game still scales by the same factor, but the playfield grows in the direction with room to spare, so a wider screen gets a wider playfield. Sprites keep their size.
+
+### Fixed
+- On screens larger than 1728 × 1077, part of every screen stopped updating because only the top-left 1728 × 1077 pixels were repainted. The repaint area of each board is now the real window size (`getScreenWidth()` × `getScreenHeight()`) instead of the game size.
+- Internal: Discord Rich Presence now writes each step (pipe found or not, handshake answered, errors from Discord, status not sent) to `startup_log.txt`, so a failed connection can be traced in the packaged game, which has no console.
+
+## 2026-12-27
+
+### Added
+- Gravity Boss (work in progress), a third boss for the first-boss pool. It warps into the centre of the screen, stays there and constantly pulls every player towards itself at 75% of the player's own movement speed, so the player can always move away. Touching it knocks the player back with moderate strength. It has no attacks yet and uses the Blue Boss image as a placeholder. Design: `docs/design/boss-design.md`.
+
 ## 2026-12-26
 
 ### Fixed

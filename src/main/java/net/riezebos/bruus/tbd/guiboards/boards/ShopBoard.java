@@ -127,7 +127,7 @@ public class ShopBoard extends JPanel implements TimerHolder {
         showInventory = false;
         shopBoardCreator = new ShopBoardCreator();
 
-        timer = new Timer(GameState.getInstance().getDELAY(), e -> repaint(0, 0, DataClass.getInstance().getWindowWidth(), DataClass.getInstance().getWindowHeight() + 5));
+        timer = new Timer(GameState.getInstance().getDELAY(), e -> repaint(0, 0, DataClass.getInstance().getScreenWidth(), DataClass.getInstance().getScreenHeight() + 5));
         timer.start();
     }
 

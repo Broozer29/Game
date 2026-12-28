@@ -22,8 +22,6 @@ public abstract class Laserbeam {
     private double angleRadians;      // Angle in radians for calculations
 
     protected static final float scale = 1; // This should remain at 1 for now
-    protected static int screenWidth = DataClass.getInstance().getWindowWidth();
-    protected static int screenHeight = DataClass.getInstance().getWindowHeight();
     protected static int padding = 50; // Used to ensure that the laserbeam goes beyond the screen window
     public static int bodyWidth = 64;
     protected boolean visible;
@@ -143,7 +141,7 @@ public abstract class Laserbeam {
     // Method to calculate the end point based on the angle
     protected Point calculateEndPoint(double angleRadians) {
         // Extend the laser beam beyond the screen in the direction of angleRadians
-        double maxDistance = Math.hypot(screenWidth, screenHeight) + padding;
+        double maxDistance = Math.hypot(DataClass.getInstance().getWindowWidth(), DataClass.getInstance().getWindowHeight()) + padding;
 
         double endX = originPoint.getX() + Math.cos(angleRadians) * maxDistance;
         double endY = originPoint.getY() + Math.sin(angleRadians) * maxDistance;

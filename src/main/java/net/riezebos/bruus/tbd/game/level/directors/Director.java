@@ -316,7 +316,7 @@ public class Director {
         int xCoordinate = DataClass.getInstance().getWindowWidth() + Math.round(enemyEnums.getBaseWidth() * 0.88f);
         int yCoordinate = DataClass.getInstance().getPlayableWindowMaxHeight() / 2;
 
-        if (enemyEnums.equals(EnemyEnums.BlueBoss)) {
+        if (enemyEnums.equals(EnemyEnums.BlueBoss) || enemyEnums.equals(EnemyEnums.GravityBoss)) {
             xCoordinate = Math.round((DataClass.getInstance().getWindowWidth() * 0.5f));
             AnimationManager.getInstance().addUpperAnimation(createWarpInAnimation(xCoordinate, yCoordinate));
         } else if(enemyEnums.equals(EnemyEnums.FinalBoss)){
