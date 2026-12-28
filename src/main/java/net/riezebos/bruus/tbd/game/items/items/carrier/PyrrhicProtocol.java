@@ -33,7 +33,7 @@ public class PyrrhicProtocol extends Item {
         explosionSpriteConfig.setxCoordinate(gameObject.getXCoordinate());
         explosionSpriteConfig.setyCoordinate(gameObject.getYCoordinate());
         explosionSpriteConfig.setScale(1);
-        explosionSpriteConfig.setImageType(ImageEnums.CarrierDroneExplosion);
+        explosionSpriteConfig.setImageEnum(ImageEnums.CarrierDroneExplosion);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(explosionSpriteConfig, 2, false);
         ExplosionConfiguration explosionConfiguration = new ExplosionConfiguration(true,

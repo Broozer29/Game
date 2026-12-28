@@ -32,7 +32,7 @@ public class CarrierBoss extends Enemy {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 2, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(ImageEnums.BossExplosion);
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.BossExplosion);
         destroyedExplosionfiguration.getSpriteConfiguration().setScale(4);
 
 

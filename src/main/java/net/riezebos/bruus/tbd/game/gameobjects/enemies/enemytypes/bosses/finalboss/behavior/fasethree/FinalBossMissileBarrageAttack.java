@@ -111,7 +111,7 @@ public class FinalBossMissileBarrageAttack implements BossActionable {
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.WarpIn); //vervangen met de daadwerkelijke anim
+        spriteConfiguration.setImageEnum(ImageEnums.WarpIn); //vervangen met de daadwerkelijke anim
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         attackingAnimation = new SpriteAnimation(spriteAnimationConfiguration);

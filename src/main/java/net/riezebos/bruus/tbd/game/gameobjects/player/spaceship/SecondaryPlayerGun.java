@@ -48,7 +48,7 @@ public abstract class SecondaryPlayerGun {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
-        spriteConfiguration.setImageType(imageEnums);
+        spriteConfiguration.setImageEnum(imageEnums);
         spriteConfiguration.setScale(scale);
 
         return new SpriteAnimationConfiguration(spriteConfiguration, 2, loop);

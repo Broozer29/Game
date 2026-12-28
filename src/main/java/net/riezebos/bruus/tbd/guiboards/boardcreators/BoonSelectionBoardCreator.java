@@ -217,7 +217,7 @@ public class BoonSelectionBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(scale);
-        spriteConfiguration.setImageType(imageEnums);
+        spriteConfiguration.setImageEnum(imageEnums);
         return spriteConfiguration;
     }
 

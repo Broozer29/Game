@@ -41,7 +41,7 @@ public class GUITextCollection implements Actionable {
             if (stringChar != ' ') {
                 ImageEnums imageType = ImageEnums.fromChar(stringChar); // convert char to Letter enum
                 SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-                spriteConfiguration.setImageType(imageType);
+                spriteConfiguration.setImageEnum(imageType);
                 spriteConfiguration.setxCoordinate(startingXCoordinate + Math.round(((kernelDistance * i) * scale)));
                 spriteConfiguration.setyCoordinate(startingYCoordinate);
                 spriteConfiguration.setScale(scale);
@@ -92,7 +92,7 @@ public class GUITextCollection implements Actionable {
         spriteConfiguration.setxCoordinate(firstComponent.getXCoordinate());
         spriteConfiguration.setyCoordinate(firstComponent.getYCoordinate());
         spriteConfiguration.setScale(firstComponent.getScale());
-        spriteConfiguration.setImageType(firstComponent.getSpriteConfiguration().getImageType());
+        spriteConfiguration.setImageEnum(firstComponent.getSpriteConfiguration().getImageType());
 
 
         MenuButton newFirstcomponent = new MenuButton(spriteConfiguration);

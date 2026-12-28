@@ -65,7 +65,7 @@ public class PlasmaBarrierStorm extends SpecialAttack {
 
     public static PlasmaBarrierStorm createEffect(SpaceShip owner) {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-        spriteConfiguration.setImageType(ImageEnums.CalmInChaosEffect);
+        spriteConfiguration.setImageEnum(ImageEnums.CalmInChaosEffect);
         spriteConfiguration.setxCoordinate(-500);
         spriteConfiguration.setyCoordinate(-500);
         spriteConfiguration.setScale(1);

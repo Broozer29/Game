@@ -50,7 +50,7 @@ public class SpecialAttackDrone extends Drone {
             float scale = 0.4f;
             orbitingLingeringFlame.setxCoordinate(this.getCenterXCoordinate());
             orbitingLingeringFlame.setyCoordinate(this.getCenterYCoordinate());
-            orbitingLingeringFlame.setImageType(ImageEnums.ModuleScorchFlames);
+            orbitingLingeringFlame.setImageEnum(ImageEnums.ModuleScorchFlames);
             orbitingLingeringFlame.setScale(scale);
 
             SpaceShip spaceship = (SpaceShip) this.ownerOrCreator;

@@ -50,7 +50,7 @@ public class SpaceStationBurstMissilesAttack implements BossActionable {
             spriteConfiguration.setScale(1.5f);
             spriteConfiguration.setxCoordinate(BASE_ORIGIN_POINTS[i].getX());
             spriteConfiguration.setyCoordinate(BASE_ORIGIN_POINTS[i].getY());
-            spriteConfiguration.setImageType(ImageEnums.Charging);
+            spriteConfiguration.setImageEnum(ImageEnums.Charging);
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, false);
             SpriteAnimation chargingAnimation = new SpriteAnimation(spriteAnimationConfiguration);

@@ -43,7 +43,7 @@ public class FireFighterPrimaryGun extends PrimaryPlayerGun {
             SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
             spriteConfiguration.setxCoordinate(xCoordinate);
             spriteConfiguration.setyCoordinate(yCoordinate);
-            spriteConfiguration.setImageType(ImageEnums.FireFighterFlameThrowerAppearing);
+            spriteConfiguration.setImageEnum(ImageEnums.FireFighterFlameThrowerAppearing);
 
             float damage = owner.getDamage() * fireFighterBonusDamageRatio;
 

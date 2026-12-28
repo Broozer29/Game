@@ -437,7 +437,7 @@ public class ShopBoard extends JPanel implements TimerHolder {
             spriteConfiguration.setxCoordinate(xCoordinate);
             spriteConfiguration.setyCoordinate(yCoordinate);
             spriteConfiguration.setScale(scale);
-            spriteConfiguration.setImageType(itemMap.get(itemEnum).getItemEnum().getItemIcon());
+            spriteConfiguration.setImageEnum(itemMap.get(itemEnum).getItemEnum().getItemIcon());
 
             GUIComponent itemComponent = new DisplayOnly(spriteConfiguration);
             itemComponent.setImageDimensions(itemSize, itemSize);
@@ -967,7 +967,7 @@ public class ShopBoard extends JPanel implements TimerHolder {
             spriteConfiguration.setxCoordinate(item.getXCoordinate());
             spriteConfiguration.setyCoordinate(item.getYCoordinate());
             spriteConfiguration.setScale(1 * DataClass.getInstance().getResolutionFactor());
-            spriteConfiguration.setImageType(ImageEnums.SelectNewClassAnimation); //placeholder
+            spriteConfiguration.setImageEnum(ImageEnums.SelectNewClassAnimation); //placeholder
 
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, false);

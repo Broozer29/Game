@@ -29,7 +29,7 @@ public class BossHealthBar extends Sprite {
 
     private void initBars() {
         SpriteConfiguration backgroundSpriteConfig = new SpriteConfiguration();
-        backgroundSpriteConfig.setImageType(ImageEnums.BossHealthBarBackground);
+        backgroundSpriteConfig.setImageEnum(ImageEnums.BossHealthBarBackground);
         backgroundSpriteConfig.setScale(this.scale);
         backgroundSpriteConfig.setxCoordinate(this.xCoordinate);
         backgroundSpriteConfig.setyCoordinate(this.yCoordinate);
@@ -39,7 +39,7 @@ public class BossHealthBar extends Sprite {
         blackBackgroundBar.addYOffset(Math.round(81 * this.scale));
 
         SpriteConfiguration redSpriteConfig = new SpriteConfiguration();
-        redSpriteConfig.setImageType(ImageEnums.BossHealthBarRed);
+        redSpriteConfig.setImageEnum(ImageEnums.BossHealthBarRed);
         redSpriteConfig.setScale(this.scale);
         redSpriteConfig.setxCoordinate(this.xCoordinate);
         redSpriteConfig.setyCoordinate(this.yCoordinate);

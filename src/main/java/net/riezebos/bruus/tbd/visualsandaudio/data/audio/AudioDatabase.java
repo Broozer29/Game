@@ -290,6 +290,7 @@ public class AudioDatabase {
         put(AudioEnums.SpecialAttackFinishedCharging, 2);
         put(AudioEnums.SpaceStationBlastingOff, 3);
         put(AudioEnums.SpaceStationChargingUpMovement, 3);
+        put(AudioEnums.GravityBossPush, 2);
     }};
 
     private AudioDatabase() {

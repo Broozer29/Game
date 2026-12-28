@@ -48,7 +48,7 @@ public class YellowBossOrb extends Missile {
             spriteConfiguration.setxCoordinate(-500);
             spriteConfiguration.setyCoordinate(-500);
             spriteConfiguration.setScale(1);
-            spriteConfiguration.setImageType(ImageEnums.YellowBossHealCollision);
+            spriteConfiguration.setImageEnum(ImageEnums.YellowBossHealCollision);
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, false);
             SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
@@ -59,7 +59,7 @@ public class YellowBossOrb extends Missile {
             spriteConfiguration.setxCoordinate(-500);
             spriteConfiguration.setyCoordinate(-500);
             spriteConfiguration.setScale(0.65f);
-            spriteConfiguration.setImageType(ImageEnums.YellowBossVoidCollision);
+            spriteConfiguration.setImageEnum(ImageEnums.YellowBossVoidCollision);
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, true);
             SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
             //Debuff the player or player friendly objects

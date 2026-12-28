@@ -442,7 +442,7 @@ public class BackgroundManager {
         SpriteConfiguration newConfig = new SpriteConfiguration();
         newConfig.setxCoordinate(xCoordinate);
         newConfig.setyCoordinate(yCoordinate);
-        newConfig.setImageType(imageType);
+        newConfig.setImageEnum(imageType);
         newConfig.setScale(scale);
         return newConfig;
     }

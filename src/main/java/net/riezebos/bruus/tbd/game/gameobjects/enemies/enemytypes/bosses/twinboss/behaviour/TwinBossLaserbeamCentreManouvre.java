@@ -223,7 +223,7 @@ public class TwinBossLaserbeamCentreManouvre implements BossActionable {
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.PinkLaserbeamCharging);
+        spriteConfiguration.setImageEnum(ImageEnums.PinkLaserbeamCharging);
 
         return new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
     }
@@ -358,7 +358,7 @@ public class TwinBossLaserbeamCentreManouvre implements BossActionable {
         spriteConfiguration.setxCoordinate(-100);
         spriteConfiguration.setyCoordinate(-100);
         spriteConfiguration.setScale(1f);
-        spriteConfiguration.setImageType(ImageEnums.SmokeExplosion);
+        spriteConfiguration.setImageEnum(ImageEnums.SmokeExplosion);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         return new SpriteAnimation(spriteAnimationConfiguration);

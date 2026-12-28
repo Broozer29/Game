@@ -113,7 +113,7 @@ public class SettingsWindow {
         spriteConfiguration.setxCoordinate(centerX - scaled(CARD_WIDTH) / 2);
         spriteConfiguration.setyCoordinate(cardTop);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.Square_Card);
+        spriteConfiguration.setImageEnum(ImageEnums.Square_Card);
         card = new ResizableCard(spriteConfiguration, scaled(CARD_WIDTH), scaled(CARD_HEIGHT));
 
         float textScale = resolutionFactor * MenuText.TEXT_SCALE;

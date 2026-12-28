@@ -9,6 +9,7 @@ import net.riezebos.bruus.tbd.game.gameobjects.missiles.*;
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerManager;
 import net.riezebos.bruus.tbd.game.gameobjects.player.spaceship.SpaceShip;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
+import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.movement.Direction;
 import net.riezebos.bruus.tbd.game.movement.MovementConfiguration;
 import net.riezebos.bruus.tbd.game.movement.Point;
@@ -36,7 +37,7 @@ public class RoyalGuardGuardsmen extends Enemy {
     public RoyalGuardGuardsmen(SpriteAnimationConfiguration spriteConfiguration, EnemyConfiguration enemyConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.destructionAnimation.setAnimationScale(1f);
         this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.15f);
@@ -56,6 +57,7 @@ public class RoyalGuardGuardsmen extends Enemy {
                 pathFinder.setDecreaseBoardBlockAmountBy(1);
             }
         }
+        this.setMaxRotationPerTick(DEFAULT_MAX_ROTATION_PER_TICK);
     }
 
 
@@ -95,6 +97,10 @@ public class RoyalGuardGuardsmen extends Enemy {
     }
 
     private void rotate(){
+        // Caught by the Gravity Boss: its CaughtInGravityEffectForEnemies decides which way the ship faces
+        if (this.getEffectIfExists(EffectIdentifiers.GravityBossCaughtInGravity) != null) {
+            return;
+        }
         if(this.target != null){
             this.rotateGameObjectTowards(target.getCenterXCoordinate(), target.getCenterYCoordinate(), true);
         }

@@ -155,7 +155,7 @@ public class BlueBossSpinningLaserbeamAttack implements BossActionable {
         spriteConfiguration.setScale(2);
         spriteConfiguration.setxCoordinate(enemy.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
-        spriteConfiguration.setImageType(ImageEnums.LaserbeamCharging);
+        spriteConfiguration.setImageEnum(ImageEnums.LaserbeamCharging);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 10, false);
         this.chargingAnimation = new SpriteAnimation(spriteAnimationConfiguration);

@@ -46,7 +46,7 @@ public class InverseRetrieval extends Item {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
-        spriteConfiguration.setImageType(ImageEnums.CarrierWarpExplosion); //placeholder
+        spriteConfiguration.setImageEnum(ImageEnums.CarrierWarpExplosion); //placeholder
         spriteConfiguration.setScale(2);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
@@ -61,7 +61,7 @@ public class InverseRetrieval extends Item {
         freezeSpriteConfig.setxCoordinate(-200);
         freezeSpriteConfig.setyCoordinate(-200);
         freezeSpriteConfig.setScale(1);
-        freezeSpriteConfig.setImageType(ImageEnums.FreezeEffect);
+        freezeSpriteConfig.setImageEnum(ImageEnums.FreezeEffect);
 
         SpriteAnimationConfiguration freezeSpriteAnimConfig = new SpriteAnimationConfiguration(freezeSpriteConfig, 2, true);
         SpriteAnimation freezeAnim = new SpriteAnimation(freezeSpriteAnimConfig);

@@ -78,7 +78,7 @@ public class CarrierBossSpawnPulsingDrones implements BossActionable {
         spriteConfiguration.setxCoordinate(upperRightCorner.getX());
         spriteConfiguration.setyCoordinate(upperRightCorner.getY());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.WarpIn);
+        spriteConfiguration.setImageEnum(ImageEnums.WarpIn);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         upperRightCornerAnimation = new SpriteAnimation(spriteAnimationConfiguration);

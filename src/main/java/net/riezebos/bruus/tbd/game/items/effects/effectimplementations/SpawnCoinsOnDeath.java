@@ -69,7 +69,7 @@ public class SpawnCoinsOnDeath implements EffectInterface {
         spriteConfiguration.setyCoordinate(gameObject.getCenterYCoordinate());
         spriteConfiguration.setxCoordinate(gameObject.getCenterXCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.RotatingCoins);
+        spriteConfiguration.setImageEnum(ImageEnums.RotatingCoins);
 
         BouncingPathFinder bouncingPathFinder = new BouncingPathFinder();
         bouncingPathFinder.setMaxBounces(RotatingCoins.maxBounces);

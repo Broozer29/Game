@@ -57,7 +57,7 @@ public class ElectricDestabilizer extends Item {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.FreezeEffect);
+        spriteConfiguration.setImageEnum(ImageEnums.FreezeEffect);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, true);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

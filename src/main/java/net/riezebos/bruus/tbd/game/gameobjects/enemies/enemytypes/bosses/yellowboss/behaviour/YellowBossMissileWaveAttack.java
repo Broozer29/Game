@@ -89,7 +89,7 @@ public class YellowBossMissileWaveAttack implements BossActionable {
 
     private void initChargingAttackAnimation(Enemy enemy) {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-        spriteConfiguration.setImageType(ImageEnums.Charging);
+        spriteConfiguration.setImageEnum(ImageEnums.Charging);
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getYCoordinate());
         spriteConfiguration.setScale(1);

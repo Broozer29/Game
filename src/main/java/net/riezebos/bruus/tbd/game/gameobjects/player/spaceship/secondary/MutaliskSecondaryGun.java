@@ -59,7 +59,7 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
         spriteConfiguration.setxCoordinate(-500);
         spriteConfiguration.setyCoordinate(-500);
         spriteConfiguration.setScale(0.75f);
-        spriteConfiguration.setImageType(ImageEnums.MutaliskChargeUp);
+        spriteConfiguration.setImageEnum(ImageEnums.MutaliskChargeUp);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, true);
         this.chargingUpAnimation = new SpriteAnimation(spriteAnimationConfiguration);
@@ -140,7 +140,7 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
         spriteConfiguration.setxCoordinate(owner.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(owner.getCenterYCoordinate());
         spriteConfiguration.setScale(2.75f);
-        spriteConfiguration.setImageType(ImageEnums.MutaliskExplosion);
+        spriteConfiguration.setImageEnum(ImageEnums.MutaliskExplosion);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, false);
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(damage, true, true, false, false, false, true);

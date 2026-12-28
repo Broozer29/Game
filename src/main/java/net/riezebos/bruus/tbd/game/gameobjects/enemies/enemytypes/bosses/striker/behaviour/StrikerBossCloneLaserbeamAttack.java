@@ -179,7 +179,7 @@ public class StrikerBossCloneLaserbeamAttack implements BossActionable {
         spriteConfiguration.setxCoordinate(-100);
         spriteConfiguration.setyCoordinate(-100);
         spriteConfiguration.setScale(1.15f);
-        spriteConfiguration.setImageType(ImageEnums.SmokeExplosion);
+        spriteConfiguration.setImageEnum(ImageEnums.SmokeExplosion);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         return new SpriteAnimation(spriteAnimationConfiguration);
@@ -207,7 +207,7 @@ public class StrikerBossCloneLaserbeamAttack implements BossActionable {
         spriteConfiguration.setxCoordinate(boss.getChargingUpAttackAnimation().getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(boss.getChargingUpAttackAnimation().getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.PinkLaserbeamCharging);
+        spriteConfiguration.setImageEnum(ImageEnums.PinkLaserbeamCharging);
 
         SpriteAnimation chargingAnimation = new SpriteAnimation(new SpriteAnimationConfiguration(spriteConfiguration, 1, false));
         chargingAnimation.setAnimationScale(2f);

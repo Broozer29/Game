@@ -29,7 +29,7 @@ public class Picture extends DisplayOnly {
     private static SpriteConfiguration configurationFor (ImageEnums imageEnum) {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(imageEnum);
+        spriteConfiguration.setImageEnum(imageEnum);
         return spriteConfiguration;
     }
 }

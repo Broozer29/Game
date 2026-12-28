@@ -37,7 +37,7 @@ public class ShurikenMiniBoss extends Enemy {
         this.setAllowedVisualsToRotate(false);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteAnimationConfigurationion.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         initBossDeathExplosions(destroyedExplosionfiguration);
         this.detonateOnCollision = false;

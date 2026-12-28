@@ -93,7 +93,7 @@ public class FinalBoss extends Enemy {
         this.currentHitpoints = this.maxHitPoints;
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 2, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(ImageEnums.BossExplosion);
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.BossExplosion);
         destroyedExplosionfiguration.getSpriteConfiguration().setScale(4);
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.knockbackStrength = 9;
@@ -483,7 +483,7 @@ public class FinalBoss extends Enemy {
         spriteConfiguration.setxCoordinate(-100);
         spriteConfiguration.setyCoordinate(-100);
         spriteConfiguration.setScale(1.15f);
-        spriteConfiguration.setImageType(ImageEnums.SmokeExplosion);
+        spriteConfiguration.setImageEnum(ImageEnums.SmokeExplosion);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         return new SpriteAnimation(spriteAnimationConfiguration);

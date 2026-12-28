@@ -125,7 +125,7 @@ public class GameObjectMover {
     }
 
     //Pushes the object away from the given point. strength is the starting velocity in pixels per frame.
-    public void pushObjectFrom(GameObject gameObject, int xCoordinate, int yCoordinate, float strength) {
+    public void pushObjectAwayFrom(GameObject gameObject, int xCoordinate, int yCoordinate, float strength) {
         if (!canBeMovedByExternalForce(gameObject) || strength <= 0) {
             return;
         }
@@ -145,7 +145,7 @@ public class GameObjectMover {
     }
 
     private boolean canBeMovedByExternalForce(GameObject gameObject) {
-        if (gameObject == null || !gameObject.isVisible() || !gameObject.isAllowedToMove() || gameObject.getMovementConfiguration() == null) {
+        if (gameObject.getMovementConfiguration() == null) {
             return false;
         }
         //Orbiting objects get their movement from the object they orbit, pushing or pulling them would break the orbit

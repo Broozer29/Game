@@ -89,7 +89,7 @@ public class FinalBossStraightLineMissileAttack implements BossActionable {
         spriteConfiguration.setxCoordinate(0);
         spriteConfiguration.setyCoordinate(0);
         spriteConfiguration.setScale(scale);
-        spriteConfiguration.setImageType(MissileEnums.FinalBossChargingMissile.getImageType()); //todo placeholder
+        spriteConfiguration.setImageEnum(MissileEnums.FinalBossChargingMissile.getImageType()); //todo placeholder
 
         MissileConfiguration missileConfiguration = new MissileConfiguration();
         missileConfiguration.setDamage(enemy.getDamage()); //placeholder

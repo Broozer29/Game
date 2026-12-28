@@ -32,7 +32,7 @@ public class VengeanceProtocol extends Item {
         spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
         spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
         spriteConfiguration.setScale(scale);
-        spriteConfiguration.setImageType(ImageEnums.Explosion3);
+        spriteConfiguration.setImageEnum(ImageEnums.Explosion3);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, false);
         ExplosionConfiguration explosionConfiguration = new ExplosionConfiguration(gameObject.isFriendly(), PlayerStats.getInstance().getBaseDamage() * explosionDamageMultiplier,

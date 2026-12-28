@@ -36,7 +36,7 @@ public class RoyalGuardBarricade extends Enemy {
     public RoyalGuardBarricade(SpriteAnimationConfiguration spriteConfiguration, EnemyConfiguration enemyConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.destructionAnimation.setAnimationScale(1f);
         this.attackSpeed = 2 - (EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.2f);
@@ -131,7 +131,7 @@ public class RoyalGuardBarricade extends Enemy {
         spriteConfiguration.setxCoordinate(this.movementConfiguration.getRotation().equals(Direction.LEFT) ? enemy.getXCoordinate() : enemy.getXCoordinate() + enemy.getWidth() + 15);
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.WarpIn);
+        spriteConfiguration.setImageEnum(ImageEnums.WarpIn);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         SpriteAnimation spawnAnimation = new SpriteAnimation(spriteAnimationConfiguration);

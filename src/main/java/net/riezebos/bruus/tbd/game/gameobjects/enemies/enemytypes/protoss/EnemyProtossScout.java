@@ -147,7 +147,7 @@ public class EnemyProtossScout extends Enemy {
         SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
         missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
-        missileSpriteConfiguration.setImageType(missileType.getImageType());
+        missileSpriteConfiguration.setImageEnum(missileType.getImageType());
         missileSpriteConfiguration.setScale(1f);
 
         float movementSpeed = 5f;

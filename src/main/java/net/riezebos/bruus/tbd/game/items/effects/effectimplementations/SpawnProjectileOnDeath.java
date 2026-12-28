@@ -68,7 +68,7 @@ public class SpawnProjectileOnDeath implements EffectInterface {
         spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
         spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
         spriteConfiguration.setScale(gameObject.getScale());
-        spriteConfiguration.setImageType(this.missileImage);
+        spriteConfiguration.setImageEnum(this.missileImage);
 
         MissileConfiguration missileConfiguration = MissileCreator.getInstance().createMissileConfiguration(
                 this.missileType, gameObject.getDamage(), missileImpactImage,

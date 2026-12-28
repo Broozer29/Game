@@ -51,7 +51,7 @@ public class PoisonedBile extends Item {
             spriteConfiguration.setxCoordinate(target.getXCoordinate());
             spriteConfiguration.setyCoordinate(target.getYCoordinate());
             spriteConfiguration.setScale(1);
-            spriteConfiguration.setImageType(ImageEnums.MutaliskPoison);
+            spriteConfiguration.setImageEnum(ImageEnums.MutaliskPoison);
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, true);
             SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

@@ -20,4 +20,13 @@ public enum LevelDifficulty {
             default: return 1.0f;
         }
     }
+
+    public float toCashCarrierCooldownModifier() {
+        switch (this) {
+            case Easy: return 1f;
+            case Medium: return 0.9f;
+            case Hard: return 0.75f;
+            default: return 1.0f;
+        }
+    }
 }

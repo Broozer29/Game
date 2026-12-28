@@ -205,10 +205,96 @@ Built on 2026-12-27; tuning continues.
 **Working concept: the gravity boss.**
 
 **Built so far** (2026-12-27, class `GravityBoss`, a working name): it warps into the centre and
-stays there, pulls every player towards itself at `pullStrengthFraction` (75%) of that player's own
-movement speed through `SpaceShip.applyGravityPull`, and knocks the player back with strength 10 on
-contact. No behaviours yet; it uses the Blue Boss image as a placeholder. Next: the pull on
-projectiles and enemies, then the behaviours one by one.
+stays there, pulls every player towards itself through `SpaceShip.applyGravityPull`, and knocks the
+player back with strength 10 on contact. The pull is a fraction of that player's own movement speed
+that grows with closeness: 35% at 900 pixels or more, 85% right next to the boss, squared in between
+so it stays mild at a distance and climbs quickly near the boss (2026-12-28). Its sprite is a light-grey
+gravity well (4 spiralling winds sucked into a solid dark core) from a 24-frame spritesheet made by
+`tools/sprites/GravityWellGenerator.java`. It is colourless on purpose: the animation is purely
+visual, and a colour would suggest it has to be dodged; bullets, enemies and players must stay
+clearly visible on top of it;
+the solid core keeps the pixel hitbox steady, the winds around it only partly count as hitbox. The 5
+behaviours exist as barebone classes in `gravityboss/behaviour` (`GravityBossEdgeProjectiles`,
+`GravityBossOrbStream`, `GravityBossPush`, `GravityBossRotatingLaserbeam`,
+`GravityBossSpawnPulledShips`), copied from `BossAttackTemplateForDev`: each plays the `WarpIn`
+placeholder animation and calls an empty action method (2026-12-28). Bruus sets cooldowns, priorities
+and other attack settings himself.
+
+Behaviour 1, the edge projectiles, is built (2026-12-28): implosion orbs
+(`MissileEnums.GravityBossImplosionOrb`, a `GenericMissile` with a non-looping animation, not allowed
+to move, not destructable) rain down everywhere outside an ellipse around the boss (`safeRadiusX` 600,
+`safeRadiusY` 380; changed from a circle of 600 on 2026-12-30, because the circle reached past the top and bottom
+of the 1077-pixel-high window, leaving no orbs above or below the boss). The
+rain lasts the whole fight and runs alongside the other attacks, like the Yellow Boss's orbs: it is
+not in the behaviour list, `GravityBoss.fireAction` calls `GravityBossEdgeProjectiles.rain` every
+tick. The picture is raindrops on a puddle: constant impact points that
+blanket the area evenly, never a downpour on one side and a dribble on the other. Even spread: the
+area outside the circle is a grid of `cellSize` cells, visited in a shuffled order (every cell once
+before any cell again), each visit dropping one orb at a random spot in the cell. The spawn rate is
+`cellVisitsPerSecond` per cell, so the density stays the same on wider screens. The orb frames are a
+placeholder (Energy Circle) until Bruus adds the real sprite.
+
+Behaviour 2, the orb stream, is built (2026-12-28): like the edge projectiles it is not in the behaviour list;
+`GravityBoss.fireAction` calls `GravityBossOrbStream.activateBehaviour` every tick, the way the Final Boss runs
+`FinalBossPeriodicMissileBarrage`. Every `attackCooldown` a `DefaultLaserBullet` spawns in the edge field (outside
+`safeRadiusX`/`safeRadiusY`, kept equal to the edge projectiles' values) and is pulled in a straight line into the boss centre: the
+Final Boss's phase one barrage in reverse, with far fewer bullets. The pull is a `GravitationalPullEffectForMissiles` on each
+bullet: it starts slow, adds `pullSpeedModifierPerSecond` to the bullet's speed modifier for every second of
+pulling (up to `maximumPullSpeedModifier`), and makes the bullet disappear at the centre. Effects are checked
+only every `EFFECT_UPDATE_INTERVAL` (15) ticks, so the speed rises in small steps, and a bullet disappears as soon
+as it would reach the centre before the next check, rather than flying through it.
+Hidden aiming: a fraction (`aimedBulletChance`) of the bullets spawns behind a random player, seen from the boss,
+at an angle that makes the path pass `minimumAimOffset` to `maximumAimOffset` pixels beside that player, never
+straight through them. The intent is that it makes a difference without players noticing until they have fought
+the boss a few times. When there is no room behind the player inside the field, the bullet spawns at a random
+spot in the field instead. All rates, speeds and aiming values are placeholders for Bruus to tune.
+
+Behaviour 3, the push, is built (2026-12-29): `GravityBossPush` starts `AudioEnums.GravityBossPush` and waits
+`chargeDuration` (0.6 s, the moment of the thump in the sound), then shows a ripple and pushes everything at once:
+every player through `SpaceShip.applyKnockback` (with the boss centre as the collision point) and every enemy
+except the boss through `GameObjectMover.pushObjectFrom`. Missiles are not pushed. The strength is a base value
+plus an amount per boss defeated (`LevelManager.getBossDifficultyLevel()`). The pulled ships are pushed straight
+outwards, along their own path, so they keep heading for the boss. The ripple (`ImageEnums.GravityBossPushWave`)
+is a drop in still water: a light crest and a dark trough at low alpha, with no colour of its own, because PNG
+frames cannot distort what lies behind them. The game keeps every frame in memory and stores scaled copies, so
+the frames are 720 pixels at scale 1 and the ripple fades out around the boss instead of crossing the whole screen;
+the push itself reaches everything. Sound and frames are made by `tools/audio/GravityPushSoundGenerator.java` and
+`tools/sprites/GravityPushWaveGenerator.java`. Strengths and cooldown are placeholders.
+
+Behaviour 5, the pulled ships, is built (2026-12-29): `GravityBossSpawnPulledShips` plays its placeholder
+animation and spawns `shipsPerWave` ships from the pool below, of the tribe of the last regular level
+(`LevelManager.getLastRegularLevelEnemyTribe()`, kept through boss levels; Pirates before any level). Each ship
+appears on a random spot along the screen edge with `outsideScreenFraction` of it outside the screen (below 1,
+or the out-of-bounds check removes it), keeps its own attacks, and gets a `StraightLinePathFinder` to the boss
+centre at `movementSpeedMultiplier` of its own speed. Ships that fire only once their `HoverPathFinder` is done
+(Seeker, Tazer, Energizer, Devourer, Guardian) keep `allowedToFire` true without one, so they fire while they
+move. `GravityBoss.fireAction` calls `detonateShipsTouchingBoss` every tick: a ship that touches the boss
+detonates through `EnemyManager.detonateEnemy` (explosion animation and sound, no rewards). The ships are owned
+by the boss, so that check ignores the owner rule. Caught, not suicidal (2026-12-29): a ship flying
+nose-first into the boss read as a suicide attack. `CaughtInGravityEffectForEnemies` turns every ship away from the boss (it
+seems to flee while being dragged backwards; the path is radial, so the angle is worked out once) and switches
+`allowedToFire` so a ship fires only at a player within `attackRange` and within `fieldOfViewDegrees` of the
+direction away from the boss. A player between a ship and the boss is behind it and safe; a ship fires back once it
+has been dragged past the player. The spawn rotation (LEFT/RIGHT) also points away from the boss, so the Barricade's
+minions appear on the outer side. The Flamer ignores `allowedToFire` and is only turned around.
+Ships that aim at the player (`aimingShips`: Seeker, Tazer, Devourer, Guardian, Guardsmen, Barricade) face the
+player while they may fire and turn back to the escape direction once the player is out of range or behind them;
+the Flamer (an area attack around itself) keeps facing away. Effects update only every 15 ticks, so
+`detonateShipsTouchingBoss` also calls `CaughtInGravityEffect.updateFacing` every tick for smooth turning. Turning is capped
+(2026-12-30): each ship gets `GameObject.setMaxRotationPerTick(maxRotationPerTick)` (10 degrees), so it turns
+towards the player and back instead of snapping. The cap is set after the first facing, so a ship still spawns
+facing the right way. The
+Guardsmen rotates itself every tick, so `RoyalGuardGuardsmen.rotate()` leaves the facing to the effect. Not built yet: the damaging Bomba-sized explosion on
+contact described below, and the pull on the ships' bullets. Wave size, speed and cooldown are placeholders.
+
+Behaviour 4, the rotating laserbeam, is built (2026-12-28): a near copy of
+`SpaceStationLaserbeamAttack` with 3 pink beams (`LaserbeamConfiguration(false, …)`, no knockback) from the
+boss centre. The Space Station turns its beams with its rotating sprite frames; the gravity boss
+sprite does not rotate, so `GravityBossRotatingLaserbeam` gives each beam its own starting angle from the
+`startingAngleDegrees` list (0, 120, 240; one entry per beam, so adding an angle adds a beam) and adds
+`rotationPerUpdate` degrees to every beam each update, wrapping around below 0 and above 360. The rotation
+starts when the charge-up starts, so the indicators show exactly where the beams appear. Rotation per update,
+duration, cooldown and priority are placeholders for Bruus to tune. Next: the pull on projectiles and enemies, then the behaviours one by one.
 
 - Sits in the centre and barely moves, like the Blue Boss.
 - Constantly pulls the player slowly towards itself. The player moves slightly faster than the pull,
@@ -234,7 +320,7 @@ projectiles and enemies, then the behaviours one by one.
     centre.
   This solves the conflict between pulling every bullet in and keeping the edges off-limits.
 - A push attack: telegraphed by a sound effect (like the Space Station's blast-off sound), the boss
-  pushes the player away towards the crowded edges. Its strength scales with
+  pushes the players and the enemies (not missiles; decided 2026-12-29) away towards the crowded edges. Its strength scales with
   `LevelManager.getBossDifficultyLevel()`, like other boss behaviours: early on it
   is a positioning test (a player close to the boss when the sound plays lands safely mid-field),
   and later it becomes damage the player can only reduce, not avoid.
@@ -260,11 +346,12 @@ projectiles and enemies, then the behaviours one by one.
      - Their movement is replaced by a `StraightLinePathFinder` towards the boss.
      - They fire towards the centre, unless they aim at the closest player; those keep aiming and
        firing at the player.
-     - Allowed: Seeker, Energizer, Bulldozer, Flamer, Devourer, Guardian, Barricade, Guardsmen,
-       Shieldbearer, and the Mutalisk (a small Zerg ship) in place of the Queen. Not allowed: Tazer,
-       Bomba, Queen (egg-laying), Flagbearer, Captain, Grenadier. Royal Guard ships whose spawn
-       requirement in `EnemyEnums` is set very high are unfinished shells and are not spawned
-       either.
+     - Rule (2026-12-29, replaces an earlier hand-picked list that also left out Tazer and Bomba):
+       every Medium ship of the tribe, except the Queen (egg-laying), the Royal Guard Captain, the
+       Flagbearer, and the Energizer and Bomba (they fire in a fixed direction, not at the player, so
+       they can't turn to fire back), plus the Mutalisk (a Small Zerg ship). Ships whose spawn requirement in
+       `EnemyEnums` the player has not reached yet are skipped too, which leaves out the unfinished
+       shells (Tazer and Grenadier, set very high).
      - The minions of the Bulldozer and the Barricade are not pulled.
      - A ship that reaches the boss detonates in an explosion that damages the player. It is easy to
        dodge and only hurts a player close by: about the size of a Bomba missile explosion.

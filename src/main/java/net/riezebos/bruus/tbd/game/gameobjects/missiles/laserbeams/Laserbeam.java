@@ -114,7 +114,7 @@ public abstract class Laserbeam {
         laserBodyConfig.setxCoordinate((int) posX);
         laserBodyConfig.setyCoordinate((int) posY);
         laserBodyConfig.setScale(scale);
-        laserBodyConfig.setImageType(imageType);
+        laserBodyConfig.setImageEnum(imageType);
 
         SpriteAnimationConfiguration bodyAnimConfig = new SpriteAnimationConfiguration(laserBodyConfig, 1, true);
         SpriteAnimation laserBodyPart = new SpriteAnimation(bodyAnimConfig);

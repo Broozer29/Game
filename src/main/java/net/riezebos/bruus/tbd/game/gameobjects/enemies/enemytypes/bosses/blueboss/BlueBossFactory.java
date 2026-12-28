@@ -58,7 +58,7 @@ public class BlueBossFactory extends Enemy {
         super(spriteConfig, enemyConfiguration, movementConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfig.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.allowedToMove = false;
         this.attackSpeed = 1.5f;
@@ -167,7 +167,7 @@ public class BlueBossFactory extends Enemy {
         spriteConfiguration1.setxCoordinate(this.getCenterXCoordinate());
         spriteConfiguration1.setyCoordinate(this.getCenterYCoordinate());
         spriteConfiguration1.setScale(1);
-        spriteConfiguration1.setImageType(ImageEnums.WarpIn);
+        spriteConfiguration1.setImageEnum(ImageEnums.WarpIn);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration1, 2, false);
         SpriteAnimation spawnAnimation = new SpriteAnimation(spriteAnimationConfiguration);
@@ -326,7 +326,7 @@ public class BlueBossFactory extends Enemy {
         spriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
         spriteConfiguration.setScale(3);
-        spriteConfiguration.setImageType(ImageEnums.LaserbeamCharging);
+        spriteConfiguration.setImageEnum(ImageEnums.LaserbeamCharging);
 
         chargingAnimation = new SpriteAnimation(new SpriteAnimationConfiguration(spriteConfiguration, 1, false));
         chargingAnimation.setAnimationScale(3f);

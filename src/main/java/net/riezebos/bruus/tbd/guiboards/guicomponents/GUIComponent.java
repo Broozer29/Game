@@ -45,7 +45,7 @@ public class GUIComponent extends Sprite implements Actionable{
 
     public void setNewImage(ImageEnums newImage){
         this.imageEnum = newImage;
-        this.spriteConfiguration.setImageType(newImage);
+        this.spriteConfiguration.setImageEnum(newImage);
         super.setImage(imageEnum);
     }
 

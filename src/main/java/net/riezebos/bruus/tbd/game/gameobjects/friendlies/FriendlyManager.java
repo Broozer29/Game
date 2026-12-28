@@ -261,7 +261,7 @@ public class FriendlyManager {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(portalXCoordinate);
         spriteConfiguration.setyCoordinate(portalYCoordinate);
-        spriteConfiguration.setImageType(ImageEnums.Portal5);
+        spriteConfiguration.setImageEnum(ImageEnums.Portal5);
         spriteConfiguration.setScale(0.75f);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
@@ -277,7 +277,7 @@ public class FriendlyManager {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(portalXCoordinate);
         spriteConfiguration.setyCoordinate(portalYCoordinate);
-        spriteConfiguration.setImageType(ImageEnums.RedPortal);
+        spriteConfiguration.setImageEnum(ImageEnums.RedPortal);
         spriteConfiguration.setScale(0.5f);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);

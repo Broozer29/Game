@@ -236,7 +236,7 @@ public class CaptainPrimaryGun extends PrimaryPlayerGun {
         spriteConfiguration.setxCoordinate(-300);
         spriteConfiguration.setyCoordinate(-300);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.Charging);
+        spriteConfiguration.setImageEnum(ImageEnums.Charging);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, true);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

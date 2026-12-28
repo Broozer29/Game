@@ -28,7 +28,7 @@ public class SpaceStationBoss extends Enemy {
         super(spriteAnimationConfigurationion, enemyConfiguration, movementConfiguration);
         this.setAllowedVisualsToRotate(false);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteAnimationConfigurationion.getSpriteConfiguration(), 2, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(ImageEnums.BossExplosion);
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.BossExplosion);
         destroyedExplosionfiguration.getSpriteConfiguration().setScale(4);
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
 

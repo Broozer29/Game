@@ -23,13 +23,14 @@ public class Scourge extends Enemy {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 3, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.destructionAnimation.setAnimationScale(this.scale);
         this.detonateOnCollision = true;
         this.knockbackStrength = 10 + Math.round(EnemyManager.getInstance().getEnemyDifficultyModifier());
         this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.15f);
         this.firstDetectionRange = 240 + Math.round(EnemyManager.getInstance().getEnemyDifficultyModifier() * 10f);
+        this.setMaxRotationPerTick(DEFAULT_MAX_ROTATION_PER_TICK);
     }
 
     @Override

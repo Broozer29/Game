@@ -69,7 +69,7 @@ public class MissileDrone extends Drone {
         SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
         missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
-        missileSpriteConfiguration.setImageType(missileType.getImageType());
+        missileSpriteConfiguration.setImageEnum(missileType.getImageType());
         missileSpriteConfiguration.setScale(1f);
 
         Direction rotation = Direction.RIGHT;

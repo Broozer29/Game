@@ -22,7 +22,7 @@ public class Flamer extends Enemy {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.attackSpeed = 5 - (EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.3f);
         this.detonateOnCollision = false;
@@ -59,7 +59,7 @@ public class Flamer extends Enemy {
         float scale = 1.25f + (EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.05f);
 
         missileSpriteConfiguration.setScale(scale);
-        missileSpriteConfiguration.setImageType(ImageEnums.EnergyCircle);
+        missileSpriteConfiguration.setImageEnum(ImageEnums.EnergyCircle);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(missileSpriteConfiguration, 2, false);
 

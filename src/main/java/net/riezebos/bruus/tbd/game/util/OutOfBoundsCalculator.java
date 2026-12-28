@@ -1,7 +1,7 @@
 package net.riezebos.bruus.tbd.game.util;
 
 import net.riezebos.bruus.tbd.game.gameobjects.GameObject;
-import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.minibosses.CircularBoss;
+import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.minibosses.CircularMiniBoss;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.minibosses.MotherShipDrone;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.protoss.EnemyProtossScout;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.protoss.EnemyProtossShuttle;
@@ -38,7 +38,7 @@ public class OutOfBoundsCalculator {
             }
         }
 
-        if (gameObject instanceof GenericMissile missile && missile.getOwnerOrCreator() != null && missile.getOwnerOrCreator() instanceof CircularBoss) {
+        if (gameObject instanceof GenericMissile missile && missile.getOwnerOrCreator() != null && missile.getOwnerOrCreator() instanceof CircularMiniBoss) {
             return true;
         }
 

@@ -52,7 +52,7 @@ public class PlasmaShot extends GenericMissile {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(origin.getXCoordinate());
         spriteConfiguration.setyCoordinate(origin.getYCoordinate());
-        spriteConfiguration.setImageType(ImageEnums.PlasmaLauncherMissile);
+        spriteConfiguration.setImageEnum(ImageEnums.PlasmaLauncherMissile);
         spriteConfiguration.setScale(0.6f);
 
         int movementSpeed = 6;

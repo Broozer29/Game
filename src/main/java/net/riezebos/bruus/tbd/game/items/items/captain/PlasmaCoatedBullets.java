@@ -59,7 +59,7 @@ public class PlasmaCoatedBullets extends Item {
         spriteConfiguration.setxCoordinate(target.getXCoordinate());
         spriteConfiguration.setyCoordinate(target.getYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.PlasmaCoatedDebuff);
+        spriteConfiguration.setImageEnum(ImageEnums.PlasmaCoatedDebuff);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, true);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

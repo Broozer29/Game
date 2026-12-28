@@ -40,7 +40,7 @@ public class ExplosiveLaserbeams extends Item {
     private Explosion createExplosion(GameObject applier, GameObject target, CollisionInfo collisionInfo){
         float damage = target.getDamage() * quantity;
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-        spriteConfiguration.setImageType(ImageEnums.Explosion5);
+        spriteConfiguration.setImageEnum(ImageEnums.Explosion5);
         spriteConfiguration.setxCoordinate(applier.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(applier.getCenterYCoordinate());
         spriteConfiguration.setScale(3f);

@@ -59,7 +59,7 @@ public class AnimationManager {
 		spriteConfiguration.setxCoordinate(xCoordinate);
 		spriteConfiguration.setyCoordinate(yCoordinate);
 		spriteConfiguration.setScale(scale);
-		spriteConfiguration.setImageType(animationType);
+		spriteConfiguration.setImageEnum(animationType);
 		SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, infiniteLoop);
 		return new SpriteAnimation(spriteAnimationConfiguration);
 	}
@@ -109,7 +109,7 @@ public class AnimationManager {
 		spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
 		spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
 		spriteConfiguration.setScale(1);
-		spriteConfiguration.setImageType(ImageEnums.LevelUpAnimation);
+		spriteConfiguration.setImageEnum(ImageEnums.LevelUpAnimation);
 
 		SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, false);
 		SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

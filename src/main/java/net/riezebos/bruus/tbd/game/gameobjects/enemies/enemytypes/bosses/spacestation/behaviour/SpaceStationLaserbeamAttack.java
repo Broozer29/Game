@@ -216,7 +216,7 @@ public class SpaceStationLaserbeamAttack implements BossActionable {
             spriteConfiguration.setScale(1);
             spriteConfiguration.setxCoordinate(BASE_ORIGIN_POINTS[i].getX());
             spriteConfiguration.setyCoordinate(BASE_ORIGIN_POINTS[i].getY());
-            spriteConfiguration.setImageType(ImageEnums.LaserbeamCharging);
+            spriteConfiguration.setImageEnum(ImageEnums.LaserbeamCharging);
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 10, false);
             SpriteAnimation chargingAnimation = new SpriteAnimation(spriteAnimationConfiguration);

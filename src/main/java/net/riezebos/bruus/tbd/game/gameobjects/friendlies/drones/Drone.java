@@ -46,7 +46,7 @@ public abstract class Drone extends GameObject {
         spriteConfiguration.setxCoordinate(this.getXCoordinate());
         spriteConfiguration.setyCoordinate(this.getYCoordinate());
         spriteConfiguration.setScale(0.75f);
-        spriteConfiguration.setImageType(ImageEnums.ProtossDestroyedExplosion);
+        spriteConfiguration.setImageEnum(ImageEnums.ProtossDestroyedExplosion);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         this.destructionAnimation = new SpriteAnimation(spriteAnimationConfiguration);
@@ -104,7 +104,7 @@ public abstract class Drone extends GameObject {
         electroShredSpriteConfig.setxCoordinate(this.getCenterXCoordinate());
         electroShredSpriteConfig.setyCoordinate(this.getCenterYCoordinate());
         SpaceShip spaceShip = (SpaceShip) this.ownerOrCreator;
-        electroShredSpriteConfig.setImageType(spaceShip.getElectroShredImageEnum());
+        electroShredSpriteConfig.setImageEnum(spaceShip.getElectroShredImageEnum());
         electroShredSpriteConfig.setScale(scale);
         float damage = (spaceShip.getSpecialAttackDamage() * CaptainSecondaryGun.electroShredBonusDamageModifier) * spaceShip.getDroneDamageModifier();
 

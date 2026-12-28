@@ -41,7 +41,7 @@ public class StrikerBossCallingInTheTroops implements BossActionable {
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.CallForHelp);
+        spriteConfiguration.setImageEnum(ImageEnums.CallForHelp);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
         SpriteAnimation callForHelpAnimation = new SpriteAnimation(spriteAnimationConfiguration);

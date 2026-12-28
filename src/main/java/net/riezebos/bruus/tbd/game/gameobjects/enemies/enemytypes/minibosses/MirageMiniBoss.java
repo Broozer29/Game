@@ -39,7 +39,7 @@ public class MirageMiniBoss extends Enemy {
     public MirageMiniBoss(SpriteAnimationConfiguration spriteAnimationConfigurationion, EnemyConfiguration enemyConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteAnimationConfigurationion, enemyConfiguration, movementConfiguration);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteAnimationConfigurationion.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         initBossDeathExplosions(destroyedExplosionfiguration);
         this.detonateOnCollision = false;
@@ -183,7 +183,7 @@ public class MirageMiniBoss extends Enemy {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
-        spriteConfiguration.setImageType(ImageEnums.SmokeExplosion);
+        spriteConfiguration.setImageEnum(ImageEnums.SmokeExplosion);
         spriteConfiguration.setScale(1);
 
         SpriteAnimationConfiguration cloneAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);

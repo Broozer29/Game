@@ -230,7 +230,7 @@ public class GameBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(1 * DataClass.getInstance().getResolutionFactor());
-        spriteConfiguration.setImageType(ImageEnums.EmeraldGem5);
+        spriteConfiguration.setImageEnum(ImageEnums.EmeraldGem5);
 
         GUIComponent emeraldObtainedIcon = new GUIComponent(spriteConfiguration);
         emeraldObtainedIcon.setCenterCoordinates(xCoordinate, yCoordinate);
@@ -330,7 +330,7 @@ public class GameBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(scale);
-        spriteConfiguration.setImageType(imageType);
+        spriteConfiguration.setImageEnum(imageType);
         return spriteConfiguration;
     }
 

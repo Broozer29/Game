@@ -42,7 +42,7 @@ public class MutaliskBile extends Missile {
     private void initDestructionAnimation(MissileConfiguration missileConfiguration) {
         if (missileConfiguration.getDestructionType() != null) {
             SpriteAnimationConfiguration destructionAnimation = new SpriteAnimationConfiguration(this.spriteConfiguration, 2, false);
-            destructionAnimation.getSpriteConfiguration().setImageType(missileConfiguration.getDestructionType());
+            destructionAnimation.getSpriteConfiguration().setImageEnum(missileConfiguration.getDestructionType());
             this.destructionAnimation = new SpriteAnimation(destructionAnimation);
         }
     }
@@ -137,7 +137,7 @@ public class MutaliskBile extends Missile {
         spriteConfig.setxCoordinate(-500);
         spriteConfig.setyCoordinate(-500);
         spriteConfig.setScale(0.35f);
-        spriteConfig.setImageType(ImageEnums.MutaliskMissileExplosion);
+        spriteConfig.setImageEnum(ImageEnums.MutaliskMissileExplosion);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfig, 1, false);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

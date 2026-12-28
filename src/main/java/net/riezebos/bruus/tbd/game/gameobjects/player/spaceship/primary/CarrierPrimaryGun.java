@@ -65,7 +65,7 @@ public class CarrierPrimaryGun extends PrimaryPlayerGun {
         spriteConfiguration.setxCoordinate(owner.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(owner.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(imageType);
+        spriteConfiguration.setImageEnum(imageType);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

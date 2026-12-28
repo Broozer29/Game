@@ -40,7 +40,7 @@ public class Martyrdom extends Item {
         spriteConfiguration.setxCoordinate(-200);
         spriteConfiguration.setyCoordinate(-200);
         spriteConfiguration.setScale(0.4f);
-        spriteConfiguration.setImageType(ImageEnums.MartyrdomAnimation); //Placeholder
+        spriteConfiguration.setImageEnum(ImageEnums.MartyrdomAnimation); //Placeholder
 
         return new SpriteAnimation(new SpriteAnimationConfiguration(spriteConfiguration, 0, true));
     }

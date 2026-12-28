@@ -33,7 +33,7 @@ public class BombasticBarrier extends Item {
 
         float baseDamage = gameObject.getDamage() * (modifierBonus * quantity * GlassCannon.getGlassCannonModifier());
         SpriteConfiguration explosionSpriteConfig = new SpriteConfiguration();
-        explosionSpriteConfig.setImageType(ImageEnums.BombasticBarrierExplosion); //todo placeholder
+        explosionSpriteConfig.setImageEnum(ImageEnums.BombasticBarrierExplosion); //todo placeholder
         explosionSpriteConfig.setxCoordinate(gameObject.getCenterXCoordinate());
         explosionSpriteConfig.setyCoordinate(gameObject.getCenterYCoordinate());
         explosionSpriteConfig.setScale(4f);
@@ -47,7 +47,7 @@ public class BombasticBarrier extends Item {
         freezeEffectSpriteConfig.setxCoordinate(-500); //hacky way to ensure it resizes before being moved unto the screen
         freezeEffectSpriteConfig.setyCoordinate(-500);
         freezeEffectSpriteConfig.setScale(0.3f);
-        freezeEffectSpriteConfig.setImageType(ImageEnums.FreezeEffect);
+        freezeEffectSpriteConfig.setImageEnum(ImageEnums.FreezeEffect);
 
         SpriteAnimationConfiguration explosionSpriteAnimConfig = new SpriteAnimationConfiguration(freezeEffectSpriteConfig, 0, true);
         SpriteAnimation spriteAnimation = new SpriteAnimation(explosionSpriteAnimConfig);

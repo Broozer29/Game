@@ -35,7 +35,7 @@ public class StickyDynamite extends Item {
         if (random.nextFloat() <= chanceToProc) {
             ExplosionConfiguration explosionConfiguration = new ExplosionConfiguration(true, explosionDamage * quantity,  false);
             SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-            spriteConfiguration.setImageType(ImageEnums.StickyDynamiteExplosion);
+            spriteConfiguration.setImageEnum(ImageEnums.StickyDynamiteExplosion);
             spriteConfiguration.setxCoordinate(gameObject.getCenterXCoordinate());
             spriteConfiguration.setyCoordinate(gameObject.getCenterYCoordinate());
             spriteConfiguration.setScale(0.6f);

@@ -180,11 +180,10 @@ public enum EnemyEnums {
             950, 500, 0, 1.75f, 1f, 850, 850,
             0),
 
-    // Placeholder image until it gets its own sprite
     GravityBoss(4400, 9,
             AudioEnums.Alien_Spaceship_Destroyed,
-            ImageEnums.BlueBoss, ImageEnums.BossExplosion, 0, EnemyCategory.Boss, EnemyTribes.Generic, 20,
-            950, 500, 0, 0.15f, 1, 337, 196,
+            ImageEnums.GravityBoss, ImageEnums.BossExplosion, 0, EnemyCategory.Boss, EnemyTribes.Generic, 20,
+            950, 500, 0, 0.15f, 1, 320, 320,
             0),
 
     CarrierBoss(4800, 10,
@@ -260,7 +259,7 @@ public enum EnemyEnums {
 
     CircularMiniBoss(1050, 10,
             AudioEnums.Alien_Spaceship_Destroyed,
-            ImageEnums.DefenderMiniBoss,  //todo before release: replace this placeholder sprite with an actual new boss
+            ImageEnums.CircularMiniBoss,  //todo before release: replace this placeholder sprite with an actual new boss
             ImageEnums.Explosion2, 0, EnemyCategory.MiniBoss, EnemyTribes.Generic, 35,
             50, 100, 1, 1.55f, 1, 250, 250,
             0),

@@ -84,7 +84,7 @@ public class FireShield extends SpecialAttack {
         SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
         missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
-        missileSpriteConfiguration.setImageType(ImageEnums.AlienLaserBeamAnimatedOrange);
+        missileSpriteConfiguration.setImageEnum(ImageEnums.AlienLaserBeamAnimatedOrange);
         missileSpriteConfiguration.setScale(1);
 
 

@@ -127,7 +127,7 @@ public class SpaceStationSpinningAttack implements BossActionable {
 
     private void createShurikensAfterBouncing(Enemy enemy){
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-        spriteConfiguration.setImageType(ImageEnums.WarpIn);
+        spriteConfiguration.setImageEnum(ImageEnums.WarpIn);
         spriteConfiguration.setScale(1);
         spriteConfiguration.setxCoordinate(enemy.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());

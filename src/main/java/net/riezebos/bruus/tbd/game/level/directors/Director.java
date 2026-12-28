@@ -177,7 +177,7 @@ public class Director {
         double timeSinceLastCashCarrier = currentTime - DirectorManager.getInstance().getLastCashCarrierSpawnTime();
 
         // Check for cash carrier spawn conditions
-        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.CashInfusion) == null && randomNumber <= spawnCashCarrierChance && timeSinceLastCashCarrier >= 45) {
+        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.CashInfusion) == null && randomNumber <= spawnCashCarrierChance && timeSinceLastCashCarrier >= DirectorManager.getInstance().getCashCarrierCooldown()) {
             int amount = GameState.getInstance().getGameMode().equals(GameMode.DoubleTrouble) ? 2 : 1;
             for (int i = 0; i < amount; i++) {
                 spawnCashCarrier();
@@ -365,7 +365,7 @@ public class Director {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.WarpIn);
+        spriteConfiguration.setImageEnum(ImageEnums.WarpIn);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

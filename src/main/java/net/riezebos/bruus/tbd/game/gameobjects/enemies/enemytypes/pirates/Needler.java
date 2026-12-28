@@ -19,7 +19,7 @@ public class Needler extends Enemy {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.destructionAnimation.setAnimationScale(this.scale / 1.5f);
         this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.2f);
@@ -28,6 +28,7 @@ public class Needler extends Enemy {
         this.knockbackStrength = 10 + Math.round(EnemyManager.getInstance().getEnemyDifficultyModifier());
         this.rangeThreshold = Math.round(125 + (EnemyManager.getInstance().getEnemyDifficultyModifier() * 7.5f));
         this.moveSpeedBoost = 2 + (EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.055f);
+        this.setMaxRotationPerTick(DEFAULT_MAX_ROTATION_PER_TICK);
     }
 
     @Override

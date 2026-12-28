@@ -30,7 +30,7 @@ public class Devourer extends Enemy {
     public Devourer (SpriteAnimationConfiguration spriteConfiguration, EnemyConfiguration enemyConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 3, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.missileTypePathFinders = PathFinderEnums.StraightLine;
         this.damage = 10;
@@ -146,7 +146,7 @@ public class Devourer extends Enemy {
 
     private EffectInterface getDevourerSlowEffect(){
         SpriteConfiguration spriteConfiguration1 = new SpriteConfiguration();
-        spriteConfiguration1.setImageType(ImageEnums.DevourerDebuffStage1);
+        spriteConfiguration1.setImageEnum(ImageEnums.DevourerDebuffStage1);
         spriteConfiguration1.setxCoordinate(-100);
         spriteConfiguration1.setyCoordinate(-100);
         spriteConfiguration1.setScale(1);
@@ -160,7 +160,7 @@ public class Devourer extends Enemy {
     private EffectInterface getDevourerAttackSpeedEffect(){
 
         SpriteConfiguration spriteConfiguration1 = new SpriteConfiguration();
-        spriteConfiguration1.setImageType(ImageEnums.DevourerDebuffStage1);
+        spriteConfiguration1.setImageEnum(ImageEnums.DevourerDebuffStage1);
         spriteConfiguration1.setxCoordinate(-100);
         spriteConfiguration1.setyCoordinate(-100);
         spriteConfiguration1.setScale(1);

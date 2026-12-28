@@ -33,7 +33,7 @@ public class RoyalGuardShieldbearer extends Enemy {
     public RoyalGuardShieldbearer(SpriteAnimationConfiguration spriteConfiguration, EnemyConfiguration enemyConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.destructionAnimation.setAnimationScale(1f);
         this.attackSpeed = 0.1f;
@@ -96,7 +96,7 @@ public class RoyalGuardShieldbearer extends Enemy {
         spriteConfiguration1.setxCoordinate(this.getCenterXCoordinate());
         spriteConfiguration1.setyCoordinate(this.getCenterYCoordinate());
         spriteConfiguration1.setScale(0.75f);
-        spriteConfiguration1.setImageType(ImageEnums.FrontShield);
+        spriteConfiguration1.setImageEnum(ImageEnums.FrontShield);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration1, 2, true);
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(this.damage, this.isFriendly(), true, false, true, true, false);

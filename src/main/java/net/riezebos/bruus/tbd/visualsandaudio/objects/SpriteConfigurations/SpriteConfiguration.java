@@ -117,7 +117,7 @@ public class SpriteConfiguration {
         return imageType;
     }
 
-    public void setImageType(ImageEnums imageType) {
+    public void setImageEnum(ImageEnums imageType) {
         this.imageType = imageType;
     }
 }

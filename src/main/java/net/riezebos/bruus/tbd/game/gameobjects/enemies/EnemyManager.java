@@ -368,7 +368,7 @@ public class EnemyManager {
         spriteConfiguration.setxCoordinate(enemy.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.IgniteBurning);
+        spriteConfiguration.setImageEnum(ImageEnums.IgniteBurning);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

@@ -42,7 +42,7 @@ public class RoyalGuardBarricadeMinion extends Enemy {
     public RoyalGuardBarricadeMinion(SpriteAnimationConfiguration spriteConfiguration, EnemyConfiguration enemyConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 1, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.destructionAnimation.setAnimationScale(1f);
         this.movementConfiguration.setMovementSpeed(this.movementConfiguration.getOriginalMovementSpeed() + EnemyManager.getInstance().getEnemyDifficultyModifier() * 0.2f);
@@ -92,7 +92,7 @@ public class RoyalGuardBarricadeMinion extends Enemy {
         spriteConfiguration1.setScale(explosionSize);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration1, 0, false);
-        spriteAnimationConfiguration.getSpriteConfiguration().setImageType(ImageEnums.Explosion5);
+        spriteAnimationConfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.Explosion5);
 
         ExplosionConfiguration explosionConfiguration = new ExplosionConfiguration(this.isFriendly(), damage, false);
         Explosion explosion = new Explosion(spriteAnimationConfiguration, explosionConfiguration);

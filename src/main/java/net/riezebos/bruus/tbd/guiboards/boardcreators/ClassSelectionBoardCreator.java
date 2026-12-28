@@ -422,7 +422,7 @@ public class ClassSelectionBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(0.5f * resolutionFactor);
-        spriteConfiguration.setImageType(ImageEnums.SelectClass);
+        spriteConfiguration.setImageEnum(ImageEnums.SelectClass);
 
         GUIComponent titleImage = new DisplayOnly(spriteConfiguration);
         titleImage.setDescriptionOfComponent("Title Image");
@@ -443,7 +443,7 @@ public class ClassSelectionBoardCreator {
             config.setScale(scale);
         }
 
-        config.setImageType(imageType);
+        config.setImageEnum(imageType);
         return config;
     }
 
@@ -453,7 +453,7 @@ public class ClassSelectionBoardCreator {
         config.setxCoordinate(cursor.getXCoordinate());
         config.setyCoordinate(cursor.getYCoordinate());
         config.setScale(resolutionFactor);
-        config.setImageType(ImageEnums.SelectNewClassAnimation);
+        config.setImageEnum(ImageEnums.SelectNewClassAnimation);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(config, 0, false);
         SpriteAnimation anim = new SpriteAnimation(spriteAnimationConfiguration);

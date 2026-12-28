@@ -415,7 +415,7 @@ public class SpriteAnimation extends Sprite implements Cloneable{
 
     public static SpriteAnimationConfiguration createDefaultSpriteAnimationConfig(ImageEnums imageEnum){
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-        spriteConfiguration.setImageType(imageEnum);
+        spriteConfiguration.setImageEnum(imageEnum);
         spriteConfiguration.setScale(1);
         spriteConfiguration.setxCoordinate(-100);
         spriteConfiguration.setyCoordinate(-100);

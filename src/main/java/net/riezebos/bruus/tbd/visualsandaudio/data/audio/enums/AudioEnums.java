@@ -22,6 +22,7 @@ public enum AudioEnums {
     ChargingBigIronLaserbeam,
     SpaceStationChargingUpMovement,
     SpaceStationBlastingOff,
+    GravityBossPush,
     Alien_Bomb_Destroyed,
     Alien_Spaceship_Destroyed,
     Alien_Bomb_Impact,

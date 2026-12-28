@@ -256,9 +256,9 @@ public class ProtossArbiter extends Drone {
             spriteConfiguration.setScale(1);
 
             if (isHealing) {
-                spriteConfiguration.setImageType(ImageEnums.Healing);
+                spriteConfiguration.setImageEnum(ImageEnums.Healing);
             } else {
-                spriteConfiguration.setImageType(ImageEnums.ReverseHealing);
+                spriteConfiguration.setImageEnum(ImageEnums.ReverseHealing);
             }
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 3, true);

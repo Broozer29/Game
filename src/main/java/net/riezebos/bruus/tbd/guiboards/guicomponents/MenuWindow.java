@@ -55,7 +55,7 @@ public class MenuWindow {
         spriteConfiguration.setxCoordinate(cardX);
         spriteConfiguration.setyCoordinate(cardY);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.Square_Card);
+        spriteConfiguration.setImageEnum(ImageEnums.Square_Card);
         card = new ResizableCard(spriteConfiguration, cardWidth, cardHeight);
 
         rows.clear();

@@ -873,6 +873,8 @@ public class ImageLoader {
                 return "/images/Icons/corsairItem.png";
             case AimAssist:
                 return "/images/Icons/aimassist.png";
+            case CircularMiniBoss:
+                return "/images/Ships/Enemy Ships/CircularMiniBoss/0.png";
             case FourDirectionalDrone:
                 return "/images/Ships/Enemy Ships/FourDirectionDrone.png";
             case SpaceStationBoss:

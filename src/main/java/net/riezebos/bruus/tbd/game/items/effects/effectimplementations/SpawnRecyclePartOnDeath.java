@@ -59,7 +59,7 @@ public class SpawnRecyclePartOnDeath implements EffectInterface {
         spriteConfiguration.setyCoordinate(gameObject.getCenterYCoordinate());
         spriteConfiguration.setxCoordinate(gameObject.getCenterXCoordinate());
         spriteConfiguration.setScale(0.65f);
-        spriteConfiguration.setImageType(ImageEnums.ScrapMetalAnim);
+        spriteConfiguration.setImageEnum(ImageEnums.ScrapMetalAnim);
 
         BouncingPathFinder bouncingPathFinder = new BouncingPathFinder();
         bouncingPathFinder.setMaxBounces(RecyclePart.maxBounces);

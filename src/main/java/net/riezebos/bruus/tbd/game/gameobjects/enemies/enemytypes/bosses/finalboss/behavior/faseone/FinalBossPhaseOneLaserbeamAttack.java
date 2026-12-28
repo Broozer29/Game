@@ -209,7 +209,7 @@ public class FinalBossPhaseOneLaserbeamAttack implements BossActionable {
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.LaserbeamCharging);
+        spriteConfiguration.setImageEnum(ImageEnums.LaserbeamCharging);
 
         return new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
     }

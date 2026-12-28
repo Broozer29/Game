@@ -73,7 +73,7 @@ public class EnemyCreator {
             case Shuriken, ShurikenMiniBoss, MirageMiniBoss -> {
                 return new BouncingPathFinder();
             }
-            case BlueBoss, BlueBossFactory -> {
+            case BlueBoss, BlueBossFactory, GravityBoss -> {
                 return new FloatingPathFinder();
             }
             default -> {
@@ -254,7 +254,7 @@ public class EnemyCreator {
                 return new LaserbeamMiniBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
             }
             case CircularMiniBoss -> {
-                return new CircularBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
+                return new CircularMiniBoss(upgradeConfig(spriteConfiguration, 3, true), enemyConfiguration, movementConfiguration);
             }
             case StrikerBoss -> {
                 return new StrikerBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
@@ -269,7 +269,7 @@ public class EnemyCreator {
                 return new BlueBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
             }
             case GravityBoss -> {
-                return new GravityBoss(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);
+                return new GravityBoss(upgradeConfig(spriteConfiguration, 3, true), enemyConfiguration, movementConfiguration);
             }
             case BlueBossFactory -> {
                 return new BlueBossFactory(upgradeConfig(spriteConfiguration, 2, true), enemyConfiguration, movementConfiguration);

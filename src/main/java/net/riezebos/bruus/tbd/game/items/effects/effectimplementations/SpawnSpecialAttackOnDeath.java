@@ -44,7 +44,7 @@ public class SpawnSpecialAttackOnDeath implements EffectInterface {
         spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
         spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
         spriteConfiguration.setScale(0.55f);
-        spriteConfiguration.setImageType(this.specialAttackImage);
+        spriteConfiguration.setImageEnum(this.specialAttackImage);
 
         //todo een hoop van deze configuratie is hardcoded omdat het alleen gebruikt wordt door de mutalisk atm, moet generieker gemaakt worden als dit hergebruikt gaat worden
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);

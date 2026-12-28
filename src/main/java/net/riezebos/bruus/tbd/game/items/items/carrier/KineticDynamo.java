@@ -69,7 +69,7 @@ public class KineticDynamo extends Item {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
         spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
-        spriteConfiguration.setImageType(ImageEnums.CarrierWarpExplosion); //placeholder
+        spriteConfiguration.setImageEnum(ImageEnums.CarrierWarpExplosion); //placeholder
         spriteConfiguration.setScale(2);
 
         float damage = (PlayerStats.getInstance().getBaseDamage() * damageRatio) * energyRaised;

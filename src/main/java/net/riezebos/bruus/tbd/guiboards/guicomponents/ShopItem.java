@@ -52,7 +52,7 @@ public class ShopItem extends GUIComponent {
             );
         }
 
-        spriteConfiguration.setImageType(imageEnum);
+        spriteConfiguration.setImageEnum(imageEnum);
         super.setImage(imageEnum);
         super.setImageDimensions(shopItemIconDimensions, shopItemIconDimensions);
     }

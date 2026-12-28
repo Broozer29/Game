@@ -170,7 +170,7 @@ public class YellowBossLaserbeamMissileAttack implements BossActionable {
 
     private void initMissileChargingAnimation(Enemy enemy) {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-        spriteConfiguration.setImageType(ImageEnums.Charging);
+        spriteConfiguration.setImageEnum(ImageEnums.Charging);
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getYCoordinate());
         spriteConfiguration.setScale(1);
@@ -276,7 +276,7 @@ public class YellowBossLaserbeamMissileAttack implements BossActionable {
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.LaserbeamCharging);
+        spriteConfiguration.setImageEnum(ImageEnums.LaserbeamCharging);
 
         return new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
     }

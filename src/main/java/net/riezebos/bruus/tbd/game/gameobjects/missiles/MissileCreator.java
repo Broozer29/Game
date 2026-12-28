@@ -26,7 +26,7 @@ public class MissileCreator {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
-        spriteConfiguration.setImageType(missileImageType);
+        spriteConfiguration.setImageEnum(missileImageType);
         spriteConfiguration.setScale(scale);
         return spriteConfiguration;
     }
@@ -99,6 +99,9 @@ public class MissileCreator {
             }
             case FinalBossMine -> {
                 return new FinalBossMine(upgradeConfig(spriteConfiguration, 2), missileConfiguration, movementConfiguration);
+            }
+            case GravityBossImplosionOrb -> {
+                return new GenericMissile(new SpriteAnimationConfiguration(spriteConfiguration, 1, false), missileConfiguration, movementConfiguration);
             }
         }
         return null;

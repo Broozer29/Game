@@ -25,6 +25,9 @@ public class ImageRotator {
         blockedFromRotating.add(ImageEnums.DefenderMiniBoss);
         blockedFromRotating.add(ImageEnums.MotherShipDroneMissile);
         blockedFromRotating.add(ImageEnums.DistributedHeatEffect);
+        blockedFromRotating.add(ImageEnums.CircularMiniBoss);
+        blockedFromRotating.add(ImageEnums.GravityBoss);
+        blockedFromRotating.add(ImageEnums.GravityBossImplosionOrb); // Rotating crops every frame to its own content, so the growing orb would drift
     }
 
     public static ImageRotator getInstance () {

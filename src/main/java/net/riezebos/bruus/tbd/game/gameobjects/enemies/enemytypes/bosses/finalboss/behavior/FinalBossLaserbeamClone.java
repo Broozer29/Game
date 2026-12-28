@@ -31,7 +31,7 @@ public class FinalBossLaserbeamClone extends Enemy {
 
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 1, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(ImageEnums.SmokeExplosion);
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.SmokeExplosion);
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.destructionAnimation.setAnimationScale(1.15f);
         this.deathSound = null;
@@ -113,7 +113,7 @@ public class FinalBossLaserbeamClone extends Enemy {
         spriteConfiguration.setxCoordinate(this.getChargingUpAttackAnimation().getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(this.getChargingUpAttackAnimation().getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.LaserbeamCharging);
+        spriteConfiguration.setImageEnum(ImageEnums.LaserbeamCharging);
 
         chargingAnimation = new SpriteAnimation(new SpriteAnimationConfiguration(spriteConfiguration, 1, false));
         chargingAnimation.setAnimationScale(2f);

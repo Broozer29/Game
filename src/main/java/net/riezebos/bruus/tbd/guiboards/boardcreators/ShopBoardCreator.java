@@ -225,7 +225,7 @@ public class ShopBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(scale);
-        spriteConfiguration.setImageType(ImageEnums.Square_Card);
+        spriteConfiguration.setImageEnum(ImageEnums.Square_Card);
 
         GUIComponent backgroundCard = new GUIComponent(spriteConfiguration);
         //Half the width of the description card below it, so the Freeze card fits beside it
@@ -324,7 +324,7 @@ public class ShopBoardCreator {
         config.setxCoordinate(xCoordinate);
         config.setyCoordinate(yCoordinate);
         config.setScale(scale);
-        config.setImageType(imageType);
+        config.setImageEnum(imageType);
         return config;
     }
 
@@ -333,7 +333,7 @@ public class ShopBoardCreator {
         config.setxCoordinate(xCoordinate);
         config.setyCoordinate(yCoordinate);
         config.setScale(scale);
-        config.setImageType(imageType);
+        config.setImageEnum(imageType);
         return config;
     }
 
@@ -517,7 +517,8 @@ public class ShopBoardCreator {
         selectEasyDifficulty.setCenterCoordinates(x1, y);
 
         int amount = 2;
-        selectEasyDifficulty.setDescriptionOfComponent("Fight the Zerg. Adds " + amount + " to the difficulty score.");
+        selectEasyDifficulty.setDescriptionOfComponent("Fight the Zerg. Adds " + amount + " to the difficulty score. "
+                + getCashCarrierSpawnRateText(LevelDifficulty.Medium));
         return selectEasyDifficulty;
     }
 
@@ -535,8 +536,15 @@ public class ShopBoardCreator {
 
         int amount = 3;
 
-        selectEasyDifficulty.setDescriptionOfComponent("Fight the Royal Guard. Adds " + amount + " to the difficulty score.");
+        selectEasyDifficulty.setDescriptionOfComponent("Fight the Royal Guard. Adds " + amount + " to the difficulty score. "
+                + getCashCarrierSpawnRateText(LevelDifficulty.Hard));
         return selectEasyDifficulty;
+    }
+
+    //The modifier multiplies the cooldown between cash carriers, so the spawn rate goes up by 1 / modifier, not by 1 - modifier
+    private String getCashCarrierSpawnRateText(LevelDifficulty levelDifficulty) {
+        int percentage = Math.round((1f / levelDifficulty.toCashCarrierCooldownModifier() - 1f) * 100);
+        return "Cash Carriers appear " + percentage + "% more often.";
     }
 
 

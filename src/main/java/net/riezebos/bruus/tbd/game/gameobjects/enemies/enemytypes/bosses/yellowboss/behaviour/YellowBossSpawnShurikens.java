@@ -57,7 +57,7 @@ public class YellowBossSpawnShurikens implements BossActionable {
         spriteConfiguration.setScale(1);
         spriteConfiguration.setxCoordinate(location.getX());
         spriteConfiguration.setyCoordinate(location.getY());
-        spriteConfiguration.setImageType(ImageEnums.WarpIn);
+        spriteConfiguration.setImageEnum(ImageEnums.WarpIn);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

@@ -2,11 +2,7 @@ package net.riezebos.bruus.tbd.guiboards.boardcreators;
 
 import net.riezebos.bruus.tbd.game.gameobjects.player.PlayerStats;
 import net.riezebos.bruus.tbd.guiboards.boardEnums.MenuFunctionEnums;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.DisplayOnly;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.GUIComponent;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.GUITextCollection;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.MenuCursor;
-import net.riezebos.bruus.tbd.guiboards.guicomponents.ResizableCard;
+import net.riezebos.bruus.tbd.guiboards.guicomponents.*;
 import net.riezebos.bruus.tbd.visualsandaudio.data.DataClass;
 import net.riezebos.bruus.tbd.visualsandaudio.data.image.ImageEnums;
 import net.riezebos.bruus.tbd.visualsandaudio.objects.SpriteConfigurations.SpriteConfiguration;
@@ -35,7 +31,7 @@ public class MenuBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(resolutionFactor);
-        spriteConfiguration.setImageType(PlayerStats.getInstance().getSpaceShipImage());
+        spriteConfiguration.setImageEnum(PlayerStats.getInstance().getSpaceShipImage());
 
         MenuCursor menuCursor = new MenuCursor(spriteConfiguration);
         menuCursor.setSelectedMenuTile(initialSelectedButton);
@@ -53,7 +49,7 @@ public class MenuBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(resolutionFactor);
-        spriteConfiguration.setImageType(ImageEnums.Title_Image);
+        spriteConfiguration.setImageEnum(ImageEnums.Title_Image);
 
         GUIComponent titleImage = new DisplayOnly(spriteConfiguration);
         titleImage.setDescriptionOfComponent("Title Image");
@@ -70,7 +66,7 @@ public class MenuBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.Square_Card);
+        spriteConfiguration.setImageEnum(ImageEnums.Square_Card);
 
         int newWidth = Math.round(250 * resolutionFactor);
         //The buttons start 50 below the top and are 50 apart (unscaled), so the same 50 below the last button keeps both margins even
@@ -90,7 +86,7 @@ public class MenuBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(resolutionFactor);
-        spriteConfiguration.setImageType(ImageEnums.Square_Card);
+        spriteConfiguration.setImageEnum(ImageEnums.Square_Card);
 
         GUIComponent backgroundCard = new DisplayOnly(spriteConfiguration);
         int newWidth = Math.round(400 * resolutionFactor);

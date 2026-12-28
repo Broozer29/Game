@@ -40,6 +40,7 @@ import java.util.stream.Collectors;
 
 public class GameObject extends Sprite {
 
+    public static int DEFAULT_MAX_ROTATION_PER_TICK = 10;
     private static final AtomicInteger idGenerator = new AtomicInteger(0);
     private final int id;
 
@@ -115,6 +116,9 @@ public class GameObject extends Sprite {
     protected float cashMoneyWorth;
     protected double rotationAngle = Direction.RIGHT.toAngle();
     protected boolean allowedVisualsToRotate;
+    protected double desiredRotationAngle = rotationAngle;
+    private boolean desiredRotationCrop = true;
+    protected double maxRotationPerTick = 0; // 0 = no cap, the object snaps to every new angle
 
     protected CopyOnWriteArrayList<EffectInterface> effects = new CopyOnWriteArrayList<>();
     protected List<SpriteAnimation> effectAnimations = new ArrayList<>();
@@ -163,6 +167,7 @@ public class GameObject extends Sprite {
         }
         if (movementConfiguration.getMovementSpeed() == 0) {
             this.rotationAngle = this.movementRotation.toAngle();
+            this.desiredRotationAngle = this.rotationAngle;
         }
         movementConfiguration.setStepsTaken(0);
         this.movementConfiguration = movementConfiguration;
@@ -456,6 +461,7 @@ public class GameObject extends Sprite {
         toggleHealthBar();
         if (this.isAllowedToMove()) {
             GameObjectMover.getInstance().moveGameObject(this, movementConfiguration);
+            rotateTowardsDesiredAngle();
             this.bounds.setBounds(xCoordinate + xOffset, yCoordinate + yOffset, width, height);
 
             objectsFollowingThis.removeIf(o -> !o.isVisible());
@@ -540,6 +546,12 @@ public class GameObject extends Sprite {
             return;
         }
 
+        this.desiredRotationAngle = direction.toAngle();
+        if (maxRotationPerTick > 0) {
+            this.desiredRotationCrop = crop;
+            return; // move() turns the object towards it
+        }
+
         this.rotationAngle = direction.toAngle();
 
         if (this.animation != null) {
@@ -600,6 +612,32 @@ public class GameObject extends Sprite {
             return;
         }
 
+        this.desiredRotationAngle = calculatedAngle;
+        if (maxRotationPerTick > 0) {
+            this.desiredRotationCrop = crop;
+            return; // move() turns the object towards it
+        }
+        applyRotationAngle(calculatedAngle, crop);
+    }
+
+    // Turns the object at most maxRotationPerTick degrees towards desiredRotationAngle, the short way round
+    private void rotateTowardsDesiredAngle() {
+        if (maxRotationPerTick <= 0 || this.rotationAngle == this.desiredRotationAngle
+                || ImageRotator.getInstance().isBlockedFromRotating(this.getImageEnum())) {
+            return;
+        }
+
+        // Difference in the range [-180, 180), so the object never turns the long way round
+        double difference = ((this.desiredRotationAngle - this.rotationAngle) % 360 + 540) % 360 - 180;
+        if (Math.abs(difference) <= maxRotationPerTick) {
+            applyRotationAngle(this.desiredRotationAngle, desiredRotationCrop);
+        } else {
+            double nextAngle = this.rotationAngle + Math.signum(difference) * maxRotationPerTick;
+            applyRotationAngle((nextAngle % 360 + 360) % 360, desiredRotationCrop);
+        }
+    }
+
+    private void applyRotationAngle(double calculatedAngle, boolean crop) {
         if (this.rotationAngle != calculatedAngle) {
             if (this.animation != null) {
                 this.animation.rotateAnimation(calculatedAngle, crop);
@@ -1044,6 +1082,22 @@ public class GameObject extends Sprite {
         return rotationAngle;
     }
 
+    public double getDesiredRotationAngle() {
+        return desiredRotationAngle;
+    }
+
+    public double getMaxRotationPerTick() {
+        return maxRotationPerTick;
+    }
+
+    // 0 or less switches the cap off: every rotation snaps to its angle again
+    public void setMaxRotationPerTick(double maxRotationPerTick) {
+        this.maxRotationPerTick = maxRotationPerTick;
+        if (maxRotationPerTick <= 0) {
+            this.desiredRotationAngle = this.rotationAngle;
+        }
+    }
+
     public boolean isAllowedVisualsToRotate() {
         return allowedVisualsToRotate;
     }
@@ -1320,7 +1374,7 @@ public class GameObject extends Sprite {
             spriteConfiguration.setxCoordinate(this.getXCoordinate());
             spriteConfiguration.setyCoordinate(this.getYCoordinate());
             spriteConfiguration.setScale(1);
-            spriteConfiguration.setImageType(ImageEnums.Healing);
+            spriteConfiguration.setImageEnum(ImageEnums.Healing);
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
             SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
             this.effectAnimations.add(spriteAnimation);

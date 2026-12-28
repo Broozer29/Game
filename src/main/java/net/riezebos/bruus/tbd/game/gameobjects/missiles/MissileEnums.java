@@ -21,7 +21,8 @@ public enum MissileEnums {
     MutaliskBileBit(ImageEnums.GuardianMissileImpact, ImageEnums.MutaliskPlayerMissile),
     BarrierProjectile(ImageEnums.BarrierProjectileDestruction, ImageEnums.BarrierProjectile),
     PlasmaShot(ImageEnums.Impact_Explosion_One, ImageEnums.PlasmaLauncherMissile),
-    FinalBossMine(ImageEnums.Bomba_Missile_Explosion, ImageEnums.Bomba_Missile);
+    FinalBossMine(ImageEnums.Bomba_Missile_Explosion, ImageEnums.Bomba_Missile),
+    GravityBossImplosionOrb(ImageEnums.Impact_Explosion_One, ImageEnums.GravityBossImplosionOrb);
 
     private ImageEnums deathOrExplosionImageEnum;
     private ImageEnums imageType;

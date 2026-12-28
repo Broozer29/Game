@@ -85,7 +85,7 @@ public class DamageOverTime implements EffectInterface {
         spriteConfiguration.setxCoordinate(-40);
         spriteConfiguration.setyCoordinate(-40);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.IgniteBurning);
+        spriteConfiguration.setImageEnum(ImageEnums.IgniteBurning);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
         return new SpriteAnimation(spriteAnimationConfiguration);
@@ -186,7 +186,7 @@ public class DamageOverTime implements EffectInterface {
         spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
         spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
         spriteConfiguration.setScale(0.7f);
-        spriteConfiguration.setImageType(ImageEnums.Explosion3);
+        spriteConfiguration.setImageEnum(ImageEnums.Explosion3);
 
         double remainingDuration = durationInSeconds - (GameState.getInstance().getGameSeconds() - startTimeInSeconds);
         float damage = (float) ((remainingDuration / damageInterval) * (this.damage * this.dotStacks)); //

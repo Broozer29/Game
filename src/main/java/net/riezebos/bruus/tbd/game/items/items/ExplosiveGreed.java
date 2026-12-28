@@ -41,7 +41,7 @@ public class ExplosiveGreed extends Item {
         float stackingDamage = PlayerManager.getInstance().getRandomSpaceShip().getDamage() * (quantity * damageModifierPerCoinPickup) * coinsPickedUp;
         float damage = baseDamage + stackingDamage;
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-        spriteConfiguration.setImageType(ImageEnums.CarrierWarpExplosion); //todo placeholder
+        spriteConfiguration.setImageEnum(ImageEnums.CarrierWarpExplosion); //todo placeholder
         spriteConfiguration.setxCoordinate(target.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(target.getCenterYCoordinate());
         spriteConfiguration.setScale(2);

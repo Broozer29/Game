@@ -69,7 +69,7 @@ public class FinalBossSpreadMissileAttack implements BossActionable {
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.WarpIn);
+        spriteConfiguration.setImageEnum(ImageEnums.WarpIn);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         attackingAnimation = new SpriteAnimation(spriteAnimationConfiguration);
@@ -96,7 +96,7 @@ public class FinalBossSpreadMissileAttack implements BossActionable {
         spriteConfiguration.setxCoordinate(0);
         spriteConfiguration.setyCoordinate(0);
         spriteConfiguration.setScale(scale);
-        spriteConfiguration.setImageType(MissileEnums.FinalBossChargingMissile.getImageType()); //todo placeholder
+        spriteConfiguration.setImageEnum(MissileEnums.FinalBossChargingMissile.getImageType()); //todo placeholder
 
         MissileConfiguration missileConfiguration = new MissileConfiguration();
         missileConfiguration.setDamage(enemy.getDamage()); //placeholder

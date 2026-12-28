@@ -48,7 +48,7 @@ public class SpaceStationSpawnNeedlers implements BossActionable {
             spriteConfiguration.setScale(1);
             spriteConfiguration.setxCoordinate(coordinates.getX());
             spriteConfiguration.setyCoordinate(coordinates.getY());
-            spriteConfiguration.setImageType(ImageEnums.WarpIn);
+            spriteConfiguration.setImageEnum(ImageEnums.WarpIn);
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 6, false);
             SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

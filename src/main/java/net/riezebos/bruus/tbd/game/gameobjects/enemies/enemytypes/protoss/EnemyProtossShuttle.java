@@ -139,7 +139,7 @@ public class EnemyProtossShuttle extends Enemy {
         SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
         missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
-        missileSpriteConfiguration.setImageType(missileType.getImageType());
+        missileSpriteConfiguration.setImageEnum(missileType.getImageType());
         missileSpriteConfiguration.setScale(0.225f);
 
         float movementSpeed = 2;

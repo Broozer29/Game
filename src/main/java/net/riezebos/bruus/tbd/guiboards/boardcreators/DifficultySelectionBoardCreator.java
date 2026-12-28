@@ -40,7 +40,7 @@ public class DifficultySelectionBoardCreator {
         config.setxCoordinate(xCoordinate);
         config.setyCoordinate(yCoordinate);
         config.setScale(scale);
-        config.setImageType(imageType);
+        config.setImageEnum(imageType);
         return config;
     }
 
@@ -323,7 +323,7 @@ public class DifficultySelectionBoardCreator {
         spriteConfiguration.setxCoordinate(xCoordinate);
         spriteConfiguration.setyCoordinate(yCoordinate);
         spriteConfiguration.setScale(0.8f * resolutionFactor());
-        spriteConfiguration.setImageType(ImageEnums.ChooseDifficulty);
+        spriteConfiguration.setImageEnum(ImageEnums.ChooseDifficulty);
 
         GUIComponent titleImage = new DisplayOnly(spriteConfiguration);
         titleImage.setDescriptionOfComponent("Title Image");

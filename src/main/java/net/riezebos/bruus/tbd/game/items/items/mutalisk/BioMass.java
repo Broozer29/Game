@@ -61,7 +61,7 @@ public class BioMass extends Item {
         spriteConfiguration.setxCoordinate(target.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(target.getCenterYCoordinate());
         spriteConfiguration.setScale(0.8f);
-        spriteConfiguration.setImageType(ImageEnums.BioMassOrb);
+        spriteConfiguration.setImageEnum(ImageEnums.BioMassOrb);
 
         BouncingPathFinder bouncingPathFinder = new BouncingPathFinder();
         bouncingPathFinder.setMaxBounces(BioMassOrb.maxBounces);

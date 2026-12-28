@@ -51,7 +51,7 @@ public class SpawnScrapMetalOnDeath implements EffectInterface {
         spriteConfiguration.setyCoordinate(gameObject.getCenterYCoordinate());
         spriteConfiguration.setxCoordinate(gameObject.getCenterXCoordinate());
         spriteConfiguration.setScale(0.7f);
-        spriteConfiguration.setImageType(ImageEnums.ScrapMetalAnim);
+        spriteConfiguration.setImageEnum(ImageEnums.ScrapMetalAnim);
 
         BouncingPathFinder bouncingPathFinder = new BouncingPathFinder();
         bouncingPathFinder.setMaxBounces(ScrapMetal.maxBounces);

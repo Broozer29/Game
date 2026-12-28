@@ -33,7 +33,7 @@ public class FinalBossMine extends Missile {
 
         if (missileConfiguration.getDestructionType() != null) {
             SpriteAnimationConfiguration destructionAnimation = new SpriteAnimationConfiguration(this.spriteConfiguration, 1, false);
-            destructionAnimation.getSpriteConfiguration().setImageType(missileConfiguration.getDestructionType());
+            destructionAnimation.getSpriteConfiguration().setImageEnum(missileConfiguration.getDestructionType());
             this.destructionAnimation = new SpriteAnimation(destructionAnimation);
             this.destructionAnimation.setAnimationScale(0.75f);
         }

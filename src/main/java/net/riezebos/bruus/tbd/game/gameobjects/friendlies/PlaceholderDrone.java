@@ -25,7 +25,7 @@ public class PlaceholderDrone extends GameObject {
         super(spriteConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(ImageEnums.WarpIn);
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.WarpIn);
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.destructionAnimation.setAnimationScale(0.25f);
         this.maxHitPoints = 100;
@@ -96,7 +96,7 @@ public class PlaceholderDrone extends GameObject {
             markerSpriteConfiguration.setxCoordinate(target.getCenterXCoordinate());
             markerSpriteConfiguration.setyCoordinate(target.getCenterYCoordinate());
             markerSpriteConfiguration.setScale(1);
-            markerSpriteConfiguration.setImageType(ImageEnums.LockedOn);
+            markerSpriteConfiguration.setImageEnum(ImageEnums.LockedOn);
             targetMarker = new SpriteAnimation(new SpriteAnimationConfiguration(markerSpriteConfiguration, 2, true));
             AnimationManager.getInstance().addUpperAnimation(targetMarker);
         }

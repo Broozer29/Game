@@ -138,7 +138,7 @@ public class ProtossShuttle extends Drone {
         SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
         missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
-        missileSpriteConfiguration.setImageType(missileType.getImageType());
+        missileSpriteConfiguration.setImageEnum(missileType.getImageType());
         missileSpriteConfiguration.setScale(0.15f);
 
         float xMovementSpeed = 3f;

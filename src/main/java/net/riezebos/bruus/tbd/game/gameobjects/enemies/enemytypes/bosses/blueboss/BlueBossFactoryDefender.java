@@ -79,7 +79,7 @@ public class BlueBossFactoryDefender extends Enemy {
         SpriteConfiguration missileSpriteConfiguration = new SpriteConfiguration();
         missileSpriteConfiguration.setxCoordinate(this.getChargingUpAttackAnimation().getCenterXCoordinate());
         missileSpriteConfiguration.setyCoordinate(this.getChargingUpAttackAnimation().getCenterYCoordinate());
-        missileSpriteConfiguration.setImageType(ImageEnums.MotherShipDroneMissile);
+        missileSpriteConfiguration.setImageEnum(ImageEnums.MotherShipDroneMissile);
         missileSpriteConfiguration.setScale(0.125f);
 
         float movementSpeed = 1.5f;

@@ -6,6 +6,8 @@ public enum EffectIdentifiers {
     PoisonedBileDoT,
     YellowBossVoidAttackSpeedModifier,
     YellowBossVoidMoveSpeedModifier,
+    GravityBossPull,
+    GravityBossCaughtInGravity,
     TazerAttackDisable,
     CalmInChaosDamageBonusModifier,
     VileEruptionDamageReduction,

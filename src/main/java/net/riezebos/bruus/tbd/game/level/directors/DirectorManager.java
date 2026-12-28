@@ -26,6 +26,8 @@ public class DirectorManager {
     private List<Director> directorList = new ArrayList<>();
     private List<MonsterCard> baseMonsterCards = new ArrayList<>();
     private boolean enabled;
+    private float cashCarrierBaseCooldown = 45f;
+    private float cashCarrierCooldownModifier = 1;
 
     private double lastCashCarrierSpawnTime;
     private double godRunCreditsBonus = 0.35;
@@ -99,6 +101,7 @@ public class DirectorManager {
 
     public void resetManager() {
         directorList = new ArrayList<>();
+        cashCarrierCooldownModifier = 1;
         performanceLogger.reset();
     }
 
@@ -239,5 +242,14 @@ public class DirectorManager {
         }
 
         return multiplier;
+    }
+
+    public float getCashCarrierCooldown(){
+        return cashCarrierBaseCooldown * cashCarrierCooldownModifier;
+    }
+
+    //a setter for this modifier since only ONE "effect" should modify this
+    public void setCashCarrierCooldownModifier(float modifier){
+        this.cashCarrierCooldownModifier = modifier;
     }
 }

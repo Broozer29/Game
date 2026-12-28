@@ -30,7 +30,7 @@ public class GenericMissile extends Missile {
 	private void initDestructionAnimation(MissileConfiguration missileConfiguration, MovementConfiguration movementConfiguration){
 		if(missileConfiguration.getDestructionType() != null){
 			SpriteAnimationConfiguration destructionAnimation = new SpriteAnimationConfiguration(this.spriteConfiguration, 2, false);
-			destructionAnimation.getSpriteConfiguration().setImageType(missileConfiguration.getDestructionType());
+			destructionAnimation.getSpriteConfiguration().setImageEnum(missileConfiguration.getDestructionType());
 			this.destructionAnimation = new SpriteAnimation(destructionAnimation);
 
 			if(this.destructionAnimation.getImageEnum().equals(ImageEnums.LaserBulletDestruction)){

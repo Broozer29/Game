@@ -262,7 +262,7 @@ public class FinalBossDropMineCharge implements BossActionable {
         spriteConfiguration.setxCoordinate(-100);
         spriteConfiguration.setyCoordinate(-100);
         spriteConfiguration.setScale(1.15f);
-        spriteConfiguration.setImageType(ImageEnums.SmokeExplosion);
+        spriteConfiguration.setImageEnum(ImageEnums.SmokeExplosion);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
         return new SpriteAnimation(spriteAnimationConfiguration);

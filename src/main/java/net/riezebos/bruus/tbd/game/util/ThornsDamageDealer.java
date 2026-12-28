@@ -182,7 +182,7 @@ public class ThornsDamageDealer {
         spriteConfiguration.setxCoordinate(target.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(target.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.ThornsDamage);
+        spriteConfiguration.setImageEnum(ImageEnums.ThornsDamage);
 
         SpriteAnimationConfiguration animConfig = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
         SpriteAnimation animation = new SpriteAnimation(animConfig);

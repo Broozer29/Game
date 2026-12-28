@@ -135,7 +135,7 @@ public class SpaceShip extends GameObject {
         boolean shouldLoadEngineAnim = (this.exhaustAnimation != null && this.exhaustAnimation.isVisible()) ? false : true;
         if (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)) {
             SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-            spriteConfiguration.setImageType(ImageEnums.ProtossCarrier);
+            spriteConfiguration.setImageEnum(ImageEnums.ProtossCarrier);
             spriteConfiguration.setxCoordinate(this.xCoordinate);
             spriteConfiguration.setyCoordinate(this.yCoordinate);
             spriteConfiguration.setScale(0.9f);
@@ -144,7 +144,7 @@ public class SpaceShip extends GameObject {
             shouldLoadEngineAnim = false;
         } else if (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)) {
             SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-            spriteConfiguration.setImageType(ImageEnums.Mutalisk);
+            spriteConfiguration.setImageEnum(ImageEnums.Mutalisk);
             spriteConfiguration.setxCoordinate(this.xCoordinate);
             spriteConfiguration.setyCoordinate(this.yCoordinate);
             spriteConfiguration.setScale(0.75f);
@@ -187,7 +187,7 @@ public class SpaceShip extends GameObject {
         //todo deze if statement is code duplication
         if (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Carrier)) {
             SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-            spriteConfiguration.setImageType(ImageEnums.ProtossCarrier);
+            spriteConfiguration.setImageEnum(ImageEnums.ProtossCarrier);
             spriteConfiguration.setxCoordinate(this.xCoordinate);
             spriteConfiguration.setyCoordinate(this.yCoordinate);
             spriteConfiguration.setScale(0.9f);
@@ -196,7 +196,7 @@ public class SpaceShip extends GameObject {
             shouldLoadEngineAnim = false;
         } else if (PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Mutalisk)) {
             SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
-            spriteConfiguration.setImageType(ImageEnums.Mutalisk);
+            spriteConfiguration.setImageEnum(ImageEnums.Mutalisk);
             spriteConfiguration.setxCoordinate(this.xCoordinate);
             spriteConfiguration.setyCoordinate(this.yCoordinate);
             spriteConfiguration.setScale(0.55f);
@@ -257,7 +257,7 @@ public class SpaceShip extends GameObject {
             focusCrystalConfig.setyCoordinate(getYCoordinate());
             focusCrystalConfig.setScale(1);
             focusCrystalConfig.setTransparancyAlpha(0.15f);
-            focusCrystalConfig.setImageType(ImageEnums.Highlight);
+            focusCrystalConfig.setImageEnum(ImageEnums.Highlight);
 
             SpriteAnimationConfiguration focusCrystalAnimConfig = new SpriteAnimationConfiguration(focusCrystalConfig, 10, true);
             SpriteAnimation focusCrystalAnimation = new SpriteAnimation(focusCrystalAnimConfig);
@@ -302,14 +302,14 @@ public class SpaceShip extends GameObject {
 
     private void initExhaustAnimation(ImageEnums imageType) {
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(this.spriteConfiguration, 2, true);
-        spriteAnimationConfiguration.getSpriteConfiguration().setImageType(imageType);
+        spriteAnimationConfiguration.getSpriteConfiguration().setImageEnum(imageType);
         exhaustAnimation = new SpriteAnimation(spriteAnimationConfiguration);
         AnimationManager.getInstance().addLowerAnimation(exhaustAnimation);
     }
 
     private void initDeathAnimation(ImageEnums imageType) {
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(this.spriteConfiguration, 2, false);
-        spriteAnimationConfiguration.getSpriteConfiguration().setImageType(imageType);
+        spriteAnimationConfiguration.getSpriteConfiguration().setImageEnum(imageType);
         destructionAnimation = new SpriteAnimation(spriteAnimationConfiguration);
         destructionAnimation.setAnimationScale(2.5f);
     }
@@ -321,7 +321,7 @@ public class SpaceShip extends GameObject {
 
         if (shieldAnimationCount < 10) {
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(this.spriteConfiguration, 1, false);
-            spriteAnimationConfiguration.getSpriteConfiguration().setImageType(ImageEnums.Default_Player_Shield_Damage);
+            spriteAnimationConfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.Default_Player_Shield_Damage);
 
             SpriteAnimation shieldAnimation = new SpriteAnimation(spriteAnimationConfiguration);
             shieldAnimation.setOriginCoordinates(this.getCenterXCoordinate(), this.getCenterYCoordinate());

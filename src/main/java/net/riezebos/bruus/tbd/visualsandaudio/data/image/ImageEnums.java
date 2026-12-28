@@ -79,6 +79,7 @@ public enum ImageEnums {
     BlueBoss,
     BlueBossFactory,
     BlueBossFactoryDefender,
+    GravityBoss,
     BossExplosion,
     ShurikenMiniBoss,
     MothershipMiniboss,
@@ -357,6 +358,10 @@ public enum ImageEnums {
     Starcraft2_Overclock,
     Starcraft2_Armor_Piercing,
     FinalBossAnim,
+    GravitationalPull,
+    GravityBossImplosionOrb,
+    GravityBossPushWave,
+    CircularMiniBoss,
 
 
     //Peepo's

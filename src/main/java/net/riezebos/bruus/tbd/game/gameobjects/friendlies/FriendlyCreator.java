@@ -31,7 +31,7 @@ public class FriendlyCreator {
         SpriteConfiguration spriteConfiguration = new SpriteConfiguration();
         spriteConfiguration.setxCoordinate(owner.getCenterXCoordinate());
         spriteConfiguration.setyCoordinate(owner.getCenterYCoordinate());
-        spriteConfiguration.setImageType(ImageEnums.Drone);
+        spriteConfiguration.setImageEnum(ImageEnums.Drone);
         spriteConfiguration.setScale(scale);
 
         FriendlyObjectConfiguration friendlyObjectConfiguration = new FriendlyObjectConfiguration(friendlyType,
@@ -81,7 +81,7 @@ public class FriendlyCreator {
         spriteConfiguration.setxCoordinate(owner.getXCoordinate());
         spriteConfiguration.setyCoordinate(owner.getYCoordinate());
         spriteConfiguration.setScale(getProtossScale(droneType));
-        spriteConfiguration.setImageType(droneType.getCorrespondingImageEnum());
+        spriteConfiguration.setImageEnum(droneType.getCorrespondingImageEnum());
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
         FriendlyObjectConfiguration friendlyObjectConfiguration = new FriendlyObjectConfiguration(FriendlyObjectEnums.Drone,
@@ -134,7 +134,7 @@ public class FriendlyCreator {
         spriteConfiguration.setxCoordinate(owner.getXCoordinate());
         spriteConfiguration.setyCoordinate(owner.getYCoordinate());
         spriteConfiguration.setScale(getProtossScale(DroneTypes.CarrierDrone));
-        spriteConfiguration.setImageType(DroneTypes.CarrierDrone.getCorrespondingImageEnum());
+        spriteConfiguration.setImageEnum(DroneTypes.CarrierDrone.getCorrespondingImageEnum());
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
         FriendlyObjectConfiguration friendlyObjectConfiguration = new FriendlyObjectConfiguration(FriendlyObjectEnums.Drone,
@@ -191,7 +191,7 @@ public class FriendlyCreator {
         spriteConfiguration.setxCoordinate(spawnLocation.getX());
         spriteConfiguration.setyCoordinate(spawnLocation.getY());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.SpaceStationAlly);
+        spriteConfiguration.setImageEnum(ImageEnums.SpaceStationAlly);
 
         FriendlyObjectConfiguration friendlyObjectConfiguration = new FriendlyObjectConfiguration(FriendlyObjectEnums.SpaceStation, 0, false); //Placeholder drones don't attack themselves, see CaptainPrimaryGun
         MovementConfiguration movementConfiguration = new MovementConfiguration();

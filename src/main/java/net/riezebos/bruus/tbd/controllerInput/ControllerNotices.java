@@ -87,7 +87,7 @@ public class ControllerNotices {
         spriteConfiguration.setxCoordinate(0);
         spriteConfiguration.setyCoordinate(0);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.Square_Card);
+        spriteConfiguration.setImageEnum(ImageEnums.Square_Card);
         notice.card = new ResizableCard(spriteConfiguration, cardWidth, cardHeight, MenuWindow.cardWidth());
         notice.letters = MenuText.createText(notice.text, cardWidth / 2, cardHeight / 2, resolutionFactor * MenuText.TEXT_SCALE, MenuText.ALIGN_CENTER);
     }

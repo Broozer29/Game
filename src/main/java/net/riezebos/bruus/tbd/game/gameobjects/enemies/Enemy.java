@@ -69,7 +69,7 @@ public class Enemy extends GameObject {
     private void initBossHealthBar() {
         if (this.enemyType.getEnemyCategory().equals(EnemyCategory.Boss)) {
             SpriteConfiguration healthBarConfig = new SpriteConfiguration();
-            healthBarConfig.setImageType(ImageEnums.BossHealthBarFront);
+            healthBarConfig.setImageEnum(ImageEnums.BossHealthBarFront);
             healthBarConfig.setyCoordinate(10);
             healthBarConfig.setxCoordinate(Math.round(DataClass.getInstance().getWindowWidth() * 0.5));
             healthBarConfig.setScale(0.25f);
@@ -168,7 +168,7 @@ public class Enemy extends GameObject {
             newSpriteConfig.setScale(0.85f);
         }
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(newSpriteConfig, 2, false);
-        spriteAnimationConfiguration.getSpriteConfiguration().setImageType(ImageEnums.Charging);
+        spriteAnimationConfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.Charging);
         this.chargingUpAttackAnimation = new SpriteAnimation(spriteAnimationConfiguration);
     }
 

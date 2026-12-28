@@ -17,7 +17,7 @@ public class SeekerProjectile extends Missile {
 
 		if(missileConfiguration.getDestructionType() != null){
 			SpriteAnimationConfiguration destructionAnimation = new SpriteAnimationConfiguration(this.spriteConfiguration, 2, false);
-			destructionAnimation.getSpriteConfiguration().setImageType(missileConfiguration.getDestructionType());
+			destructionAnimation.getSpriteConfiguration().setImageEnum(missileConfiguration.getDestructionType());
 			this.destructionAnimation = new SpriteAnimation(destructionAnimation);
 		}
 	}
@@ -28,7 +28,7 @@ public class SeekerProjectile extends Missile {
 
 		if(missileConfiguration.getDestructionType() != null){
 			SpriteAnimationConfiguration destructionAnimation = new SpriteAnimationConfiguration(this.spriteConfiguration, 2, false);
-			destructionAnimation.getSpriteConfiguration().setImageType(missileConfiguration.getDestructionType());
+			destructionAnimation.getSpriteConfiguration().setImageEnum(missileConfiguration.getDestructionType());
 			this.destructionAnimation = new SpriteAnimation(destructionAnimation);
 		}
 	}

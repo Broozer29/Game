@@ -43,7 +43,7 @@ public class Guillotine extends Item {
         spriteConfiguration.setxCoordinate(target.getXCoordinate());
         spriteConfiguration.setyCoordinate(target.getYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.GuillotineEffect);
+        spriteConfiguration.setImageEnum(ImageEnums.GuillotineEffect);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);

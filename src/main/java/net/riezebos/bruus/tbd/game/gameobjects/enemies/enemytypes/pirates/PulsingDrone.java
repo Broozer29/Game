@@ -23,7 +23,7 @@ public class PulsingDrone extends Enemy {
     public PulsingDrone (SpriteAnimationConfiguration spriteConfig, EnemyConfiguration enemyConfiguration, MovementConfiguration movementConfiguration) {
         super(spriteConfig, enemyConfiguration, movementConfiguration);
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfig.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.attackSpeed = 4;
         this.chargingUpAttackAnimation.setFrameDelay(10);
@@ -65,7 +65,7 @@ public class PulsingDrone extends Enemy {
         missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
         missileSpriteConfiguration.setScale(1f);
-        missileSpriteConfiguration.setImageType(ImageEnums.EnergyCircle);
+        missileSpriteConfiguration.setImageEnum(ImageEnums.EnergyCircle);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(missileSpriteConfiguration, 3, false);
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(this.getDamage(), false,
@@ -89,7 +89,7 @@ public class PulsingDrone extends Enemy {
         spriteconfig.setxCoordinate(this.getCenterXCoordinate());
         spriteconfig.setyCoordinate(this.getCenterYCoordinate());
         spriteconfig.setScale(1f);
-        spriteconfig.setImageType(ImageEnums.SuperChargedBuff);
+        spriteconfig.setImageEnum(ImageEnums.SuperChargedBuff);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteconfig, 2, true);
         return new SpriteAnimation(spriteAnimationConfiguration);

@@ -246,7 +246,7 @@ public class PlayerManager {
             spriteConfiguration.setyCoordinate((DataClass.getInstance().getWindowHeight() / 2) + index * 100);
         }
         spriteConfiguration.setScale(0.7f * DataClass.getInstance().getResolutionFactor());
-        spriteConfiguration.setImageType(ImageEnums.Player_Spaceship_Model_3); //placeholder, gets overwritten anyway
+        spriteConfiguration.setImageEnum(ImageEnums.Player_Spaceship_Model_3); //placeholder, gets overwritten anyway
         SpaceShip spaceShip = new SpaceShip(spriteConfiguration, seat);
         spaceShip.setAttackSpeed(PlayerStats.getInstance().getBaseAttackSpeed());
         this.allSpaceShips.add(spaceShip);

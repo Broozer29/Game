@@ -105,7 +105,7 @@ public class DormentExplosion implements EffectInterface {
         spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
         spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(imageType);
+        spriteConfiguration.setImageEnum(imageType);
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, getFrameDelayByExplosionType(), false);
         ExplosionConfiguration explosionConfiguration = new ExplosionConfiguration(true, damage, allowedToApplyOnHitEffects);
 
@@ -121,7 +121,7 @@ public class DormentExplosion implements EffectInterface {
 
             if (burningDuration != 0 && burningDamage != 0) {
                 SpriteAnimationConfiguration burningConfig = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
-                burningConfig.getSpriteConfiguration().setImageType(ImageEnums.IgniteBurning);
+                burningConfig.getSpriteConfiguration().setImageEnum(ImageEnums.IgniteBurning);
                 burningConfig.getSpriteConfiguration().setScale(1);
                 EffectInterface igniteEffect = PlayerManager.getInstance().getRandomSpaceShip().initIgniteEffect();
                 explosion.addEffectToApply(igniteEffect);
@@ -156,7 +156,7 @@ public class DormentExplosion implements EffectInterface {
         spriteConfiguration.setxCoordinate(gameObject.getXCoordinate());
         spriteConfiguration.setyCoordinate(gameObject.getYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(imageType);
+        spriteConfiguration.setImageEnum(imageType);
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, false);
 
         SpecialAttackConfiguration specialAttackConfiguration = new SpecialAttackConfiguration(0, true,

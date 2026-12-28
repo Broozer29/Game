@@ -28,7 +28,7 @@ public class Tazer extends Enemy {
         super(spriteConfiguration, enemyConfiguration, movementConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfiguration.getSpriteConfiguration(), 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.attackSpeed = 3f;
         this.detonateOnCollision = false;
@@ -67,7 +67,7 @@ public class Tazer extends Enemy {
         spriteConfiguration.setxCoordinate(-500);
         spriteConfiguration.setyCoordinate(-500);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.SuperChargedBuff);
+        spriteConfiguration.setImageEnum(ImageEnums.SuperChargedBuff);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 2, true);
 

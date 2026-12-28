@@ -44,7 +44,7 @@ public class CollisionDetector {
         return null;
     }
 
-    //This should only be used when objects are designed to collide with their owner, only the YellowBoss has such behaviour as of now
+    //This should only be used when objects are designed to collide with their owner, only the YellowBoss and GravityBoss should call this! such behaviour as of now
     public CollisionInfo detectCollisionIgnoringOwnerRules(GameObject gameObject1, GameObject gameObject2) {
         Rectangle r1 = gameObject1.getBounds();
         Rectangle r2 = gameObject2.getBounds();

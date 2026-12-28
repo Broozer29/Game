@@ -38,7 +38,7 @@ public class RallyTheFleet extends Item {
         pulseSpriteConfig.setxCoordinate(carrierDrone.getXCoordinate());
         pulseSpriteConfig.setyCoordinate(carrierDrone.getYCoordinate());
         pulseSpriteConfig.setScale(1);
-        pulseSpriteConfig.setImageType(ImageEnums.CarrierDronePulse);
+        pulseSpriteConfig.setImageEnum(ImageEnums.CarrierDronePulse);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(pulseSpriteConfig, 2, false);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
@@ -65,7 +65,7 @@ public class RallyTheFleet extends Item {
         spriteConfig.setxCoordinate(-200);
         spriteConfig.setyCoordinate(-200);
         spriteConfig.setScale(1);
-        spriteConfig.setImageType(ImageEnums.Charging);
+        spriteConfig.setImageEnum(ImageEnums.Charging);
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfig, 2, true);
         SpriteAnimation spriteAnimation = new SpriteAnimation(spriteAnimationConfiguration);
         return new AttackSpeedModifierEffect(modifierAmount, 3, spriteAnimation, EffectIdentifiers.CarrierBeaconAttackSpeedBonus);

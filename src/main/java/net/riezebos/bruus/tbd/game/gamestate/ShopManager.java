@@ -219,7 +219,7 @@ public class ShopManager {
         spriteConfiguration.setxCoordinate(DataClass.getInstance().getWindowWidth() / 2);
         spriteConfiguration.setyCoordinate(DataClass.getInstance().getWindowHeight() / 2);
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(itemEnums.getItemIcon());
+        spriteConfiguration.setImageEnum(itemEnums.getItemIcon());
 
         GUIComponent itemSprite = new GUIComponent(spriteConfiguration);
         itemSprite.setImageDimensions(ShopBoardCreator.shopItemIconDimensions, ShopBoardCreator.shopItemIconDimensions);

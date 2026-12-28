@@ -124,7 +124,7 @@ public class CarrierBossFireTrackingLaserbeam implements BossActionable {
         spriteConfiguration.setxCoordinate(enemy.getXCoordinate());
         spriteConfiguration.setyCoordinate(enemy.getCenterYCoordinate());
         spriteConfiguration.setScale(1);
-        spriteConfiguration.setImageType(ImageEnums.PinkLaserbeamCharging);
+        spriteConfiguration.setImageEnum(ImageEnums.PinkLaserbeamCharging);
 
         return new SpriteAnimationConfiguration(spriteConfiguration, 1, false);
     }

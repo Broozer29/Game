@@ -76,7 +76,7 @@ public class CarrierBeacon extends Drone {
         missileSpriteConfiguration.setxCoordinate(this.getCenterXCoordinate());
         missileSpriteConfiguration.setyCoordinate(this.getCenterYCoordinate());
         missileSpriteConfiguration.setScale(1);
-        missileSpriteConfiguration.setImageType(ImageEnums.EnergyCircle);
+        missileSpriteConfiguration.setImageEnum(ImageEnums.EnergyCircle);
 
         float damage = this.ownerOrCreator.getDamage() * PulsingBeacon.damageModifier * (1 + PulsingBeacon.damageBonusPerCast * timesCast);
 

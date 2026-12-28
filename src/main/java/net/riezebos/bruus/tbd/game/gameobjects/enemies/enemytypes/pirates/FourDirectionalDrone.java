@@ -30,7 +30,7 @@ public class FourDirectionalDrone extends Enemy {
         super(spriteConfig, enemyConfiguration, movementConfiguration);
 
         SpriteAnimationConfiguration destroyedExplosionfiguration = new SpriteAnimationConfiguration(spriteConfig, 0, false);
-        destroyedExplosionfiguration.getSpriteConfiguration().setImageType(this.enemyType.getDestructionType());
+        destroyedExplosionfiguration.getSpriteConfiguration().setImageEnum(this.enemyType.getDestructionType());
         this.destructionAnimation = new SpriteAnimation(destroyedExplosionfiguration);
         this.allowedToMove = true;
         this.allowedVisualsToRotate = false;
@@ -50,7 +50,7 @@ public class FourDirectionalDrone extends Enemy {
             Point position = calculateBulletDestination(angle, this.getWidth() / 2, this.getCenterXCoordinate(), this.getCenterYCoordinate());
             spriteConfiguration.setxCoordinate(position.getX());
             spriteConfiguration.setyCoordinate(position.getY());
-            spriteConfiguration.setImageType(ImageEnums.Charging);
+            spriteConfiguration.setImageEnum(ImageEnums.Charging);
 
             SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration, 0, false);
             SpriteAnimation animation = new SpriteAnimation(spriteAnimationConfiguration);

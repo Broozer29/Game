@@ -20,7 +20,7 @@ public class ProtossShuttleMissile extends Missile {
         this.animation.setFrameDelay(0);
         if(missileConfiguration.getDestructionType() != null){
             SpriteAnimationConfiguration destructionAnimation = new SpriteAnimationConfiguration(this.spriteConfiguration, 1, false);
-            destructionAnimation.getSpriteConfiguration().setImageType(missileConfiguration.getDestructionType());
+            destructionAnimation.getSpriteConfiguration().setImageEnum(missileConfiguration.getDestructionType());
             this.destructionAnimation = new SpriteAnimation(destructionAnimation);
             this.destructionAnimation.setAnimationScale(0.75f);
         }
@@ -42,7 +42,7 @@ public class ProtossShuttleMissile extends Missile {
         spriteConfiguration1.setScale(explosionSize);
 
         SpriteAnimationConfiguration spriteAnimationConfiguration = new SpriteAnimationConfiguration(spriteConfiguration1, 1, false);
-        spriteAnimationConfiguration.getSpriteConfiguration().setImageType(ImageEnums.ProtossShuttleMissileExplosion);
+        spriteAnimationConfiguration.getSpriteConfiguration().setImageEnum(ImageEnums.ProtossShuttleMissileExplosion);
 
         ExplosionConfiguration explosionConfiguration = new ExplosionConfiguration(this.isFriendly(), damage,  false);
         Explosion explosion = new Explosion(spriteAnimationConfiguration, explosionConfiguration);

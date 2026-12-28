@@ -52,6 +52,7 @@ public class LevelManager {
     private int currentLevelDifficultyScore;
     private LevelTypes levelType;
     private EnemyTribes currentEnemyTribe;
+    private EnemyTribes lastRegularLevelEnemyTribe; // Kept through boss levels, so a boss knows which tribe the player just fought
     private int stagesBeforeBoss = 3;
     private PerformanceLogger performanceLogger = null;
     private EnemyEnums selectedBoss = null;
@@ -73,6 +74,7 @@ public class LevelManager {
         currentLevelDifficulty = LevelDifficulty.Easy;
         currentMiniBossConfig = MiniBossConfig.Easy;
         currentEnemyTribe = EnemyTribes.Pirates;
+        lastRegularLevelEnemyTribe = EnemyTribes.Pirates;
         performanceLogger.reset();
         loopBreaker = 0;
         clearPlan();
@@ -169,7 +171,7 @@ public class LevelManager {
         gameState.setGameState(GameStatusEnums.Playing);
 
         if (DevTestSettings.spawnTargetDummy) {
-            EnemyEnums enemyType = EnemyEnums.GravityBoss;
+            EnemyEnums enemyType = EnemyEnums.CircularMiniBoss;
             Enemy dummy = EnemyCreator.createEnemy(enemyType, 1000, 500, Direction.LEFT, enemyType.getDefaultScale()
                     , enemyType.getMovementSpeed());
 //            dummy.setXCoordinate(600);
@@ -272,6 +274,7 @@ public class LevelManager {
                 this.currentEnemyTribe = EnemyTribes.RoyalGuard;
             }
         }
+        this.lastRegularLevelEnemyTribe = this.currentEnemyTribe;
     }
 
 
@@ -279,8 +282,8 @@ public class LevelManager {
     private int loopBreaker = 0;
 
     public EnemyEnums getNextBoss() {
-        if (DevTestSettings.testFinalBossMode) {
-            return EnemyEnums.FinalBoss;
+        if (DevTestSettings.testSpecificBossMode) {
+            return EnemyEnums.GravityBoss;
         }
 
         if (GameState.getInstance().isSpawnFinalBoss()) {
@@ -401,7 +404,7 @@ public class LevelManager {
         if (GameState.getInstance().isSpawnFinalBoss()) {
             return true;
         }
-        return DevTestSettings.testFinalBossMode && isNextLevelABossLevel();
+        return DevTestSettings.testSpecificBossMode && isNextLevelABossLevel();
     }
 
     public boolean isNextLevelABossLevel() {
@@ -437,6 +440,7 @@ public class LevelManager {
     public void setCurrentLevelDifficulty(LevelDifficulty currentLevelDifficulty) {
         if (!isNextLevelABossLevel()) {
             this.currentLevelDifficulty = currentLevelDifficulty;
+            DirectorManager.getInstance().setCashCarrierCooldownModifier(currentLevelDifficulty.toCashCarrierCooldownModifier());
         }
     }
 
@@ -468,6 +472,10 @@ public class LevelManager {
     // Only for the startup image build, which creates the Zerg version of the cash carrier and restores the tribe afterwards
     void setCurrentEnemyTribeForPreload(EnemyTribes tribe) {
         this.currentEnemyTribe = tribe;
+    }
+
+    public EnemyTribes getLastRegularLevelEnemyTribe() {
+        return lastRegularLevelEnemyTribe;
     }
 
     public EnemyTribes getCurrentEnemyTribe() {
@@ -540,5 +548,6 @@ public class LevelManager {
         this.currentMiniBossConfig = saveFile.getLastKnownMiniBossConfig();
         this.lastSelectedDifficulty = saveFile.getLastKnownLevelDifficulty();
         this.lastSelectedMiniBossConfig = saveFile.getLastKnownMiniBossConfig();
+        DirectorManager.getInstance().setCashCarrierCooldownModifier(saveFile.getLastKnownLevelDifficulty().toCashCarrierCooldownModifier());
     }
 }

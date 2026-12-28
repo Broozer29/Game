@@ -197,6 +197,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
         enemyManager.resetManager();
         missileManager.resetManager();
         levelManager.resetManager();
+        DirectorManager.getInstance().resetManager();
         LevelPreloader.getInstance().clearLevel();
         playerManager.resetManager();
         audioManager.resetManager();
