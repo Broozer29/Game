@@ -7,11 +7,11 @@ import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 
-public class InstantVileEruption extends Item {
+public class SpontaneousCombustion extends Item {
     public static float hitpointsPerUse = 0.5f;
 
-    public InstantVileEruption() {
-        super(ItemEnums.InstantVileEruption, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
+    public SpontaneousCombustion() {
+        super(ItemEnums.SpontaneousCombistion, 1, ItemApplicationEnum.CustomActivation, PlayerClass.Mutalisk);
     }
 
     @Override

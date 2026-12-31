@@ -48,11 +48,11 @@ public class AudioLoader {
 
     public String convertAudioToFileString (AudioEnums audioFile) {
         switch (audioFile) {
-            case Mutalisk1: return "/audio/selectclass/mutalisk/mutalisk1.wav";
-            case Mutalisk2: return "/audio/selectclass/mutalisk/mutalisk2.wav";
-            case Mutalisk3: return "/audio/selectclass/mutalisk/mutalisk3.wav";
-            case Mutalisk4: return "/audio/selectclass/mutalisk/mutalisk4.wav";
-            case Mutalisk5: return "/audio/selectclass/mutalisk/mutalisk5.wav";
+            case PMutalisk1: return "/audio/selectclass/mutalisk/mutalisk1.wav";
+            case PMutalisk2: return "/audio/selectclass/mutalisk/mutalisk2.wav";
+            case PMutalisk3: return "/audio/selectclass/mutalisk/mutalisk3.wav";
+            case PMutalisk4: return "/audio/selectclass/mutalisk/mutalisk4.wav";
+            case PMutalisk5: return "/audio/selectclass/mutalisk/mutalisk5.wav";
 
             case CaptainMisc0: return "/audio/selectclass/captain/misc0.wav";
             case CaptainMisc1: return "/audio/selectclass/captain/misc1.wav";

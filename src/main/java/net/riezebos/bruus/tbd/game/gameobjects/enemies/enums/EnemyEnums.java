@@ -259,7 +259,7 @@ public enum EnemyEnums {
 
     CircularMiniBoss(1050, 10,
             AudioEnums.Alien_Spaceship_Destroyed,
-            ImageEnums.CircularMiniBoss,  //todo before release: replace this placeholder sprite with an actual new boss
+            ImageEnums.CircularMiniBoss,
             ImageEnums.Explosion2, 0, EnemyCategory.MiniBoss, EnemyTribes.Generic, 35,
             50, 100, 1, 1.55f, 1, 250, 250,
             0),

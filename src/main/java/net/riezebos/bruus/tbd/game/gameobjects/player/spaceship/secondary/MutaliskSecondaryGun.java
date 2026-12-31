@@ -14,7 +14,7 @@ import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.PlayerInventory;
 import net.riezebos.bruus.tbd.game.items.effects.EffectIdentifiers;
 import net.riezebos.bruus.tbd.game.items.effects.EffectInterface;
-import net.riezebos.bruus.tbd.game.items.items.mutalisk.InstantVileEruption;
+import net.riezebos.bruus.tbd.game.items.items.mutalisk.SpontaneousCombustion;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.VileEruptionAdditionalExplosion;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.VileEruptionBileBits;
 import net.riezebos.bruus.tbd.game.items.items.mutalisk.VileEruptionDamageReduction;
@@ -162,7 +162,7 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
 
             for (int i = 0; i < bileBitCount; i++) {
                 Missile bileBit = MutaliskBileBit.createBileBit(owner, new Point(owner.getCenterXCoordinate(), owner.getCenterYCoordinate()),
-                        Math.round(MutaliskBileBit.minDistanceRange * 1.25f * owner.getBileBitTravelRangeModifier()), Math.round(MutaliskBileBit.maxDistanceRange * 1.25f * owner.getBileBitTravelRangeModifier()), MutaliskBileBit.baseMovementSpeed * owner.getBileBitSpeedModifier());
+                        Math.round(MutaliskBileBit.minDistanceRange * 1.25f), Math.round(MutaliskBileBit.maxDistanceRange * 1.25f), MutaliskBileBit.baseMovementSpeed * owner.getBileBitSpeedModifier());
                 MissileManager.getInstance().addExistingMissile(bileBit);
             }
         }
@@ -175,7 +175,7 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
             return;
         }
 
-        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.InstantVileEruption) != null) {
+        if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.SpontaneousCombistion) != null) {
             handleInstantSecondaryCharge(owner);
             return; //intentionally break early
         }
@@ -209,13 +209,13 @@ public class MutaliskSecondaryGun extends SecondaryPlayerGun {
 
 
     private void handleInstantSecondaryCharge(SpaceShip owner) {
-        if (owner.getCurrentHitpoints() - (owner.getMaxHitPoints() * (InstantVileEruption.hitpointsPerUse)) <= 1) {
+        if (owner.getCurrentHitpoints() - (owner.getMaxHitPoints() * (SpontaneousCombustion.hitpointsPerUse)) <= 1) {
             return; //dont fire as it would kill us
         }
 
-        float healthCost = owner.getMaxHitPoints() * (InstantVileEruption.hitpointsPerUse);
+        float healthCost = owner.getMaxHitPoints() * (SpontaneousCombustion.hitpointsPerUse);
 
-        ticksCounted = Math.round(InstantVileEruption.hitpointsPerUse / healthPercentagePerTick);
+        ticksCounted = Math.round(SpontaneousCombustion.hitpointsPerUse / healthPercentagePerTick);
         owner.setCurrentHitpoints(owner.getCurrentHitpoints() - healthCost);
         stopFiring(owner);
     }

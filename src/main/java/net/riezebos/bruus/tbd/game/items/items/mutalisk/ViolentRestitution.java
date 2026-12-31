@@ -10,8 +10,7 @@ import net.riezebos.bruus.tbd.game.items.ItemEnums;
 import net.riezebos.bruus.tbd.game.items.enums.ItemApplicationEnum;
 import net.riezebos.bruus.tbd.game.items.items.GlassCannon;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class ViolentRestitution extends Item {
 
@@ -20,6 +19,7 @@ public class ViolentRestitution extends Item {
 
     //The cast (game second the Vile Eruption was released) that last reduced the cooldown, per player, so it procs only once per cast
     private Map<SpaceShip, Double> lastProccedCast = new HashMap<>();
+    private Set<GameObject> rolledKills = Collections.newSetFromMap(new WeakHashMap<>());
 
     public ViolentRestitution() {
         super(ItemEnums.ViolentRestitution, 1, ItemApplicationEnum.AfterCollision, PlayerClass.Mutalisk);
@@ -27,7 +27,7 @@ public class ViolentRestitution extends Item {
 
     @Override
     public void applyEffectToObject (GameObject applier, GameObject target) {
-        if (!(applier instanceof VileEruption) || target.getCurrentHitpoints() > 0) {
+        if (!(applier instanceof VileEruption) || target.getCurrentHitpoints() > 0 || rolledKills.contains(target)) {
             return;
         }
 
@@ -36,7 +36,7 @@ public class ViolentRestitution extends Item {
         }
 
         spaceShip.heal(healPerKill * quantity * GlassCannon.getGlassCannonModifier(), true);
-
+        rolledKills.add(target);
         if (spaceShip.getCurrentHitpoints() >= spaceShip.getMaxHitPoints() && spaceShip.getSecondaryGun() instanceof MutaliskSecondaryGun secondaryGun) {
             double castTime = secondaryGun.getLastSecondsSpecialAttackUsed();
             Double lastCast = lastProccedCast.get(spaceShip);

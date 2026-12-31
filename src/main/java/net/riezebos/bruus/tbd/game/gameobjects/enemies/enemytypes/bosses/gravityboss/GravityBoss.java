@@ -122,6 +122,12 @@ public class GravityBoss extends Enemy {
         }
     }
 
+    @Override
+    protected void activateOnDeathEffects() {
+        super.activateOnDeathEffects();
+        this.gravitationalPull.setTransparancyAlpha(true, gravitationalPull.getTransparancyAlpha(), -0.075f);
+    }
+
     // The spaceship only keeps the pull for one update, so this runs every tick and the pull stops when the boss dies
     private void pullPlayers() {
         for (SpaceShip spaceShip : PlayerManager.getInstance().getAllSpaceShips()) {

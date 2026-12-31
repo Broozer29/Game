@@ -41,6 +41,7 @@ public enum MusicTrack {
     NOMAD("/audio/music/nomad.mp3", "nomad", "", MusicPlace.BOSS, EnemyEnums.CarrierBoss, 0, true),
     FILTH("/audio/music/Filth.mp3", "Filth", "", MusicPlace.BOSS, EnemyEnums.YellowBoss, 0, false),
     ARISEN("/audio/music/Arisen.mp3", "Arisen", "", MusicPlace.BOSS, EnemyEnums.StrikerBoss, 0, false),
+    DANGEROUS("/audio/music/dangerous.mp3", "Dangerous", "Karl Casey", MusicPlace.BOSS, EnemyEnums.GravityBoss, 0, false),
     MAUSOLEUM_MASH("/audio/music/Mausoleum mash.mp3", "Mausoleum mash", "", MusicPlace.BOSS, EnemyEnums.BlueBoss, 0, false),
     ENRAGED("/audio/music/enraged.mp3", "enraged", "", MusicPlace.BOSS, EnemyEnums.TwinBoss, 0, false),
     FINAL_BOSS_PHASE_1("/audio/music/phase1.mp3", "phase1", "", MusicPlace.FINAL_BOSS, EnemyEnums.FinalBoss, 1, false),

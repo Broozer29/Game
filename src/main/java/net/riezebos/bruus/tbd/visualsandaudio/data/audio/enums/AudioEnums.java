@@ -7,11 +7,11 @@ import java.util.List;
 import java.util.Random;
 
 public enum AudioEnums {
-    Mutalisk1,
-    Mutalisk2,
-    Mutalisk3,
-    Mutalisk4,
-    Mutalisk5,
+    PMutalisk1,
+    PMutalisk2,
+    PMutalisk3,
+    PMutalisk4,
+    PMutalisk5,
     GenericError,
     Player_Laserbeam,
     SpecialAttackFinishedCharging,
@@ -277,7 +277,7 @@ public enum AudioEnums {
                     }
                     break;
                 case Mutalisk:
-                    if (enumName.startsWith("Mutalisk")) {
+                    if (enumName.startsWith("PMutalisk")) {
                         availableSounds.add(audioEnum);
                     }
                     break;

@@ -193,6 +193,7 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
 
     // Resets the game after dying
     public void resetGame() {
+        GameStatsTracker.getInstance().resetGameStatsTracker();
         animationManager.resetManager();
         enemyManager.resetManager();
         missileManager.resetManager();
@@ -1489,7 +1490,6 @@ public class GameBoard extends JPanel implements ActionListener, TimerHolder {
                     gameState.setGameState(GameStatusEnums.Transition_To_Next_Stage);
                     return;
                 } else if(GameState.getInstance().isFinalBossDefeated()){
-                    BoardManager.getInstance().initMainMenu();
                     resetGame();
                     return;
                 }

@@ -743,6 +743,8 @@ public class ImageLoader {
                 return "/images/UI/firefighterunlock.png";
             case NepotismUnlock:
                 return "/images/UI/nepotismunlock.png";
+            case MutaliskUnlock:
+                return "/images/UI/mutaliskunlocked.png";
             case CarrierUnlock:
                 return "/images/UI/unlockCarrier.png";
             case ClubAcessUnlock:

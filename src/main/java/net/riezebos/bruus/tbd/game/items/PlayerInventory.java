@@ -137,8 +137,8 @@ public class PlayerInventory {
                 return new MutaliskBileTravelDistance();
             case ExplosiveBile:
                 return new BileTravelPlaceholder();
-            case InstantVileEruption:
-                return new InstantVileEruption();
+            case SpontaneousCombistion:
+                return new SpontaneousCombustion();
             case ThickHide:
                 return new ThickHide();
             case Consume:

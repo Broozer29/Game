@@ -6,7 +6,6 @@ import net.riezebos.bruus.tbd.game.gameobjects.enemies.EnemyCreator;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.EnemyManager;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.BossActionable;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enemytypes.bosses.gravityboss.GravityBoss;
-import net.riezebos.bruus.tbd.game.gameobjects.enemies.enums.EnemyCategory;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enums.EnemyEnums;
 import net.riezebos.bruus.tbd.game.gameobjects.enemies.enums.EnemyTribes;
 import net.riezebos.bruus.tbd.game.gamestate.GameState;
@@ -128,7 +127,7 @@ public class GravityBossSpawnPulledShips implements BossActionable {
         int stagesCompleted = GameState.getInstance().getStagesCompleted();
         return Arrays.stream(EnemyEnums.values())
                 .filter(type -> type.getEnemyTribe().equals(tribe))
-                .filter(type -> (type.getEnemyCategory().equals(EnemyCategory.Medium) && !excludedShips.contains(type)))
+                .filter(type -> aimingShips.contains(type) && !excludedShips.contains(type))
                 .filter(type -> stagesCompleted >= type.getMinimumStageLevelRequired())
                 .toList();
     }

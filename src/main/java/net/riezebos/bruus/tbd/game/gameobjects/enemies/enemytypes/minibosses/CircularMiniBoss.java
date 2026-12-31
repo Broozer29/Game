@@ -76,6 +76,7 @@ public class CircularMiniBoss extends Enemy {
 
     @Override
     public void fireAction() {
+        this.allowedToMove = false; //should NEVER move, just teleport around
         if (isAllowedToFire()) {
             if (!hasTeleported) {
                 teleportToRandomLocation(); // Spawns outside the screen, so the first warp brings it in

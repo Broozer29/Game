@@ -72,8 +72,9 @@ public class MutaliskBile extends Missile {
 
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ExplosiveBile) != null &&
                 GameState.getInstance().getGameSeconds() - gameSecondsSinceLastBileItemActivation > BileTravelPlaceholder.timeBetweenExplosion) {
+            SpaceShip ship = (SpaceShip) this.ownerOrCreator;
             for (int i = 0; i < amountOfBileBits; i++) {
-                MissileManager.getInstance().addExistingMissile(MutaliskBileBit.createBileBit(this, new Point(this.getCenterXCoordinate(), this.getCenterYCoordinate()), MutaliskBileBit.minDistanceRange, MutaliskBileBit.maxDistanceRange, MutaliskBileBit.baseMovementSpeed));
+                MissileManager.getInstance().addExistingMissile(MutaliskBileBit.createBileBit(this, new Point(this.getCenterXCoordinate(), this.getCenterYCoordinate()), MutaliskBileBit.minDistanceRange, MutaliskBileBit.maxDistanceRange, MutaliskBileBit.baseMovementSpeed * ship.getBileBitSpeedModifier()));
             }
             gameSecondsSinceLastBileItemActivation = GameState.getInstance().getGameSeconds();
         }
@@ -96,6 +97,13 @@ public class MutaliskBile extends Missile {
         this.ownerOrCreator.heal(flatHealValue, true);
         detonateMissile(collidedObject);
 
+        if(!super.collidedObjects.contains(collidedObject)) {
+            Item bileBitDamageItem = PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.DigestiveCoating);
+            if (bileBitDamageItem != null) {
+                bileBitDamageItem.applyEffectToObject(collidedObject);
+            }
+        }
+
         boolean siphoning = PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.SiphoningBile) != null;
         if (siphoning && piercesThroughObjects && amountOfPiercesLeft > 0) {
             // Siphoning Bile: pass through this enemy and keep travelling, the ball detonates later as usual
@@ -115,11 +123,6 @@ public class MutaliskBile extends Missile {
         if (PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RavenousRegeneration) != null && this.ownerOrCreator instanceof SpaceShip spaceShip) {
             RavenousRegeneration ravenousRegeneration = (RavenousRegeneration) PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.RavenousRegeneration);
             spaceShip.addEffect(ravenousRegeneration.createEffect());
-        }
-
-        Item bileBitDamageItem = PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.DigestiveCoating);
-        if (bileBitDamageItem != null) {
-            bileBitDamageItem.applyEffectToObject(collidedObject);
         }
 
         if (!passedThrough) {

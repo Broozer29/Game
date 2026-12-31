@@ -56,7 +56,7 @@ public class ReflectiveBlocks extends Missile {
         alreadyReflectedMissiles.removeIf(missile -> !missile.isVisible());
 
         //sloppy temporary (maybe) fix for the blocks not being destroyed when they are out of the screen
-        if (this.xCoordinate <= 0 && this.ownerOrCreator instanceof YellowBoss) {
+        if (this.xCoordinate + this.getWidth() <= 0 && this.ownerOrCreator instanceof YellowBoss) {
             setVisible(false);
         }
     }

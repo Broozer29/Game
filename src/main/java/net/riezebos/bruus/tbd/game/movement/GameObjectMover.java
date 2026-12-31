@@ -145,7 +145,8 @@ public class GameObjectMover {
     }
 
     private boolean canBeMovedByExternalForce(GameObject gameObject) {
-        if (gameObject.getMovementConfiguration() == null) {
+
+        if (gameObject.getMovementConfiguration() == null || !gameObject.isVisible() || !gameObject.isAllowedToMove()) {
             return false;
         }
         //Orbiting objects get their movement from the object they orbit, pushing or pulling them would break the orbit

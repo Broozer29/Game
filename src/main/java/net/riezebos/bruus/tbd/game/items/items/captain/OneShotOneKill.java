@@ -30,7 +30,7 @@ public class OneShotOneKill extends Item {
     @Override
     public void modifyAttackingObject (GameObject attack, GameObject target) {
         // Check if the current hit points are 90% or more of the maximum hit points
-        if (attack instanceof Missile && target.getCurrentHitpoints() >= target.getMaxHitPoints() - 1) { //-1 leeway to guarantee as these are floats, not integers
+        if (attack instanceof Missile && target.getCurrentHitpoints() >= (target.getMaxHitPoints() * hpRequirement) - 1) { //-1 leeway to guarantee as these are floats, not integers
             attack.modifyBonusDamageMultiplier(damageAmplificationModifier * quantity);
 
             if(attack instanceof Missile missile){

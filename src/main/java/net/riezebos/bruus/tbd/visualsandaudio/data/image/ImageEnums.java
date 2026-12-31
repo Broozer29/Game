@@ -362,6 +362,7 @@ public enum ImageEnums {
     GravityBossImplosionOrb,
     GravityBossPushWave,
     CircularMiniBoss,
+    MutaliskUnlock,
 
 
     //Peepo's

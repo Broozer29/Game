@@ -47,10 +47,10 @@ public class ShopBoardCreator {
         int initCursorX = textC.getComponents().get(0).getXCoordinate();
         int initCursorY = textC.getComponents().get(0).getYCoordinate();
         float scale = objectScale;
-        SpriteConfiguration spriteConfiguration = createSpriteConfiguration(initCursorX, initCursorY, scale, PlayerStats.getInstance().getSpaceShipImage());
         if(PlayerStats.getInstance().getPlayerClass() == PlayerClass.Mutalisk){
             scale *= 0.75f;
         }
+        SpriteConfiguration spriteConfiguration = createSpriteConfiguration(initCursorX, initCursorY, scale, PlayerStats.getInstance().getSpaceShipImage());
         MenuCursor button = new MenuCursor(spriteConfiguration);
         return button;
     }

@@ -36,6 +36,8 @@ import net.riezebos.bruus.tbd.game.movement.pathfinders.RegularPathFinder;
 import net.riezebos.bruus.tbd.game.playerprofile.PlayerProfileManager;
 import net.riezebos.bruus.tbd.game.util.ArmorCalculator;
 import net.riezebos.bruus.tbd.game.util.WithinVisualBoundariesCalculator;
+import net.riezebos.bruus.tbd.guiboards.BoardManager;
+import net.riezebos.bruus.tbd.guiboards.boardcreators.AchievementUnlockHelper;
 import net.riezebos.bruus.tbd.visualsandaudio.data.DataClass;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.AudioManager;
 import net.riezebos.bruus.tbd.visualsandaudio.data.audio.enums.AudioEnums;
@@ -149,7 +151,7 @@ public class FinalBoss extends Enemy {
         GameState.getInstance().setGameState(GameStatusEnums.Show_Level_Score_Card);
 
         if(!PlayerProfileManager.getInstance().getLoadedProfile().isMutaliskUnlocked() && GameState.getInstance().getBossesDefeated() == 2 && PlayerStats.getInstance().getPlayerClass().equals(PlayerClass.Captain)) {
-//            BoardManager.getInstance().getShopBoard().addGUIAnimation(AchievementUnlockHelper.createUnlockGUIComponent(ImageEnums.CarrierUnlock)); //todo replace with actual graphic
+            BoardManager.getInstance().getShopBoard().addGUIAnimation(AchievementUnlockHelper.createUnlockGUIComponent(ImageEnums.MutaliskUnlock));
             PlayerProfileManager.getInstance().getLoadedProfile().setMutaliskUnlocked(true);
             PlayerProfileManager.getInstance().exportCurrentProfile();
             AudioManager.getInstance().addAudio(AudioEnums.AchievementUnlocked);
@@ -358,7 +360,6 @@ public class FinalBoss extends Enemy {
             activateOnDeathEffects();
             PlayerInventory.getInstance().addMinerals(this.cashMoneyWorth);
 
-            //todo end the game and return to main menu
 
         }
     }

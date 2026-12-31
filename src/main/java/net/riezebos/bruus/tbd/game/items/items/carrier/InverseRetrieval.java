@@ -77,7 +77,7 @@ public class InverseRetrieval extends Item {
             return false;
         }
 
-        if(!isAllowedForCurrentClass() || PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ArbiterDamage) != null){
+        if(!isAllowedForCurrentClass() || PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) != null){
             return false;
         }
 

@@ -67,7 +67,9 @@ public class RoyalGuardGuardsmen extends Enemy {
     public void fireAction() {
         this.chargingUpAttackAnimation.setFrameDelay(0);
 
-        this.allowedVisualsToRotate = true; //might not be needed
+        if(!hasEffect(EffectIdentifiers.GravityBossCaughtInGravity)) {
+            this.allowedVisualsToRotate = true; //might not be needed
+        }
         double currentTime = GameState.getInstance().getGameSeconds();
         if(gameTickPerformanceCounter % gameTickPerformanceSaver == 0 || (target == null || !target.isVisible())) {
             target = PlayerManager.getInstance().getClosestSpaceShip(this); //relock to the closest target

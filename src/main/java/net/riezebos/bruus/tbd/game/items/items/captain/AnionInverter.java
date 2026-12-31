@@ -41,7 +41,7 @@ public class AnionInverter extends Item {
             return false;
         }
         
-        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) != null || PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.AnionInverter) != null){
+        if(PlayerInventory.getInstance().getItemFromInventoryIfExists(this.itemEnum) != null || PlayerInventory.getInstance().getItemFromInventoryIfExists(ItemEnums.ElectricDestabilizer) != null){
             return false;
         }
 

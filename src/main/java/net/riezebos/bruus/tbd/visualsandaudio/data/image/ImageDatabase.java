@@ -116,6 +116,7 @@ public class ImageDatabase {
     private BufferedImage stickyOil;
     private BufferedImage escalatingFlames;
     private BufferedImage UIScoreTextImage;
+    private BufferedImage mutaliskUnlock;
     private BufferedImage UIYouDied;
     private BufferedImage UILevelCompleted;
     private BufferedImage UIVictory;
@@ -791,6 +792,7 @@ public class ImageDatabase {
         this.UILevelCompleted = imgLoader.getImage(ImageEnums.UILevelComplete);
         this.UIYouDied = imgLoader.getImage(ImageEnums.UIYouDied);
         this.UIScoreTextImage = imgLoader.getImage(ImageEnums.UIScoreTextCard);
+        this.mutaliskUnlock = imgLoader.getImage(ImageEnums.MutaliskUnlock);
 
         this.sc2GradeBronze = imgLoader.getImage(ImageEnums.GradeBronze);
         this.sc2GradeSilver = imgLoader.getImage(ImageEnums.GradeSilver);
@@ -1477,6 +1479,8 @@ public class ImageDatabase {
                 return peepoShruge;
             case peepoSkillIssue:
                 return peepoSkillIssue;
+            case MutaliskUnlock:
+                return mutaliskUnlock;
             case UIScoreTextCard:
                 return UIScoreTextImage;
             case UIYouDied:
@@ -2722,7 +2726,7 @@ public class ImageDatabase {
         for (int i = 1; i < 32; i++) {
             String sourceString = String.format("/images/gif/PNGtoGIF/BlueExplosion/%d.png", i);
             BufferedImage image = imgLoader.getSpritesheetImageFromStream(getClass().getResourceAsStream(sourceString));
-            explosion5.add(image);
+            blueExplosion.add(image);
         }
 
         for (int i = 0; i < 4; i++) {
